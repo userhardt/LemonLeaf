@@ -8,7 +8,7 @@ const NAVEGADOR = process.env.NAVEGADOR || 'chromium';             // ou firefox
 
 export default defineConfig({
   testDir: '.',
-  timeout: 240_000,
+  timeout: process.env.CI ? 480_000 : 240_000,   // no GitHub Actions o WebGL por software é bem mais lento
   workers: 1,                          // um navegador por vez: cada teste monta a folha e as cenas
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
