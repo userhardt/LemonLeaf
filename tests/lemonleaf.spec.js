@@ -4,7 +4,16 @@
 // (?debug&sim=…, em src/main.js): ele roda a lógica real de cada quadro a 60 passos por segundo,
 // sem desenhar. O caminho inteiro (corte, bloco de tecido, mergulho no cloroplasto, tilacoide) é
 // percorrido em segundos e não depende da velocidade da placa de vídeo, que no CI é emulada.
-import { test, expect } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
+
+// O Cloudflare Web Analytics do index.html recusa (por CORS) os envios vindos do servidor local dos testes, e isso
+// apareceria como erro no console. Nos testes, o script dele é trocado por um vazio.
+async function semAnalytics(context) {
+  await context.route('https://static.cloudflareinsights.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+}
+const test = base.extend({
+  context: async ({ context }, use) => { await semAnalytics(context); await use(context); },
+});
 
 function watchErrors(page) {
   const errors = [];
@@ -125,6 +134,7 @@ test('link da vista volta ao mesmo cloroplasto', async ({ page, context }) => {
 
 test('reduzir movimento: a fotossíntese não começa sozinha', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  await semAnalytics(ctx);
   const page = await ctx.newPage();
   await page.goto('/');
   await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
@@ -146,6 +156,7 @@ test('janela "Dados e fontes" prende o foco e o Esc o devolve', async ({ page })
 
 test('celular: painéis não se sobrepõem', async ({ browser, browserName }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, ...(browserName === 'firefox' ? {} : { isMobile: true }) });
+  await semAnalytics(ctx);
   const page = await ctx.newPage();
   const errors = watchErrors(page);
   await page.goto('/');
@@ -255,6 +266,7 @@ test('a nervura abre com xilema e floema, e dela se volta para a célula', async
 
 test('celular deitado: painéis não se sobrepõem; toque duplo e pinça aproximam', async ({ browser, browserName }) => {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 360 }, hasTouch: true, ...(browserName === 'firefox' ? {} : { isMobile: true }) });
+  await semAnalytics(ctx);
   const page = await ctx.newPage();
   const errors = watchErrors(page);
   await page.goto('/');
