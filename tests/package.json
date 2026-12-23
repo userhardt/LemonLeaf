@@ -1,0 +1,12 @@
+{
+  "name": "lemonleaf-testes",
+  "private": true,
+  "type": "module",
+  "description": "Testes de navegador do LemonLeaf (Playwright). Não fazem parte do aplicativo.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
