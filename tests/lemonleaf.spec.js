@@ -547,18 +547,17 @@ async function portugueseOnScreen(page) {
 for (const [where, queries] of [
   ['nos níveis', ['sim=idle&secs=1', ...[1, 2, 3, 4, 5, 6].map((i) => 'sim=level&to=' + i)]],
   ['na nervura, na glândula e nos estômatos', ['sim=vein', 'sim=gland', 'sim=stoma', 'sim=under&to=-1.0', 'sim=under&to=-4.2']],
-]) test('em inglês não sobra texto em português, ' + where, async ({ page }) => {
+]) for (const q of queries) test(`em inglês não sobra texto em português, ${where} (${q})`, async ({ page }) => {
+  // um teste por vista: no CI, com o WebGL por software, todas as vistas num teste só passavam do limite de tempo
   const errors = watchErrors(page);
-  for (const q of queries) {
-    const r = await runSim(page, 'lang=en&' + q);
-    expect(r.loadError, q).toBeNull();
-    for (const h of [2, 6, 9, 13, 16, 18.3]) {
-      await page.evaluate((v) => window.__lemonLeaf.setHour(v), h);
-      await page.waitForTimeout(150);
-      expect(await portugueseOnScreen(page), q + ' ' + h).toEqual([]);
-    }
-    expect(await page.evaluate(() => [...window.__untranslated]), q).toEqual([]);
+  const r = await runSim(page, 'lang=en&' + q);
+  expect(r.loadError, q).toBeNull();
+  for (const h of [2, 6, 9, 13, 16, 18.3]) {
+    await page.evaluate((v) => window.__lemonLeaf.setHour(v), h);
+    await page.waitForTimeout(150);
+    expect(await portugueseOnScreen(page), q + ' ' + h).toEqual([]);
   }
+  expect(await page.evaluate(() => [...window.__untranslated]), q).toEqual([]);
   expect(errors).toEqual([]);
 });
 
