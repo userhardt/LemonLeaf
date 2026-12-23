@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Cartão de pré-visualização do link (og-image.png, 1200 × 630): o próprio aplicativo, sem os controles, ao lado
+     do título. Para fazer de novo, sirva o projeto e rode (Edge ou Chrome):
+       msedge --headless=new --window-size=1200,630 --virtual-time-budget=30000 ^
+              --screenshot=og-image.png http://localhost:8080/tools/og-card.html
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>LemonLeaf — cartão de pré-visualização</title>
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #050a06; color: #e8f0e4;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    iframe { position: absolute; left: 330px; top: 0; width: 870px; height: 630px; border: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 260px); mask-image: linear-gradient(to right, transparent, #000 260px); }
+    .txt { position: absolute; z-index: 1; left: 70px; top: 0; bottom: 0; width: 360px; display: flex; flex-direction: column; justify-content: center; }
+    .logo { width: 60px; height: 60px; margin-bottom: 24px; filter: drop-shadow(0 0 18px #9fd84a66); }
+    h1 { margin: 0; font-size: 64px; font-weight: 650; letter-spacing: 0.5px; }
+    p { margin: 14px 0 0; font-size: 27px; line-height: 1.35; color: #e9d03c; }
+    .scale { margin-top: 34px; font-size: 19px; color: #93a38f; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="txt">
+    <img class="logo" src="../favicon.svg" alt="">
+    <h1>LemonLeaf</h1>
+    <p>Da folha de limão-cravo<br>à fotossíntese</p>
+    <div class="scale">Zoom contínuo em 3D por 7 ordens de grandeza: de ~9 cm a ~10 nm</div>
+  </div>
+  <iframe id="app" src="../"></iframe>
+  <script>
+    // esconde a interface do aplicativo quando ele carrega: só a folha fica
+    const f = document.getElementById('app');
+    f.addEventListener('load', () => {
+      const s = f.contentDocument.createElement('style');
+      s.textContent = '#top, #levels, #panel, #leafCtl, #dayCtl, #hud, #fov, #credits, #zoomTrack, #hint, #labels, #tooltip, #sources, #loading { display: none !important; }';
+      f.contentDocument.head.appendChild(s);
+    });
+  </script>
+</body>
+</html>

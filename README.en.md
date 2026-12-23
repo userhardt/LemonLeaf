@@ -666,6 +666,7 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
 
 ```
 index.html, style.css, favicon.svg
+og-image.png       link preview image (1200 × 630), made by tools/og-card.html
 src/main.js        single view, zoom, flights, panels, search, view link, test simulation
 src/leafmodel.js   shape of the leaf, veins, glands (geometry in mm, also used in the section)
 src/leaf.js        leaf scene: blade, winged petiole, twig, vein and epidermis shader
@@ -690,6 +691,7 @@ src/en.js          the English texts, under the Portuguese sentence
 sources.en.html    "Data and sources" window, generated from this README
 src/rng.js         pseudorandom numbers with fixed seeds (the same leaf every time)
 tools/build-sources.ps1   generates the "Data and sources" window from the two READMEs
+tools/og-card.html link preview card (photographed in a headless browser)
 tests/             browser tests (Playwright)
 ```
 

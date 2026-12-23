@@ -671,6 +671,7 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
 
 ```
 index.html, style.css, favicon.svg
+og-image.png       imagem da pré-visualização do link (1200 × 630), feita por tools/og-card.html
 src/main.js        vista única, zoom, voos, painéis, busca, link da vista, simulação de teste
 src/leafmodel.js   forma da folha, nervuras, glândulas (geometria em mm, também usada no corte)
 src/leaf.js        cena da folha: lâmina, pecíolo alado, ramo, shader de nervuras e epiderme
@@ -695,6 +696,7 @@ src/en.js          os textos em inglês, pela frase em português
 sources.en.html    janela "Data and sources", gerada a partir do README.en.md
 src/rng.js         números pseudoaleatórios com sementes fixas (a mesma folha toda vez)
 tools/build-sources.ps1   gera a janela "Dados e fontes" a partir dos dois README
+tools/og-card.html cartão de pré-visualização do link (fotografado num navegador sem janela)
 tests/             testes de navegador (Playwright)
 ```
 
