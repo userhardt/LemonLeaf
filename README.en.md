@@ -12,6 +12,8 @@ photosynthesis are animated step by step, like the firing of the action potentia
 changed at any level, and an opened vein shows water arriving through the xylem and sugar leaving through the phloem.
 You can also turn the leaf over and go down through its lower face to a stoma, and open an oil gland.
 
+**Open in the browser:** <https://userhardt.github.io/LemonLeaf/?lang=en>
+
 ## How to run
 
 There is nothing to install. On Windows, double-click:

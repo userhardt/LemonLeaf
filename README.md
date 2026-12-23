@@ -13,6 +13,8 @@ passo a passo, como o disparo do potencial de ação no BrainZoom. A hora do dia
 nível, e uma nervura aberta mostra a água chegando pelo xilema e o açúcar saindo pelo floema. Também dá para virar a folha
 e descer pela face de baixo até um estômato, e abrir uma glândula de óleo.
 
+**Abrir no navegador:** <https://userhardt.github.io/LemonLeaf/>
+
 ## Como executar
 
 Não precisa instalar nada. No Windows, basta dar dois cliques em:
