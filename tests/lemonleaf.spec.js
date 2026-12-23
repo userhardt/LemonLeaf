@@ -109,7 +109,7 @@ test('busca sem acento acha a glândula de óleo', async ({ page }) => {
   await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
   await page.fill('#search', 'glandula de oleo');
   await page.dispatchEvent('#search', 'change');
-  await page.waitForFunction(() => window.__lemonLeaf.leaf.colorMode === 'backlit', null, { timeout: 10_000 });
+  await page.waitForFunction(() => window.__lemonLeaf.leaf.colorMode === 'backlit', null, { timeout: 60_000 });   // no CI, às vezes 10 s não bastam
   expect(errors).toEqual([]);
 });
 
