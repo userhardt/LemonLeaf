@@ -1,4 +1,4 @@
-# Minimal static file server for LemonLeaf (no Node/Python needed).
+# Minimal static file server for Lemon Leaf (no Node/Python needed).
 # Usage:  powershell -ExecutionPolicy Bypass -File serve.ps1 [-Port 8070] [-NoBrowser]
 param([int]$Port = 8070, [switch]$NoBrowser)
 
@@ -19,7 +19,7 @@ for ($p = $Port; $p -lt $Port + 20; $p++) {
 if (-not $listener) { Write-Host "ERRO: nenhuma porta livre entre $Port e $($Port + 19)." -ForegroundColor Red; exit 1 }
 if ($p -ne $Port) { Write-Host "Porta $Port ocupada; usando $p." -ForegroundColor Yellow }
 $Port = $p
-Write-Host "LemonLeaf em http://localhost:$Port/  (Ctrl+C para parar)"
+Write-Host "Lemon Leaf em http://localhost:$Port/  (Ctrl+C para parar)"
 if (-not $NoBrowser) { Start-Process "http://localhost:$Port/" }
 try {
   while ($listener.IsListening) {

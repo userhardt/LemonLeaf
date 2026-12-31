@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Servidor local do LemonLeaf para Linux e macOS. Não precisa instalar nada: usa o Python 3
+# Servidor local do Lemon Leaf para Linux e macOS. Não precisa instalar nada: usa o Python 3
 # que já vem no sistema (ou Ruby, PHP ou BusyBox, se não houver Python).
 # Uso: ./iniciar.sh [-p PORTA] [-n]
 #   -p, --porta PORTA     porta inicial (padrão 8070); se estiver ocupada, tenta as 19 seguintes
 #   -n, --sem-navegador   não abre o navegador
 set -u
 
-NOME="LemonLeaf"
+NOME="Lemon Leaf"
 PORTA=8070
 ABRIR=1
 while [ $# -gt 0 ]; do

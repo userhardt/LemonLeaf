@@ -1487,7 +1487,7 @@ function frame() {
   tick(dt, clock.elapsedTime, t, true);
   watchFrameRate(t, drawStats.drawn > drawn);
 }
-// Adaptive resolution (the rule of the BrainZoom project, with a way back): under ~38 frames per second
+// Adaptive resolution (the rule of the Brain Zoom project, with a way back): under ~38 frames per second
 // the pixel ratio steps down, and above ~77 it steps back up, so a passing slow patch does not leave the
 // picture blurred for the rest of the session. Frames longer than 400 ms and a hidden tab are not counted,
 // so a throttled background tab never triggers a step down.

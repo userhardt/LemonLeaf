@@ -1,4 +1,4 @@
-# LemonLeaf — from the leaf to photosynthesis
+# Lemon Leaf — from the leaf to photosynthesis
 
 [Versão em português](README.md)
 
@@ -8,7 +8,7 @@ starts with the leaf on its twig, with the winged petiole, the veins and the oil
 against the light). Always looking at the leaf from above, the zoom goes down through the epidermis, opens a round window in
 the blade, shows the tissues cut in steps (a paradermal section), enters an opened cell of the palisade parenchyma
 with its organelles, dives into a chloroplast and ends at the membrane of a thylakoid, where the light reactions of
-photosynthesis are animated step by step, like the firing of the action potential in BrainZoom. The time of day can be
+photosynthesis are animated step by step, like the firing of the action potential in Brain Zoom. The time of day can be
 changed at any level, and an opened vein shows water arriving through the xylem and sugar leaving through the phloem.
 You can also turn the leaf over and go down through its lower face to a stoma, and open an oil gland.
 

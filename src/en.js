@@ -808,8 +808,8 @@ export const EN = {
     'Bundle sheath',
   'Hélice de lignina':
     'Lignin helix',
-  'Vista 3D do LemonLeaf. O que está em foco é descrito no painel de informações; os níveis de zoom e a busca levam a cada estrutura.':
-    'LemonLeaf 3D view. What is in focus is described in the information panel; the zoom levels and the search lead to each structure.',
+  'Vista 3D do Lemon Leaf. O que está em foco é descrito no painel de informações; os níveis de zoom e a busca levam a cada estrutura.':
+    'Lemon Leaf 3D view. What is in focus is described in the information panel; the zoom levels and the search lead to each structure.',
   'Buscar (ex.: glândula de óleo, estômato, fotossistema II)…':
     'Search (e.g. oil gland, stoma, photosystem II)…',
   'Origem dos dados e bibliografia':
@@ -836,8 +836,8 @@ export const EN = {
     'Let the day run (24 hours in 48 seconds)',
   'Fechar (Esc)':
     'Close (Esc)',
-  'LemonLeaf':
-    'LemonLeaf',
+  'Lemon Leaf':
+    'Lemon Leaf',
   'da folha à fotossíntese':
     'from the leaf to photosynthesis',
   'Dados e fontes':
@@ -868,8 +868,8 @@ export const EN = {
     'longitudinal',
   'Aqui o corte não atravessa a lâmina. Volte e mergulhe num ponto da folha, entre as nervuras.':
     'Here the section does not cross the blade. Go back and dive in at a point of the leaf, between the veins.',
-  'Dados e fontes · LemonLeaf':
-    'Data and sources · LemonLeaf',
+  'Dados e fontes · Lemon Leaf':
+    'Data and sources · Lemon Leaf',
   'Folha, tecidos, cloroplasto e fotossíntese: modelos procedurais baseados na literatura botânica':
     'Leaf, tissues, chloroplast and photosynthesis: procedural models based on the botanical literature',
   'Código:':

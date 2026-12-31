@@ -1,4 +1,4 @@
-# LemonLeaf — da folha à fotossíntese
+# Lemon Leaf — da folha à fotossíntese
 
 [English version](README.en.md)
 
@@ -9,7 +9,7 @@ grandeza. A visita começa na folha presa ao ramo, com o pecíolo alado, as nerv
 desce pela epiderme, abre uma janela redonda na lâmina, mostra os tecidos cortados em degraus (corte
 paradérmico), entra numa célula aberta do parênquima paliçádico com suas organelas, mergulha num
 cloroplasto e termina na membrana de um tilacoide, onde a fase luminosa da fotossíntese é animada
-passo a passo, como o disparo do potencial de ação no BrainZoom. A hora do dia pode ser mudada em qualquer
+passo a passo, como o disparo do potencial de ação no Brain Zoom. A hora do dia pode ser mudada em qualquer
 nível, e uma nervura aberta mostra a água chegando pelo xilema e o açúcar saindo pelo floema. Também dá para virar a folha
 e descer pela face de baixo até um estômato, e abrir uma glândula de óleo.
 

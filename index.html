@@ -3,19 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>LemonLeaf</title>
-  <meta name="description" content="Explorador 3D com zoom contínuo de uma folha de limão-cravo (Citrus × limonia): da folha inteira, pelas nervuras e glândulas de óleo, por um corte transversal, pelas células do mesofilo e por um cloroplasto, até a membrana do tilacoide, onde a fotossíntese acontece em detalhe molecular.">
+  <title>Lemon Leaf</title>
+  <meta name="description" content="Explorador 3D com zoom contínuo de uma folha de limão-cravo (Citrus × limonia), por Daniel Hardt Lima (userhardt): da folha inteira, pelas nervuras e glândulas de óleo, por um corte transversal, pelas células do mesofilo e por um cloroplasto, até a membrana do tilacoide, onde a fotossíntese acontece em detalhe molecular.">
+  <meta name="author" content="Daniel Hardt Lima (userhardt)">
+  <meta name="keywords" content="Daniel Hardt Lima, userhardt, Lemon Leaf, folha, folha 3D, limão-cravo, Citrus × limonia, fotossíntese, cloroplasto, tilacoide, estômato, botânica, leaf anatomy, photosynthesis, chloroplast, WebGL, three.js">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="alternate" hreflang="pt-BR" href="https://userhardt.github.io/LemonLeaf/">
+  <link rel="alternate" hreflang="en" href="https://userhardt.github.io/LemonLeaf/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://userhardt.github.io/LemonLeaf/">
+  <script>
+    // O endereço oficial de cada língua e, em inglês, o resumo. As duas saem deste mesmo arquivo; por isso o
+    // rel="canonical" é posto aqui, conforme o endereço, e não pode haver outro fixo no HTML.
+    (function () {
+      var en = /[?&]lang=en(&|$)/.test(location.search), l = document.createElement('link');
+      l.rel = 'canonical'; l.href = 'https://userhardt.github.io/LemonLeaf/' + (en ? '?lang=en' : ''); document.head.appendChild(l);
+      if (en) document.querySelector('meta[name="description"]').content = "3D explorer with continuous zoom of a Rangpur lime leaf (Citrus × limonia), by Daniel Hardt Lima (userhardt): from the whole leaf, through the veins and oil glands, a cross section, the cells of the mesophyll and a chloroplast, to the thylakoid membrane, where photosynthesis happens in molecular detail.";
+    })();
+  </script>
   <meta name="theme-color" content="#050a06">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="LemonLeaf — da folha à fotossíntese">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Lemon Leaf — da folha à fotossíntese">
   <meta property="og:description" content="Zoom contínuo por 7 ordens de grandeza: de uma folha de limão-cravo (~9 cm) até os fotossistemas da membrana do tilacoide (~10 nm).">
   <meta property="og:url" content="https://userhardt.github.io/LemonLeaf/">
   <meta property="og:image" content="https://userhardt.github.io/LemonLeaf/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Folha de limão-cravo em 3D presa ao ramo, ao lado do título LemonLeaf: da folha à fotossíntese">
+  <meta property="og:image:alt" content="Folha de limão-cravo em 3D presa ao ramo, ao lado do título Lemon Leaf: da folha à fotossíntese">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@userhardt">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Lemon Leaf",
+    "url": "https://userhardt.github.io/LemonLeaf/",
+    "image": "https://userhardt.github.io/LemonLeaf/og-image.png",
+    "description": "Explorador 3D com zoom contínuo de uma folha de limão-cravo (Citrus × limonia), por Daniel Hardt Lima (userhardt): da folha inteira, pelas nervuras e glândulas de óleo, por um corte transversal, pelas células do mesofilo e por um cloroplasto, até a membrana do tilacoide, onde a fotossíntese acontece em detalhe molecular.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript, WebGL",
+    "isAccessibleForFree": true,
+    "inLanguage": ["pt-BR", "en"],
+    "keywords": "Daniel Hardt Lima, userhardt, folha, folha 3D, limão-cravo, Citrus × limonia, fotossíntese, cloroplasto, tilacoide, estômato, botânica, leaf anatomy, photosynthesis, chloroplast, WebGL, three.js",
+    "sameAs": "https://github.com/userhardt/LemonLeaf",
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Hardt Lima",
+      "alternateName": "userhardt",
+      "url": "https://github.com/userhardt"
+    }
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
@@ -60,14 +100,14 @@
   </script>
 </head>
 <body>
-  <canvas id="view" role="img" aria-label="Vista 3D do LemonLeaf. O que está em foco é descrito no painel de informações; os níveis de zoom e a busca levam a cada estrutura."></canvas>
+  <canvas id="view" role="img" aria-label="Vista 3D do Lemon Leaf. O que está em foco é descrito no painel de informações; os níveis de zoom e a busca levam a cada estrutura."></canvas>
   <!-- luz da hora do dia, multiplicada sobre a imagem -->
   <div id="tint" hidden></div>
   <div id="labels"></div>
   <div id="tooltip" hidden></div>
 
   <header id="top">
-    <div class="brand"><span class="logo"></span>LemonLeaf<small>da folha à fotossíntese</small></div>
+    <div class="brand"><span class="logo"></span>Lemon Leaf<small>da folha à fotossíntese</small></div>
     <input id="search" list="structList" placeholder="Buscar (ex.: glândula de óleo, estômato, fotossistema II)…" autocomplete="off">
     <datalist id="structList"></datalist>
     <!-- em telas pequenas estes dois viram o menu "⋯" -->
@@ -129,7 +169,7 @@
   <div id="sources" hidden role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
     <div class="sbox">
       <button class="sclose" title="Fechar (Esc)" aria-label="Fechar">×</button>
-      <h2 id="sourcesTitle">Dados e fontes · LemonLeaf</h2>
+      <h2 id="sourcesTitle">Dados e fontes · Lemon Leaf</h2>
       <!-- sources:begin (gerado de README.md por tools/build-sources.ps1; edite o README) -->
       <h3>Origem dos dados</h3>
       <table><thead><tr><th>Dado</th><th>Origem</th><th>Onde é usado</th></tr></thead><tbody>
