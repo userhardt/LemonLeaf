@@ -210,12 +210,12 @@ README por `powershell -ExecutionPolicy Bypass -File tools/build-sources.ps1`, q
 (`sources.en.html`) a partir do `README.en.md`.
 
 Os textos da página são escritos em português no código; a tradução de cada um está em `src/en.js`, pela frase em
-português. Ao mudar um texto, mude também a chave e a tradução lá.
+português. Ao mudar um texto, mude também a chave e a tradução lá. Os textos de `src/tissue.js` e `src/info.js` não aceitam HTML: uma
+tag ali aparece escrita na tela.
 
 ## Precisão
 
-O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que é aproximação. O caminho até cada valor, com
-as correções feitas, está em [HISTORICO.md](HISTORICO.md).
+O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que é aproximação.
 
 - **Forma e tamanho da folha.** Lâmina elíptica-lanceolada de 8,85 × 4,25 cm, com a maior largura um pouco abaixo do
   meio, base cuneada, ápice atenuado, margem inteira a levemente crenulada e um pouco enrolada para baixo, lâmina
@@ -326,7 +326,8 @@ as correções feitas, está em [HISTORICO.md](HISTORICO.md).
   custa nada por quadro.
 - **Velocidade do zoom.** Os voos não passam de 0,42 década de escala por segundo, com o limite de esticar um voo no
   máximo 2,5 vezes; a roda não passa de 2,4 décadas por segundo, e o que ela pediu a mais não se perde: a vista
-  chega depois. Os dois limites vêm de medidas feitas neste projeto.
+  chega depois. Os dois limites vêm de medidas feitas neste projeto: sem eles, uma roda girada com força chegava a 8 décadas
+  por segundo, e os voos iam de 0,07 a 0,81.
 - **Anatomia do corte.** Espessura de ~250 µm (em limão-cravo foram medidos 231 e 242 µm), epiderme com idioblastos
   de cristais de oxalato de cálcio logo abaixo e outros menores sobre a de baixo, duas camadas de paliçádico,
   lacunoso com ~29 % de espaços de ar (em limão-cravo foram medidos 28 a 29 %; Allario et al. 2011) e células de
@@ -544,7 +545,6 @@ src/rng.js         números pseudoaleatórios com sementes fixas (a mesma folha 
 tools/build-sources.ps1   gera a janela "Dados e fontes" a partir dos dois README
 tools/og-card.html cartão de pré-visualização do link (fotografado num navegador sem janela)
 tests/             testes de navegador (Playwright)
-HISTORICO.md       como cada valor chegou ao que é, com os erros achados no caminho (HISTORY.en.md, em inglês)
 ```
 
 ## Origem dos dados
@@ -557,7 +557,7 @@ HISTORICO.md       como cada valor chegou ao que é, com os erros achados no cam
 | Nervação broquidódroma e margem inteira a levemente crenulada | Anatomia descrita para *Citrus* e Rutaceae; **modelo procedural** com sementes fixas | `src/leafmodel.js` |
 | Células do lacunoso: ~35 × 19 µm (518 µm² de área no corte; 9 camadas) | Área medida em limão-cravo diploide, 518 ± 32 µm² contra 263 ± 10 µm² no paliçádico (Allario et al. 2011); número de camadas, 8–10, em *Citrus × limon* (Coutinho et al. 2026) | `src/tissue.js` |
 | Células da epiderme de baixo: 271 µm² cada uma, grade hexagonal de 17,7 µm (índice estomático de 11,6 %) | Índice estomático de 11,2–23,7 % e células de 13,8–44,9 × 6,9–13,8 µm, em folha fresca de *C. limon* (Ogundare e Saheed 2012) | `src/tissue.js` |
-| Limites de velocidade do zoom: 2,4 décadas/s na roda e 0,42 nos voos | Medidas do próprio projeto (HISTORICO.md) | `src/main.js` |
+| Limites de velocidade do zoom: 2,4 décadas/s na roda e 0,42 nos voos | Medidas do próprio projeto (seção "Precisão") | `src/main.js` |
 | Sombra de contato na parede da célula aberta (atributo `aA`) | Calculada por vértice na montagem da célula | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
 | Células-guarda: 6 cloroplastos por célula, pequenos e com menos grana | Estimativa, entre a revisão de Santelia e Lawson 2016 (10 a 15) e a única contagem achada em limoeiro (Bhuvaneswari et al. 2020: ~3,6 por estômato, incerta). Forma, parede e lugar das organelas: conhecimento geral | `src/focus.js`, `src/main.js` |
 | Lâmina opaca em luz natural (translucidez não desenhada) | Transmitância de apenas 2 % no verde (550 nm) em folha madura de laranjeira (Gausman et al. 1972) | `src/leaf.js` |

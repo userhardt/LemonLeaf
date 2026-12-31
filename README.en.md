@@ -206,12 +206,12 @@ The "Data and sources" window is generated from the "Data sources" and "Bibliogr
 the Portuguese one) by `powershell -ExecutionPolicy Bypass -File tools/build-sources.ps1`.
 
 The texts of the page are written in Portuguese in the code; the translation of each one is in `src/en.js`, under the
-Portuguese sentence. When you change a text, change its key and translation there too.
+Portuguese sentence. When you change a text, change its key and translation there too. The texts of
+`src/tissue.js` and `src/info.js` do not take HTML: a tag there is shown as written.
 
 ## Accuracy
 
-What follows data published for *Citrus × limonia* or for the genus, and what is an approximation. The way to each value,
-with the corrections made, is in [HISTORY.en.md](HISTORY.en.md).
+What follows data published for *Citrus × limonia* or for the genus, and what is an approximation.
 
 - **Shape and size of the leaf.** Elliptic-lanceolate blade of 8.85 × 4.25 cm, widest slightly below the middle,
   with a cuneate base, attenuate tip, entire to slightly crenulate margin, rolled down a little, blade folded in a
@@ -325,7 +325,8 @@ with the corrections made, is in [HISTORY.en.md](HISTORY.en.md).
   nothing per frame.
 - **Speed of the zoom.** The flights do not exceed 0.42 decades of scale per second, and no flight is stretched more
   than 2.5 times; the wheel does not exceed 2.4 decades per second, and what it asked for beyond that is not lost:
-  the view arrives later. Both limits come from measurements made in this project.
+  the view arrives later. Both limits come from measurements made in this project: without them, a wheel spun
+  hard reached 8 decades per second, and the flights ranged from 0.07 to 0.81.
 - **Anatomy of the section.** Thickness of ~250 µm (231 and 242 µm were measured in Rangpur lime), epidermis with
   idioblasts of calcium oxalate crystals just beneath it and smaller ones on the lower one, two palisade layers,
   spongy layer with ~29% of air spaces (28 to 29% were measured in Rangpur lime; Allario et al. 2011) and cells of
@@ -545,7 +546,6 @@ src/rng.js         pseudorandom numbers with fixed seeds (the same leaf every ti
 tools/build-sources.ps1   generates the "Data and sources" window from the two READMEs
 tools/og-card.html link preview card (photographed in a headless browser)
 tests/             browser tests (Playwright)
-HISTORY.en.md      how each value came to be what it is, with the errors found on the way (HISTORICO.md, in Portuguese)
 ```
 
 ## Data sources
@@ -558,7 +558,7 @@ HISTORY.en.md      how each value came to be what it is, with the errors found o
 | Brochidodromous venation and entire to slightly crenulate margin | Anatomy described for *Citrus* and Rutaceae; **procedural model** with fixed seeds | `src/leafmodel.js` |
 | Spongy cells: ~35 × 19 µm (518 µm² of cross-section area; 9 layers) | Area measured on diploid Rangpur lime, 518 ± 32 µm² against 263 ± 10 µm² in the palisade (Allario et al. 2011); the layer count, 8–10, in *Citrus × limon* (Coutinho et al. 2026) | `src/tissue.js` |
 | Cells of the lower epidermis: 271 µm² each, a hexagonal grid of 17.7 µm (stomatal index 11.6 %) | Stomatal index of 11.2–23.7 % and cells of 13.8–44.9 × 6.9–13.8 µm, on a fresh *C. limon* leaf (Ogundare and Saheed 2012) | `src/tissue.js` |
-| Speed limits of the zoom: 2.4 decades/s on the wheel and 0.42 in the flights | Measurements made in this project (HISTORY.en.md) | `src/main.js` |
+| Speed limits of the zoom: 2.4 decades/s on the wheel and 0.42 in the flights | Measurements made in this project ("Accuracy" section) | `src/main.js` |
 | Contact shadow on the wall of the opened cell (attribute `aA`) | Worked out per vertex when the cell is built | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
 | Guard cells: 6 chloroplasts per cell, small and with fewer grana | An estimate, between the review by Santelia and Lawson 2016 (10 to 15) and the only count found in lemon (Bhuvaneswari et al. 2020: ~3.6 per stoma, uncertain). Shape, wall and place of the organelles: general knowledge | `src/focus.js`, `src/main.js` |
 | Blade opaque in natural light (no translucency drawn) | Transmittance of only 2% in the green (550 nm) on a mature orange leaf (Gausman et al. 1972) | `src/leaf.js` |
