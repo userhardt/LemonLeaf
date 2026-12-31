@@ -1150,7 +1150,10 @@ async function goCell(i, type) {
 }
 function goLevel(i) {
   const tok = ++tourToken;
-  if (i === 0) leaf.setSelected(null);                // the whole leaf: the part that was found or clicked is let go, and the panel follows
+  if (i === 0) {                                      // the whole leaf: the part that was found or clicked is let go, and the panel follows at once
+    leaf.setSelected(null);
+    if (stage(lastW) === 'leaf') leafPanel();
+  }
   return levelFlights(i, () => tok === tourToken);
 }
 

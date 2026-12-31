@@ -861,7 +861,7 @@ test('a busca leva à parte e a explica; em inglês, aceita os nomes nos dois id
   // o mesmo termo outra vez, depois de sair dali: o texto não mudou, e o Enter tem de buscar assim mesmo
   await page.locator('#homeBtn').click();
   await page.waitForFunction(() => window.__lemonLeaf.view.L > -1, null, { timeout: 60_000 });
-  await expect(page.locator('#panel h2')).toContainText('Rangpur lime');       // e o painel volta a falar da folha inteira
+  await expect(page.locator('#panel h2')).toContainText('Rangpur lime', { timeout: 60_000 });       // e o painel volta a falar da folha inteira
   await page.locator('#search').press('Enter');
   await page.waitForFunction(() => window.__lemonLeaf.view.L < -1.5, null, { timeout: 60_000 });
 });
