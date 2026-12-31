@@ -3,6 +3,7 @@ import { LeafScene } from './leaf.js';
 import { Section, LAYERS } from './section.js';
 import { TissueScene, CELL_TYPES, BLOCK_W, BLOCK_D } from './tissue.js';
 import { ChloroScene, STEPS, PATCH } from './chloro.js';
+import { CHL_COVER } from './plastid.js';
 import { openCalvin } from './calvin.js';
 import { openPhotoresp } from './photoresp.js';
 import { underSite, lowerPoint, lowerLeaf } from './under.js';
@@ -490,7 +491,7 @@ function cellPanel() {
     <p>Em <i>Citrus</i> esse trajeto pesa: as folhas são grossas e compactas, e a condutância do mesofilo ao CO₂ é baixa, a ponto de limitar a fotossíntese mesmo com os estômatos abertos. O gargalo não está nos espaços de ar, e sim na passagem pela parede molhada e pelo citoplasma até o cloroplasto. Numa tangerina medida junto com outras catorze espécies, a parede do mesofilo era das mais grossas (~0,5 µm) e os cloroplastos cobriam só cerca de um terço da superfície das células voltada para o ar: a menor cobertura das quinze, e também a menor condutância.</p>
     <p>Quando a RuBisCO pega O₂ em vez de CO₂, cloroplasto, <b>peroxissomo</b> e <b>mitocôndria</b> reciclam o produto juntos (fotorrespiração); por isso ficam encostados. <button class="btn small" id="respBtn">Ver a fotorrespiração</button></p>
     <h3>O que há dentro</h3><ul class="layers parts">${parts}</ul>
-    <p class="muted">Clique num componente para destacá-lo na lista. O número de cloroplastos é uma estimativa: é quantos cabem junto à parede, e no desenho eles cobrem ~${spongy ? 50 : 60}% dela, talvez mais do que na folha real. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.</p>${spongy ? tr`<div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button></div>` : ''}`, (spongy ? 'spongy:' : 'cell:') + (sel || ''));
+    <p class="muted">Clique num componente para destacá-lo na lista. Não foi achada contagem publicada de cloroplastos por célula em <i>Citrus</i>, e o número é uma estimativa: no desenho eles cobrem ~${Math.round(CHL_COVER * 100)}% da parede, a parte medida em tangerina. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.</p>${spongy ? tr`<div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button></div>` : ''}`, (spongy ? 'spongy:' : 'cell:') + (sel || ''));
   if (spongy) $('toCell').onclick = () => goLevel(4);
   $('veinBtn').onclick = () => goVein();
   $('respBtn').onclick = showPhotoresp;
@@ -520,7 +521,7 @@ function chlPanel(force) {
       <p>As reações dependentes de luz acontecem nesta membrana e o ciclo de Calvin no estroma em volta. Na realidade a cadeia inteira leva de picossegundos (absorção) a milissegundos (citocromo b₆f); a animação está muito desacelerada. O PSII e o citocromo b₆f ficam nas membranas empilhadas; o PSI e a ATP sintase, só nas que tocam o estroma, porque não cabem no vão de ~3 nm entre dois tilacoides. Balanço do fluxo linear: 2 H₂O + 2 NADP⁺ + ~2,6 ADP + ~2,6 Pi + luz → O₂ + 2 NADPH + ~2,6 ATP (12 H⁺ por O₂; 14 H⁺ para cada 3 ATP).</p>
       <p>O ciclo de Calvin gasta 3 ATP para cada 2 NADPH, um pouco mais de ATP do que o fluxo linear dá. O que falta vem sobretudo do fluxo cíclico em volta do PSI: a ferredoxina devolve elétrons à plastoquinona, e o citocromo b₆f bombeia prótons sem que se forme NADPH.</p>`
     : tr`<h2>Cloroplasto</h2>
-      <p class="sub">~5 × 3,5 × 1,5 µm · um dos ~${tissue.info?.perCell ?? 50} cloroplastos desta célula</p>
+      <p class="sub">~5 × 3,5 × 1,5 µm · um dos ~${tissue.info?.perCell ?? 35} cloroplastos desta célula</p>
       <p>Descende de uma cianobactéria que foi englobada há mais de 1,5 bilhão de anos: tem DNA e ribossomos próprios e duas membranas no envelope. Dentro, os tilacoides captam a luz: formam pilhas irregulares (os <b>grana</b>, com 4 a 27 tilacoides, 10 em média), e em volta delas sobem em hélice as <b>lamelas do estroma</b>, que ligam tudo num só sistema. O estroma, cheio de RuBisCO, fixa o CO₂; o excesso vira grãos de amido. As gotas âmbar são plastoglóbulos, reservas de lipídios presas às bordas dos tilacoides. Continue o zoom até a membrana de um tilacoide.</p>`;
   showPanel(tr`${top}${day.night || !deep ? dayCard() : ''}${deep ? '' : sickBox('chl')}
     <div class="row"><button class="btn" id="fireBtn">${tr(day.night ? '☀ Amanhecer e iluminar' : '☀ Iluminar (iniciar o ciclo)')}</button>
@@ -1147,7 +1148,11 @@ async function goCell(i, type) {
   if (tok !== tourToken || !frozen?.key) return;
   selectedCell = { type }; panelKey = ''; tissuePanel();
 }
-function goLevel(i) { const tok = ++tourToken; return levelFlights(i, () => tok === tourToken); }
+function goLevel(i) {
+  const tok = ++tourToken;
+  if (i === 0) leaf.setSelected(null);                // the whole leaf: the part that was found or clicked is let go, and the panel follows
+  return levelFlights(i, () => tok === tourToken);
+}
 
 // On the thylakoid the last steps of the cycle (PSI, NADPH, ATP synthase, RuBisCO) happen beside the patch the view goes down to,
 // off the screen or under the panel. While the view stays where the flight left it, it draws back for them and comes in again for the next cycle.

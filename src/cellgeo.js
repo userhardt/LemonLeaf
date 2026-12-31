@@ -1,6 +1,6 @@
 // Geometry of the cells (µm): outlines, walls, plastid plates and their sections, merged by the thousand.
 import * as THREE from 'three';
-import { plastidPoint } from './plastid.js';
+import { plastidPoint, CHL_NET } from './plastid.js';
 
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion;
 const UP = new V3(0, 1, 0);
@@ -133,13 +133,13 @@ export function shell(M, o, rows, seg, seed, nPl, inside = false, top = false) {
     const dy = (b.y - a.y) || 1e-6, sl = (o.mean * b.k - b.ins) - (o.mean * a.k - a.ins), l = hypot(dy, sl), nh = dy / l, ny = -sl / l;
     for (let c = 0; c <= seg; c++) {
       o.at(c / seg * TAU, w.ins, w.k, _p);
-      M.v(_p[0], w.y, _p[1], _p[2] * nh * sg, ny * sg, _p[3] * nh * sg, nPl ? c / seg * nPl : arc[r] * cos(c / seg * TAU) / 4.6, nPl ? w.y : arc[r] * sin(c / seg * TAU), seed, nPl);
+      M.v(_p[0], w.y, _p[1], _p[2] * nh * sg, ny * sg, _p[3] * nh * sg, nPl ? c / seg * nPl : arc[r] * cos(c / seg * TAU) / CHL_NET[0], nPl ? w.y : arc[r] * sin(c / seg * TAU), seed, nPl);
     }
   }
   M.grid(i0, R, seg + 1, inside);
   const cap = (w, dir) => {
     const ic = M.v(o.cx, w.y, o.cz, 0, dir * sg, 0, 0, 0, seed, nPl), j0 = M.n;   // plane coordinates on the flat ends
-    for (let c = 0; c <= seg; c++) { o.at(c / seg * TAU, w.ins, w.k, _p); M.v(_p[0], w.y, _p[1], 0, dir * sg, 0, (_p[0] - o.cx) / 4.6, _p[1] - o.cz, seed, nPl); }
+    for (let c = 0; c <= seg; c++) { o.at(c / seg * TAU, w.ins, w.k, _p); M.v(_p[0], w.y, _p[1], 0, dir * sg, 0, (_p[0] - o.cx) / CHL_NET[0], _p[1] - o.cz, seed, nPl); }
     for (let c = 0; c < seg; c++) if ((dir > 0) !== inside) M.I.push(ic, j0 + c + 1, j0 + c); else M.I.push(ic, j0 + c, j0 + c + 1);
   };
   cap(rows[0], -1);
@@ -153,6 +153,15 @@ export function columnRows(y0, y1, ins, rr, n, yTop = Infinity) {
   for (let i = 1; i < n; i++) rows.push({ y: a + e + (b - a - 2 * e) * i / n, ins, k: 1 });
   for (const h of [1, 0.4, 0.12, 0]) rows.push({ y: b - e * h, ins: ins + end(e * h), k: 1 });
   return cutRows(rows, yTop);
+}
+// area (µm²) of the wall of an ovoid of mean radius R and half height h, the shape of ovoidRows
+export function ovoidArea(R, h, n = 24) {
+  let A = 0, y0 = -h, r0 = 0;
+  for (let i = 1; i <= n; i++) {
+    const s = sin(-PI / 2 + PI * i / n), y = h * s, r = R * Math.pow(max(0, 1 - Math.pow(abs(s), 2.3)), 1 / 2.3);
+    A += PI * (r + r0) * hypot(y - y0, r - r0); y0 = y; r0 = r;
+  }
+  return A;
 }
 // rows of an ovoid centred at yc, half height h
 export function ovoidRows(yc, h, ins, n, yTop = Infinity) {

@@ -309,8 +309,7 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
   limon* o lacunoso tem de oito a dez camadas (Coutinho et al. 2026). As duas medidas só cabem numa folha de 250 µm
   se a célula for achatada, como a literatura também a descreve (Borsuk et al. 2022): no modelo ela tem ~35 × 19 µm,
   em 9 camadas. A área do paliçádico (357 µm² no modelo) fica acima da medida, que é um piso: um corte ao acaso
-  raramente passa pelo meio da célula. Os ~83 cloroplastos por célula do lacunoso são uma conta, não uma contagem:
-  os que cabem na parede com o espaçamento que têm no paliçádico.
+  raramente passa pelo meio da célula.
 - **O que Coutinho et al. (2026) confirmam em *Citrus × limon*:** duas camadas de paliçádico, raramente três;
   idioblastos com cristais de oxalato de cálcio sob as duas epidermes, os de baixo menores; folha hipoestomática; e,
   na nervura central, um sistema vascular em anel, com medula no centro e delimitado por fibras. Segundo eles, as
@@ -364,17 +363,13 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
   acaso atravessa a placa fora do meio, dando um comprimento menor que o real. A mesma folha tem 200,7 ± 7,9 µm de
   espessura, **duas** camadas de paliçádico (55,7 µm) e lacunoso de 128,7 µm: as duas camadas e a proporção entre
   paliçádico e lacunoso do modelo batem com essa folha, embora a espessura seja a do limão-cravo. A célula em foco
-  tem ~11 × 35 µm e dezenas de cloroplastos; o número vem da geometria (quantos cabem junto à parede). O vacúolo é
-  ~70–80 % do volume em folhas de cevada e espinafre. Somando as células do bloco de tecido (paliçádico em duas
-  camadas, com ~50–60 cloroplastos por célula, e lacunoso com ~83), o modelo tem ~1,5 a 2 milhões de cloroplastos
-  por mm² de folha; numa lâmina de ~2.500 mm² são alguns bilhões. É uma conta do modelo, não uma contagem em
-  limão-cravo. Não foi encontrada nenhuma contagem de cloroplastos por célula em folha de *Citrus* em artigo
-  revisado por pares. As ~50–60 por célula de paliçádico que a geometria do modelo produz caem em cima do valor que
-  se cita como típico de paliçádico em geral, mas isso é coincidência confortável, não fonte. No desenho os
-  cloroplastos cobrem ~60 % da parede no paliçádico e cerca de metade no lacunoso. Em tangerina os cloroplastos
-  cobrem 0,32 da superfície voltada para o ar (Tomás et al. 2013): as duas medidas não são a mesma, mas o desenho
-  pode ter cloroplastos demais, e o painel diz isso. Com essa cobertura, o mesmo desenho teria ~30 por célula do
-  paliçádico e ~53 por célula do lacunoso.
+  tem ~11 × 35 µm e ~35 cloroplastos. O vacúolo é ~70–80 % do volume em folhas de cevada e espinafre.
+- **Cloroplastos por célula do mesofilo.** Não foi encontrada nenhuma contagem em folha de *Citrus* em artigo revisado
+  por pares. O número sai da cobertura medida em tangerina: os cloroplastos cobrem 0,32 da parede voltada para o ar
+  (Tomás et al. 2013). Com essa parte da parede coberta, e ~12 µm² por cloroplasto, são em média ~32 por célula do
+  paliçádico (~35 na célula em foco) e ~73 por célula do lacunoso, que tem mais que o dobro de parede. No bloco isso dá
+  ~1,2 milhão por mm² de folha, ou perto de 3 bilhões numa lâmina de ~2.500 mm². É uma estimativa: a medida é de outra
+  espécie, e só da parede em contato com o ar; o desenho usa a mesma parte também onde as células se tocam.
 - **Cloroplastos das células-guarda.** O desenho usa 6 por célula, uma estimativa. Uma revisão fala em 10 a 15 (Santelia
   e Lawson 2016), mas o número muda com a espécie e com a ploidia: em melancia diploide são 5 a 7 (Jaskani et al. 2005).
   Em *Citrus limon* só foi achada uma contagem: ~3,6 por estômato na planta diploide e ~9,8 na tetraploide, lidos no
@@ -579,6 +574,7 @@ tests/             testes de navegador (Playwright)
 | Idioblastos com cristais e distribuição do cálcio na folha | Storey e Leigh 2004 (limão-rugoso) | `src/tissue.js`, `src/info.js` |
 | Fotossíntese e estratégia na seca do limão-cravo | Santana-Vieira et al. 2016 | `src/day.js`, `src/info.js` |
 | Tristeza, morte súbita dos citros e domínio do limão-cravo como porta-enxerto | Maccheroni et al. 2005 (lido em parte); mudas novas em São Paulo: Devite et al. 2025 e Rossi et al. 2026 (lidos em parte) | `src/info.js` |
+| Cloroplastos do mesofilo: ~32 por célula do paliçádico e ~73 do lacunoso | Estimativa pela cobertura da parede medida em tangerina, 0,32 (Tomás et al. 2013); sem contagem em *Citrus* | `src/plastid.js`, `src/focus.js` |
 | Número de cloroplastos da folha | Conta do próprio modelo (células do bloco × área da lâmina) | `src/main.js`, `src/tissue.js` |
 | Ciclo do dia: estômatos, depressão do meio-dia, amido | Ribeiro e Machado 2007; Ribeiro et al. 2012 (resumo); resumos de busca sobre trocas gasosas em *Citrus* e amido em *Arabidopsis*; curvas qualitativas | `src/day.js` |
 | Fechamento dos estômatos ao meio-dia: hidráulica, não ABA; sensibilidade ao ar seco | Romero-Trigueros et al. 2021 (toranjeira e tangerina); Hernandez-Santana et al. 2023 (limoeiro entre cinco fruteiras) | `src/day.js` |

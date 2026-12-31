@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { LINING, SHEATH, GLAND_CELL } from './leafmodel.js';
 import { STARCH, PORE, SICK } from './day.js';
+import { CHL_COVER, CHL_NET } from './plastid.js';
 
 const COMMON = `
 varying vec2 vU; flat varying vec2 vS; varying vec3 vP;
@@ -42,15 +43,19 @@ float granaSpots(vec2 um, float sd, float px){
   return (1.0 - smoothstep(r * 0.6, r, g.y)) * (1.0 - smoothstep(0.12, 0.4, px));
 }`;
 
-// the plastid layer of a cell seen as a surface (outside, through the wall; or inside, from the vacuole)
+// the plastid layer of a cell seen as a surface (outside, through the wall; or inside, from the vacuole): one
+// disc in each cell of the lattice, as large as the share of the wall that they cover (plastid.js)
 const MOTTLE = `
+const float DISC = ${Math.sqrt(CHL_COVER / Math.PI).toFixed(4)};
 vec3 plastidLayer(vec2 u, float sd, float n, vec3 gap){
-  vec4 w = cells(vec2(u.x, u.y / 3.7), sd, n, 0.45);
-  float pl = smoothstep(0.03, 0.13, w.x), k = h2(w.zw + sd * 9.0);
+  vec4 w = cells(vec2(u.x, u.y / ${CHL_NET[1].toFixed(1)}), sd, n, 0.45);
+  float a = max(0.03, fwidth(w.y) * 0.7), k = h2(w.zw + sd * 9.0);
+  float pl = (1.0 - smoothstep(DISC - a, DISC + a, w.y)) * smoothstep(0.0, 0.06, w.x);
+  pl = mix(pl, ${CHL_COVER.toFixed(2)}, smoothstep(0.2, 0.5, a));                    // far away only the share is left
   vec3 gr = mix(vec3(0.085, 0.225, 0.030), vec3(0.17, 0.36, 0.055), k);
-  gr *= 0.72 + 0.42 * smoothstep(0.0, 0.5, w.x);
+  gr *= 1.10 - 0.40 * smoothstep(0.08, DISC, w.y);
   float px = fwidth(u.y);
-  gr *= 1.0 - 0.35 * granaSpots(vec2(u.x * 4.6, u.y), sd, px);
+  gr *= 1.0 - 0.35 * granaSpots(vec2(u.x * ${CHL_NET[0].toFixed(1)}, u.y), sd, px);
   return mix(gap, gr, pl);
 }`;
 

@@ -17,7 +17,8 @@ import * as THREE from 'three';
 import { Rng, jitterTable, JIT_N } from './rng.js';
 import { leafModel, thickness, minorAllowed, freeEndings, AREOLE, MINOR_R, EPI_CELL, GX0, GY0 } from './leafmodel.js';
 import { cellMaterial, membraneMaterial, xylemMaterial, DEPTH_LIGHT, OPENED } from './cellshaders.js';
-import { cellTools, mergedMeshes, record, focusOn, SPONGY_CHL } from './focus.js';
+import { cellTools, mergedMeshes, record, focusOn, palisadeChl, spongyChl } from './focus.js';
+import { CHL_NET } from './plastid.js';
 import { buildVein } from './vein.js';
 import { buildGland } from './gland.js';
 import { dayAt, HOUR0, PORE, SICK } from './day.js';
@@ -254,8 +255,8 @@ export class TissueScene {
         if (layer === 0) this.columns.push(col);
         if (zone === 3 || hypot(p.x, p.z) > WIN || (layer === 1 && p.x < b12 - 34) || (vein && zone === 2)) continue;   // the second layer only shows at the step
         const shrink = rng.range(0.965, 1), o = voronoiOutline(p.x, p.z, nb(p), 11, shrink, 6.2), seed = rng.next();
-        const y0 = yOf(d1 - rng.range(0.4, 2.4)), y1 = yOf(d0 + 0.5), nP = max(3, round(o.per / 4.6)), nuc = rng.next() < 0.35 ? rng.range(0, TAU) : null;
-        count.drawn++; count.chl += nP * 8;
+        const y0 = yOf(d1 - rng.range(0.4, 2.4)), y1 = yOf(d0 + 0.5), nP = max(3, round(o.per / CHL_NET[0])), nuc = rng.next() < 0.35 ? rng.range(0, TAU) : null;
+        count.drawn++; count.chl += palisadeChl(o, y1 - y0);
         const [ranges] = record(K, () => {
           shell(mesher('outer', zone), o, columnRows(y0, y1, 0, 3, 2), 14, seed, nP, false, true);
           if (zone !== 1 || layer !== 0) return;
@@ -372,13 +373,10 @@ export class TissueScene {
       if (zone === 2 && !spot && yc - c.y > -0.25 * h && yc - c.y < 0.6 * h) this.cells.push({ kind: 'spongy', x: c.x, z: c.z, zone, o, yc: c.y, h, seed, nuc, ranges });
      }
     }
-    // 83 and not the 26 of before: the chloroplasts line the wall, so their number per cell follows the
-    // cell's SURFACE. Flattening does not just scale it - a 18,8 x 16,1 x 9,5 um ellipsoid has 2724 um2 of
-    // surface against the old 856, a factor of 3,18, more than the 2,51 a plain 1,587x sphere would give,
-    // because a flat cell carries more wall for its volume. That is also why spongy tissue is built this
-    // way: it is the shape that puts the most wall against the air. Fewer, bigger cells with more plastids
-    // each still leave less wall per volume, so the block's total falls - real anatomy, not an artefact.
-    count.chl += count.spongy * SPONGY_CHL;
+    // the chloroplasts line the wall, so their number follows the cell's SURFACE, and a flat cell carries more wall for its
+    // volume than a round one: that is why spongy tissue is built this way. The hidden cells are not drawn: a mean one, of
+    // 17,5 um of radius and 9,5 of half height, stands for all
+    count.chl += count.spongy * spongyChl({ mean: 17.5 }, 9.5);
 
     // ---- lower epidermis seen from inside the leaf, with the stomata
     if (!vein) {

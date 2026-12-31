@@ -3,6 +3,14 @@
 // z width. In the Citrus micrographs the chloroplasts are plates ~4-6 µm long and ~1-1.5 µm thick that
 // follow the curve of the wall, not free ellipsoids.
 export const CHL_AX = [2500, 760, 1750];
+// How much of the wall the chloroplasts cover: 0.32 +- 0.02 of the surface that faces the air (Sc/Sm) in mandarin, a parent
+// of Rangpur lime, the lowest of fifteen species (Tomas et al. 2013, README). No count per cell was found for Citrus, so the
+// number follows from this: that share of the wall, over the ~12 µm² that each one covers. The walls between cells that
+// touch are given the same share, which was not measured.
+export const CHL_COVER = 0.32, CHL_FACE = 12;
+export const chlCount = (wall) => Math.round(CHL_COVER * wall / CHL_FACE);
+// closed cells only paint them: a lattice (µm along the wall, µm up) whose cell is the wall that belongs to one of them
+export const CHL_NET = [6.6, 5.7];
 const BEND = 1 / (2 * 9000);                      // the plate follows the rounded floor of the cell
 export const plastidBend = (x, z) => (x * x + z * z) * BEND;
 // outline: slightly squarer than an ellipse, with a shallow waviness

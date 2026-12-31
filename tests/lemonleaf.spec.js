@@ -199,6 +199,21 @@ test('celular: painéis não se sobrepõem', async ({ browser, browserName }) =>
   await ctx.close();
 });
 
+// parte da parede da célula em foco, abaixo do corte, que tem um cloroplasto na frente
+const wallCover = (page) => page.evaluate(() => {
+  const t = window.__lemonLeaf.tissue, f = t.focal, c = t.cells[f.index], round = f.kind === 'spongy', o = round ? c.o : c.fo, V = f.top.constructor;
+  const y0 = round ? c.yc - c.h : c.y0, k = (y) => (round ? Math.pow(Math.max(0, 1 - Math.pow(Math.abs((y - c.yc) / c.h), 2.3)), 1 / 2.3) : 1);
+  const P = f.chl.map((q) => ({ pos: q.pos, inv: q.quat.clone().invert(), ax: q.ax })), n = 90, dy = (f.top.y - y0) / n;
+  let all = 0, on = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < 180; j++) {
+    const y = y0 + (i + 0.5) * dy, a = j * Math.PI / 90, r = o.rad(a) * k(y), dA = r * Math.hypot(dy, o.rad(a) * (k(y + dy / 2) - k(y - dy / 2)));
+    const w = new V(o.cx + Math.cos(a) * r, y, o.cz + Math.sin(a) * r);
+    all += dA;
+    if (P.some((q) => { const d = w.clone().sub(q.pos).applyQuaternion(q.inv); return (d.x / q.ax[0]) ** 2 + (d.z / q.ax[2]) ** 2 < 1 && Math.abs(d.y) < 2.6; })) on += dA;
+  }
+  return on / all;
+});
+
 test('a célula aberta tem as organelas, e o painel e a busca as explicam', async ({ page }) => {
   await runSim(page, 'sim=level&to=4&secs=24');
   const r = await page.evaluate(() => {
@@ -207,8 +222,9 @@ test('a célula aberta tem as organelas, e o painel e a busca as explicam', asyn
     return { types: [...types], perCell: t.info.perCell, chl: t.focal.chl.length, dive: t.topChloroplast(), labels: t.labelsSpec.map((l) => l.text), finite: t.focal.chl.every((c) => Number.isFinite(c.pos.x + c.pos.y + c.pos.z)) };
   });
   for (const k of ['wall', 'cytoplasm', 'chloroplast', 'nucleus', 'mitochondrion', 'peroxisome', 'golgi', 'er', 'palisade', 'spongy', 'guard', 'crystal']) expect(r.types, k).toContain(k);
-  expect(r.perCell).toBeGreaterThan(20);
-  expect(r.perCell).toBeLessThan(110);
+  expect(r.perCell).toBeGreaterThan(25);
+  expect(r.perCell).toBeLessThan(45);
+  expect(Math.abs(await wallCover(page) - 0.32)).toBeLessThan(0.05);       // a cobertura medida em tangerina (README)
   expect(r.finite).toBe(true);
   expect(r.dive).toBe(r.chl - 1);
   for (const l of ['Parede celular', 'Núcleo', 'Vacúolo', 'Mitocôndria', 'Peroxissomo']) expect(r.labels).toContain(l);
@@ -264,11 +280,13 @@ test('célula do lacunoso: organelas, e o link volta à mesma célula', async ({
     const inside = f.chl.every(({ pos }) => { const d = Math.hypot(pos.x - c.o.cx, pos.z - c.o.cz) / c.o.rad(Math.atan2(pos.z - c.o.cz, pos.x - c.o.cx)); return d < 1 && pos.y > c.yc - c.h * dome(d) + 0.5 && pos.y < f.top.y + 1; });
     let near = 1e9;                                        // e nenhum se sobrepõe a outro
     f.chl.forEach((p, i) => f.chl.forEach((q, j) => { if (j > i) near = Math.min(near, p.pos.distanceTo(q.pos)); }));
-    return { index: f.index, types: [...new Set(t.pickables.map((o) => o.userData.type))], n: f.chl.length, dive: f.dive, inside, near, labels: t.labelsSpec.map((l) => l.text), url: z.viewLink() };
+    return { index: f.index, perCell: t.info.perCell, types: [...new Set(t.pickables.map((o) => o.userData.type))], n: f.chl.length, dive: f.dive, inside, near, labels: t.labelsSpec.map((l) => l.text), url: z.viewLink() };
   });
   for (const k of ['wall', 'cytoplasm', 'chloroplast', 'nucleus', 'mitochondrion', 'peroxisome', 'golgi', 'er', 'vacuole']) expect(a.types, k).toContain(k);
   expect([a.dive, a.inside]).toEqual([a.n - 1, true]);
   expect(a.near).toBeGreaterThan(2);
+  expect(Math.abs(await wallCover(page) - 0.32)).toBeLessThan(0.05);
+  expect(a.perCell).toBeGreaterThan(60); expect(a.perCell).toBeLessThan(90);
   expect(a.labels).toContain('O zoom entra neste cloroplasto');
   // a mesma célula, pelo link
   await page.goto('about:blank');
@@ -843,6 +861,7 @@ test('a busca leva à parte e a explica; em inglês, aceita os nomes nos dois id
   // o mesmo termo outra vez, depois de sair dali: o texto não mudou, e o Enter tem de buscar assim mesmo
   await page.locator('#homeBtn').click();
   await page.waitForFunction(() => window.__lemonLeaf.view.L > -1, null, { timeout: 60_000 });
+  await expect(page.locator('#panel h2')).toContainText('Rangpur lime');       // e o painel volta a falar da folha inteira
   await page.locator('#search').press('Enter');
   await page.waitForFunction(() => window.__lemonLeaf.view.L < -1.5, null, { timeout: 60_000 });
 });

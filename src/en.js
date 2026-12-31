@@ -490,8 +490,8 @@ export const EN = {
     'When RuBisCO takes O₂ instead of CO₂, chloroplast, <b>peroxisome</b> and <b>mitochondrion</b> recycle the product together (photorespiration); that is why they sit side by side.',
   'Ver a fotorrespiração':
     'See photorespiration',
-  'Clique num componente para destacá-lo na lista. O número de cloroplastos é uma estimativa: é quantos cabem junto à parede, e no desenho eles cobrem ~{5}% dela, talvez mais do que na folha real. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.':
-    'Click a component to highlight it in the list. The number of chloroplasts is an estimate: it is how many fit along the wall, and in the drawing they cover ~{5}% of it, perhaps more than in the real leaf. Keep zooming: the view goes down through the vacuole to a chloroplast lying at the bottom of the cell.',
+  'Clique num componente para destacá-lo na lista. Não foi achada contagem publicada de cloroplastos por célula em <i>Citrus</i>, e o número é uma estimativa: no desenho eles cobrem ~{5}% da parede, a parte medida em tangerina. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.':
+    'Click a component to highlight it in the list. No published count of chloroplasts per cell was found for <i>Citrus</i>, and the number is an estimate: in the drawing they cover ~{5}% of the wall, the share measured in mandarin. Keep zooming: the view goes down through the vacuole to a chloroplast lying at the bottom of the cell.',
   'Fotossíntese na membrana do tilacoide':
     'Photosynthesis in the thylakoid membrane',
   'Margem de um granum, vista de cima · estroma por cima, lúmen embaixo':

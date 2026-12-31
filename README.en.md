@@ -309,8 +309,7 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
   the spongy layer has eight to ten layers (Coutinho et al. 2026). The two measurements only fit into a leaf of 250
   µm if the cell is flattened, which is also how the literature describes it (Borsuk et al. 2022): in the model it
   is ~35 × 19 µm, in 9 layers. The palisade area (357 µm² in the model) is above the measured one, which is a floor:
-  a random section seldom goes through the middle of the cell. The ~83 chloroplasts per spongy cell are worked out,
-  not counted: those that fit along the wall with the spacing they have in the palisade.
+  a random section seldom goes through the middle of the cell.
 - **What Coutinho et al. (2026) confirm in *Citrus × limon*:** two palisade layers, rarely three; idioblasts with
   calcium oxalate crystals under both epidermises, the lower ones smaller; a hypostomatic leaf; and, in the midrib,
   a vascular system in a ring, with a pith in the centre and bounded by fibres. According to them the oil cavities
@@ -363,17 +362,14 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
   drawing, but it was measured in section, and a random section crosses the plate off its middle, giving a length
   shorter than the real one. The same leaf is 200.7 ± 7.9 µm thick, with **two** palisade layers (55.7 µm) and a
   spongy layer of 128.7 µm: the two layers and the model's palisade-to-spongy proportion match that leaf, though the
-  thickness used is that of Rangpur lime. The cell in focus is ~11 × 35 µm and has dozens of chloroplasts; the
-  number comes from the geometry (how many fit along the wall). The vacuole is ~70–80% of the volume in leaves of
-  barley and spinach. Adding up the cells of the tissue block (palisade in two layers, with ~50–60 chloroplasts per
-  cell, and spongy with ~83), the model has ~1.5 to 2 million chloroplasts per mm² of leaf; over a blade of ~2,500
-  mm² that is a few billion. It is a count of the model, not a count in Rangpur lime. No count of chloroplasts per
-  cell in a *Citrus* leaf was found in a peer-reviewed paper. The ~50–60 per palisade cell that the model's geometry
-  gives land on the figure usually quoted as typical for palisade cells in general, but that is a comfortable
-  coincidence, not a source. In the drawing the chloroplasts cover ~60% of the wall in the palisade and about half
-  of it in the spongy cells. In mandarin the chloroplasts cover 0.32 of the surface facing the air (Tomás et al.
-  2013): the two measures are not the same, but the drawing may have too many chloroplasts, and the panel says so. With
-  that coverage the same drawing would have ~30 per palisade cell and ~53 per spongy cell.
+  thickness used is that of Rangpur lime. The cell in focus is ~11 × 35 µm and has ~35 chloroplasts. The
+  vacuole is ~70–80% of the volume in leaves of barley and spinach.
+- **Chloroplasts per mesophyll cell.** No count in a *Citrus* leaf was found in a peer-reviewed paper. The number comes
+  from the coverage measured in mandarin: the chloroplasts cover 0.32 of the wall facing the air (Tomás et al. 2013). With
+  that share of the wall covered, and ~12 µm² for each chloroplast, there are on average ~32 per palisade cell (~35 in the
+  cell in focus) and ~73 per spongy cell, which has more than twice the wall. In the block that gives ~1.2 million per mm²
+  of leaf, or close to 3 billion over a blade of ~2,500 mm². It is an estimate: the measurement is from another species,
+  and only of the wall in contact with the air; the drawing uses the same share where the cells touch each other too.
 - **Chloroplasts of the guard cells.** The drawing uses 6 per cell, an estimate. A review gives 10 to 15 (Santelia and
   Lawson 2016), but the number changes with the species and with ploidy: in diploid watermelon there are 5 to 7 (Jaskani et
   al. 2005). In *Citrus limon* only one count was found: ~3.6 per stoma in the diploid plant and ~9.8 in the tetraploid,
@@ -580,6 +576,7 @@ tests/             browser tests (Playwright)
 | Crystal idioblasts and distribution of calcium in the leaf | Storey and Leigh 2004 (rough lemon) | `src/tissue.js`, `src/info.js` |
 | Photosynthesis and drought strategy of Rangpur lime | Santana-Vieira et al. 2016 | `src/day.js`, `src/info.js` |
 | Tristeza, citrus sudden death and Rangpur lime's dominance as a rootstock | Maccheroni et al. 2005 (read in part); new nursery plants in São Paulo: Devite et al. 2025 and Rossi et al. 2026 (read in part) | `src/info.js` |
+| Chloroplasts of the mesophyll: ~32 per palisade cell and ~73 per spongy cell | An estimate from the share of the wall they cover in mandarin, 0.32 (Tomás et al. 2013); no count in *Citrus* | `src/plastid.js`, `src/focus.js` |
 | Number of chloroplasts in the leaf | Count of the model itself (cells of the block × area of the blade) | `src/main.js`, `src/tissue.js` |
 | Cycle of the day: stomata, midday depression, starch | Ribeiro and Machado 2007; Ribeiro et al. 2012 (abstract); search summaries on gas exchange in *Citrus* and starch in *Arabidopsis*; qualitative curves | `src/day.js` |
 | Stomatal closing at midday: hydraulics, not ABA; sensitivity to dry air | Romero-Trigueros et al. 2021 (grapefruit and mandarin); Hernandez-Santana et al. 2023 (lemon among five tree crops) | `src/day.js` |

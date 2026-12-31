@@ -5,10 +5,10 @@
 import * as THREE from 'three';
 import { Rng } from './rng.js';
 import { cellMaterial, membraneMaterial, nucleusMaterial } from './cellshaders.js';
-import { CHL_AX } from './plastid.js';
+import { CHL_AX, CHL_COVER, CHL_NET, chlCount } from './plastid.js';
 import {
   TAU, angDiff, Mesher, voronoiOutline, shell, columnRows, ovoidRows, ring, ellipseCap,
-  plateBody, plateCap, plastidGeometry, golgiGeometry, tubes as tubeMesh, guardPair,
+  plateBody, plateCap, plastidGeometry, golgiGeometry, tubes as tubeMesh, guardPair, ovoidArea,
 } from './cellgeo.js';
 
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion;
@@ -18,7 +18,8 @@ const { abs, min, max, sqrt, PI, sin, cos, asin, hypot, floor, round, atan2, exp
 // wall 0.5 µm: measured in mandarin mesophyll, 0.51 +- 0.07 µm, among the thickest of fifteen species and part of why CO2
 // reaches the chloroplast so poorly in Citrus (Tomas et al. 2013, README)
 export const WALL = 0.5;
-export const SPONGY_CHL = 83;                        // chloroplasts of a spongy cell (the count is explained in tissue.js)
+// chloroplasts of a cell, from the area of its wall (plastid.js). The top of a column is left out: it lies against the epidermis
+export const palisadeChl = (o, h) => chlCount(o.per * h + PI * o.mean ** 2), spongyChl = (o, h) => chlCount(ovoidArea(o.mean, h));
 const NEAR_PAL = 37, NEAR_SPO = 46;                  // µm around the cell in focus where the cells are drawn in detail
 const PLATE = CHL_AX.map(v => v * 1e-3);             // semi-axes of the plastid of the dive, µm
 
@@ -43,15 +44,16 @@ export function cellTools(K, cutY) {
     // where it touches a neighbour plasmodesmata cross the wall
     ring(mesher('wallcap', zone), o, y, k, 0, WALL, seg * 2, seed, (a) => (o.rad(a) < o.mean * 1.015 ? 1 : 0));
     ring(mesher('cyt', zone), o, y - 0.03, k, WALL, WALL + tc * 0.62, seg, seed, 0);
-    const per = o.per * k - TAU * (WALL + tc * 0.4), n = max(3, round(per / 4.75)), rot = opt.rot ?? rng.range(0, TAU);
+    // a cut meets on its outline the share of plastids that the wall has: each one takes ~4.5 µm of it
+    const n = max(3, round(o.per * k * CHL_COVER / 4.5)), rot = opt.away !== undefined ? opt.away + PI / n : rng.range(0, TAU);
     const plates = [], cm = mesher('chlcap', zone);
     for (let i = 0; i < n; i++) {
-      const c = { a0: rot + (i + rng.range(-0.05, 0.05)) / n * TAU, y0: y + rng.range(-0.9, 0.6), hl: per / n * 0.5 * rng.range(0.82, 0.97), hw: rng.range(1.5, 1.9), T: tc * rng.range(0.8, 1.15), in0: WALL + 0.1, k, seed: rng.next() };
+      const c = { a0: rot + (i + rng.range(-0.13, 0.13)) / n * TAU, y0: y + rng.range(-0.9, 0.6), hl: rng.range(1.95, 2.3), hw: rng.range(1.5, 1.9), T: tc * rng.range(0.8, 1.15), in0: WALL + 0.1, k, seed: rng.next() };
       if (opt.skip?.(c.a0, c.y0)) continue;
       plateCap(cm, o, c, y, detail ? 22 : 9);
       plates.push(c);
     }
-    if (rowsIn) shell(mesher('bowl', zone), o, rowsIn(WALL + tc * 0.95), seg, seed, opt.round ? 0 : max(3, round(o.per / 4.6)), true);
+    if (rowsIn) shell(mesher('bowl', zone), o, rowsIn(WALL + tc * 0.95), seg, seed, opt.round ? 0 : max(3, round(o.per / CHL_NET[0])), true);
     return plates;
   };
   // the places of the wall that the nucleus takes
@@ -173,10 +175,10 @@ function* openMesophyll(T, F, cell, rng) {
     const out = [];
     if (!focal) laid[1].push(new THREE.Matrix4().compose(new V3(S.o.cx, S.yc - S.h + WALL + 0.24 + PLATE[1], S.o.cz), new Q4().setFromAxisAngle(UP, r.range(0, TAU)), new V3(1, 1, 1)));   // on the pole; in the cell in focus it is the one of the dive
     const free = (a, v) => nuc === null || v < S.v1 - 6 || abs(angDiff(a, nuc)) * S.girth(v) > 4.6;
-    for (let v = 5.6, n = 0; v < S.v1 - 3.3; v += 4.1, n++) {
-      const per = TAU * (S.girth(v) - 1.2), m = max(1, floor(per / 5.5)), rot = r.range(0, TAU);
+    for (let v = 6.0, n = 0; v < S.v1 - 3.0; v += 4.2, n++) {
+      const per = TAU * (S.girth(v) - 1.2), m = max(1, round(per / 5.6)), rot = r.range(0, TAU);
       for (let j = 0; j < m; j++) {
-        const a = rot + (j + r.range(-0.05, 0.05)) / m * TAU, vv = v + r.range(-0.25, 0.25);
+        const a = rot + (j + r.range(-0.09, 0.09)) / m * TAU, vv = v + r.range(-0.4, 0.4);
         if (!free(a, vv)) continue;
         const k = r.range(0.86, 1.0), pos = S.at(a, vv, WALL + 0.1 + PLATE[1]).clone(), quat = new Q4().setFromRotationMatrix(frameQ(true));
         out.push({ pos, quat, ax: PLATE.map(x => x * k), T: _T.clone(), U: _U.clone(), N: _N.clone(), hl: PLATE[0] * k, hw: PLATE[2] * k, in0: WALL + 0.1, th: PLATE[1] * 2 * k, a, v: vv });
@@ -187,12 +189,12 @@ function* openMesophyll(T, F, cell, rng) {
   };
   // the plastids of the wall of a column below the cut, tier after tier
   const tiers = (o, y0, skip, r) => {
-    const list = [], nP = max(4, round((o.per - 3) / 4.75)), per = o.per - TAU * 0.9;
+    const list = [], nP = max(4, round((o.per - 3) / 5.6));
     for (let t = 1; t < 10; t++) {
-      const y = cut - 0.4 - t * 3.75, rot = r.range(0, TAU);
+      const y = cut - 0.4 - t * 4.7, rot = r.range(0, TAU);
       if (y < y0 + 2.6) break;
       for (let i = 0; i < nP; i++) {
-        const c = { a0: rot + (i + r.range(-0.06, 0.06)) / nP * TAU, y0: y + r.range(-0.4, 0.4), hl: per / nP * 0.5 * r.range(0.84, 0.97), hw: r.range(1.55, 1.85), T: 1.45 * r.range(0.85, 1.15), in0: 0.6, k: 1, seed: r.next() };
+        const c = { a0: rot + (i + r.range(-0.08, 0.08)) / nP * TAU, y0: y + r.range(-0.6, 0.6), hl: r.range(1.95, 2.3), hw: r.range(1.55, 1.85), T: 1.45 * r.range(0.85, 1.15), in0: 0.6, k: 1, seed: r.next() };
         if (!skip?.(c.a0, c.y0)) list.push(c);
       }
     }
@@ -219,7 +221,7 @@ function* openMesophyll(T, F, cell, rng) {
     for (const { c, q } of L) {
       if (hypot(c.p.x - f.x, c.p.z - f.z) > NEAR_PAL || !c.ranges) continue;
       yield;
-      const me = c === cell, r = me ? rng : new Rng(1 + floor(c.seed * 1e9)), nP = max(3, round(c.o.per / 4.6));
+      const me = c === cell, r = me ? rng : new Rng(1 + floor(c.seed * 1e9)), nP = max(3, round(c.o.per / CHL_NET[0]));
       const o = voronoiOutline(q.x, q.z, L.filter(n => n.q !== q && abs(n.q.x - q.x) < 19 && abs(n.q.z - q.z) < 19).map(n => n.q), 11, me ? 1 : c.shrink, 6.2);
       F.hide.push(...c.ranges);
       shell(X.mesher('outer', c.zone), o, columnRows(c.y0, c.y1, 0, 3, 2), 32, c.seed, nP, false, true);
@@ -269,7 +271,7 @@ function* focalCell(T, F, cell, { X, fill, zone, cut, body, laid, rng }) {
   const y0 = spongy ? cell.yc - cell.h : cell.y0, rows = spongy ? (ins) => ovoidRows(cell.yc, cell.h, ins, 28, cut) : (ins) => columnRows(cell.y0, cell.y1, ins, 3, 4, cut);
   const { v0, v1 } = S, H = v1 - v0;
   const na = rng.range(0.2, 0.9), skip = spongy ? (a) => abs(angDiff(a, na)) * o.mean < 4.6 : X.nucSkip(o, na);              // where the nucleus is
-  const plates = X.openCell(o, zone, cut, S.k, { seed: cell.seed, detail: true, skip, rot: na + (spongy ? 7.2 / o.mean : 0.45), seg: 48, rng });
+  const plates = X.openCell(o, zone, cut, S.k, { seed: cell.seed, detail: true, skip, away: na, seg: 48, rng });
   const all = fill(S, rows, plates, na, rng, true);
   yield;
   // the plates on the wall, as frames (x along, y to the wall, z up the cell; y to the vacuole for those laid on a round wall)
@@ -347,7 +349,7 @@ function* focalCell(T, F, cell, { X, fill, zone, cut, body, laid, rng }) {
   const opened = [[], []];
   plates.forEach((p, i) => {
     const gap = (plates[(i + 1) % plates.length].a0 - p.a0 + TAU) % TAU, a = p.a0 + gap / 2, kind = i % 3 === 1 ? 1 : 0;
-    if (gap * o.mean > 7) return;                                       // the nucleus is there
+    if (skip(a, cut)) return;                                           // the nucleus is there
     const rr = kind ? 0.46 : 0.40, el = kind ? 1 : 1.35, P = S.at(a, v1, depth(a, v1) + (kind ? 0.22 : 0.16)), t = _T.clone();
     _N.y = 0; _N.normalize();
     opened[kind].push(new THREE.Matrix4().compose(new V3(P.x, cut - 0.1, P.z), new Q4().setFromRotationMatrix(_b.makeBasis(t, UP, _w.crossVectors(t, UP))), new V3(rr * el, rr * 1.2, rr)));
@@ -442,7 +444,7 @@ function* focalCell(T, F, cell, { X, fill, zone, cut, body, laid, rng }) {
   if (where[1]) F.labels.push({ text: 'Peroxissomo', pos: near(where[1], -2.2).p, minL: -4.95, maxL: -4.3 });
   const top = new V3(o.cx, cut, o.cz);
   F.labels.unshift({ text: 'Célula em foco', pos: top.clone().add(new V3(0, 0, spongy ? o.rad(PI / 2) * S.k + 1.5 : 6.6)), minL: -4.15 + far, maxL: -3.3, cls: 'lbl focal' });
-  F.focal = { top, chl, dive: chl.length - 1, perCell: spongy ? SPONGY_CHL : round((cell.y1 - cell.y0 - 2) / 3.75) * max(4, round((o.per - 3) / 4.75)), size: spongy ? [round(o.mean * 2.04), round(cell.h * 2)] : [round(o.mean * 2), round(cell.y1 - cell.y0)] };
+  F.focal = { top, chl, dive: chl.length - 1, perCell: spongy ? spongyChl(o, cell.h) : palisadeChl(o, cell.y1 - cell.y0), size: spongy ? [round(o.mean * 2.04), round(cell.h * 2)] : [round(o.mean * 2), round(cell.y1 - cell.y0)] };
 }
 const nucFrame = (S, a) => ({ pos: S.at(a, S.v1 - 1.2, 1.95).clone(), T: _T.clone(), U: _U.clone(), N: _N.clone() });
 

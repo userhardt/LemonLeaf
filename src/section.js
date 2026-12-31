@@ -186,9 +186,10 @@ vec3 palisade(float s, float d, float top, float bot, float seed) {
   if (out_ > 0.0) return AIR;
   float bd = -out_;
   vec3 c = mix(LUMEN, CHL, 0.22) * (0.95 + 0.05 * h1(id));
-  // chloroplasts: discs ~5 x 2 µm stacked along the anticlinal walls
-  float along = mod(yy + h1(id) * 5.0, 5.6) - 2.8;
+  // chloroplasts: discs ~5 x 2 µm along the anticlinal walls. They cover a third of the wall (plastid.js), but a fresh
+  // section is about a cell thick, and along its walls show the ones of more than one depth: 1 - (1 - 0.32)^2, ~54%
   float side = hx - abs(cx);
+  float along = mod(yy + h1(id + 3.0 * step(0.0, cx)) * 9.2, 9.2) - 4.6;
   vec2 e = vec2((side - 1.6) / 1.25, along / 2.7);
   float chl = 1.0 - smoothstep(0.85, 1.0, length(e));
   // grana: tiny darker dots inside each chloroplast, visible close up
@@ -228,13 +229,13 @@ vec3 spongy(float s, float d) {
   if (bd < 0.0) return AIR;
   vec3 c = mix(LUMEN, CHL, 0.10) * (0.96 + 0.04 * h1(id));
   // chloroplasts: flattened against the wall, one row
-  // (evenly spaced along each wall; those that would fall in the corner with the next wall are left out)
-  vec2 tg = vec2(-w1.y, w1.x); float pitch = 5.1 + 1.2 * h1(w1.w * 57.0 + id);
+  // (evenly spaced along each wall, as sparse as those of the palisade; those that would fall in the corner with the next wall are left out)
+  vec2 tg = vec2(-w1.y, w1.x); float pitch = 7.2 + 1.4 * h1(w1.w * 57.0 + id);
   float off = (fract(dot(-to, tg) / pitch + h1(w1.w * 91.0 + id)) - 0.5) * pitch;
   vec2 e = vec2((bd - 1.75) / 1.15, off / 2.3);
   float chl = (1.0 - smoothstep(0.82, 1.0, length(e))) * step(1.3, w2.z - dot(w1.xy * (bd - 1.75) - tg * off, w2.xy) - 2.1 * abs(dot(tg, w2.xy)));
   float far = smoothstep(0.7, 1.6, px);                        // farther away the row blurs into a band
-  chl = mix(chl, 0.7 * smoothstep(0.4, 1.0, bd) * (1.0 - smoothstep(2.6, 3.4, bd)), far);
+  chl = mix(chl, 0.5 * smoothstep(0.4, 1.0, bd) * (1.0 - smoothstep(2.6, 3.4, bd)), far);
   c = mix(c, CHL * (0.88 + 0.24 * h1(id + 2.0)), chl);
   if (h1(id + 7.0) < 0.3) {                                      // a nucleus
     float nd = length((to - 2.2 * vec2(h1(id + 8.0) - 0.5, h1(id + 9.0) - 0.5)) / vec2(3.0, 2.3));
