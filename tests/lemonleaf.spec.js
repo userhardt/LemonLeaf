@@ -25,6 +25,7 @@ function watchErrors(page) {
 async function runSim(page, query) {
   await page.goto('/?debug&' + query);
   await page.waitForFunction(() => window.__simDone || window.loadErrorShown, null, { timeout: 200_000 });
+  expect(await page.evaluate(() => String(window.__simDone)), query).not.toMatch(/^ERRO/);
   return page.evaluate(() => {
     const z = window.__lemonLeaf;
     return {
@@ -90,6 +91,29 @@ test('zoom rápido com a roda chega à membrana, visto de cima', async ({ page }
   });
   expect(g.dist, JSON.stringify(g)).toBeLessThan(g.d * 1.5);   // the camera is right above the patch
   expect(g.down, JSON.stringify(g)).toBeGreaterThan(0.97);     // looking (almost) straight down
+  expect(errors).toEqual([]);
+});
+
+test('o ponto sob o cursor fica sob o cursor, ao aproximar e ao afastar', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
+  const x = 560, y = 300;                                 // fora do centro da janela, sobre a lâmina
+  await page.evaluate(async ([x, y]) => {
+    const T = await import('/vendor/three/three.module.js'), z = window.__lemonLeaf, r = new T.Raycaster();
+    r.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), z.leaf.camera);
+    window.__p = z.leaf.pick(r).point.clone();
+  }, [x, y]);
+  const at = () => page.evaluate(([x, y]) => {
+    const z = window.__lemonLeaf, q = window.__p.clone().project(z.leaf.camera);
+    return { L: z.view.L, off: Math.hypot((q.x + 1) / 2 * innerWidth - x, (1 - q.y) / 2 * innerHeight - y) };
+  }, [x, y]);
+  await page.mouse.move(x, y);
+  for (const [clicks, delta, ok] of [[6, -120, (L) => L < -1.75], [3, 120, (L) => L > -1.5]]) {
+    for (let i = 0; i < clicks; i++) await page.mouse.wheel(0, delta);
+    await expect.poll(async () => ok((await at()).L), { timeout: 60_000 }).toBe(true);
+    await expect.poll(async () => (await at()).off, { timeout: 30_000 }).toBeLessThan(3);
+  }
   expect(errors).toEqual([]);
 });
 
@@ -191,6 +215,113 @@ test('a célula aberta tem as organelas, e o painel e a busca as explicam', asyn
   await expect(page.locator('#panelBody h2')).toHaveText('Célula do paliçádico, aberta');
   await runSim(page, 'sim=search&q=nucleo&secs=26');
   await expect(page.locator('#panelBody .parts li.on b')).toHaveText('Núcleo', { timeout: 30000 });
+});
+
+// um teste por célula: no CI, com o WebGL por software, as três num teste só passavam do limite de tempo
+const aimState = (page) => page.evaluate(() => { const z = window.__lemonLeaf, t = z.tissue; return { ...window.__aim, got: t.focal.index, kind: t.focal.kind, first: t.firstCell, dive: t.diveIndex, L: z.view.L, d: z.view.T.clone().sub(z.frozen.O).applyQuaternion(z.frozen.q.clone().invert()).multiplyScalar(1e3).distanceTo(t.focal.top) }; });
+
+test('a roda abre a célula que está sob o cursor: uma coluna do paliçádico', async ({ page }) => {
+  const errors = watchErrors(page);
+  // uma coluna do paliçádico que não é a do meio do bloco: fica sob o cursor enquanto cresce e termina no centro
+  await runSim(page, 'sim=aim&kind=palisade&bx=-45&bz=40&n=9');
+  const s = await aimState(page);
+  expect(s.got).toBe(s.want); expect(s.want).not.toBe(s.first);
+  expect(s.off).toBeLessThan(14);                          // px, enquanto o campo passa de 0,5 para 0,25 mm
+  expect(s.L).toBeLessThan(-4.2); expect(s.d).toBeLessThan(1.5);
+  await expect(page.locator('#panelBody h2')).toHaveText('Célula do paliçádico, aberta');
+  expect(errors).toEqual([]);
+});
+
+test('a roda abre a célula que está sob o cursor: uma do lacunoso, e por ela até o cloroplasto', async ({ page }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=aim&kind=spongy&bx=82&bz=-30&n=18');
+  const s = await aimState(page);
+  expect([s.got, s.kind]).toEqual([s.want, 'spongy']);
+  expect(s.off).toBeLessThan(14);
+  expect(s.dive).toBeGreaterThan(0); expect(s.L).toBeLessThan(-5.2);
+  await expect(page.locator('#panelBody h2')).toHaveText('Cloroplasto');
+  expect(errors).toEqual([]);
+});
+
+test('a roda abre a célula que está sob o cursor: num estômato, termina dentro das células-guarda', async ({ page }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=aim&kind=stoma&bx=130&bz=0&n=18');
+  const s = await aimState(page);
+  expect([s.got, s.kind, s.dive]).toEqual([s.want, 'stoma', -1]);
+  expect(s.L).toBeCloseTo(-4.72, 2);
+  await expect(page.locator('#panelBody h2')).toHaveText('Células-guarda, abertas');
+  expect(errors).toEqual([]);
+});
+
+test('célula do lacunoso: organelas, e o link volta à mesma célula', async ({ page, context }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=spongy&secs=22');
+  await expect(page.locator('#panelBody h2')).toHaveText('Célula do lacunoso, aberta');
+  const a = await page.evaluate(() => {
+    const z = window.__lemonLeaf, t = z.tissue, f = t.focal, c = t.cells[f.index];
+    const dome = (k) => Math.pow(Math.max(0, 1 - Math.pow(k, 2.3)), 1 / 2.3);
+    // nenhum cloroplasto atravessa a parede (o centro de cada um fica do lado de dentro) nem passa do corte
+    const inside = f.chl.every(({ pos }) => { const d = Math.hypot(pos.x - c.o.cx, pos.z - c.o.cz) / c.o.rad(Math.atan2(pos.z - c.o.cz, pos.x - c.o.cx)); return d < 1 && pos.y > c.yc - c.h * dome(d) + 0.5 && pos.y < f.top.y + 1; });
+    let near = 1e9;                                        // e nenhum se sobrepõe a outro
+    f.chl.forEach((p, i) => f.chl.forEach((q, j) => { if (j > i) near = Math.min(near, p.pos.distanceTo(q.pos)); }));
+    return { index: f.index, types: [...new Set(t.pickables.map((o) => o.userData.type))], n: f.chl.length, dive: f.dive, inside, near, labels: t.labelsSpec.map((l) => l.text), url: z.viewLink() };
+  });
+  for (const k of ['wall', 'cytoplasm', 'chloroplast', 'nucleus', 'mitochondrion', 'peroxisome', 'golgi', 'er', 'vacuole']) expect(a.types, k).toContain(k);
+  expect([a.dive, a.inside]).toEqual([a.n - 1, true]);
+  expect(a.near).toBeGreaterThan(2);
+  expect(a.labels).toContain('O zoom entra neste cloroplasto');
+  // a mesma célula, pelo link
+  await page.goto('about:blank');
+  const p2 = await context.newPage();
+  await p2.goto(a.url.replace(/\?[^#]*/, '?debug&sim=idle&secs=12'));
+  await p2.waitForFunction(() => window.__simDone, null, { timeout: 200_000 });
+  expect(await p2.evaluate(() => [window.__lemonLeaf.tissue.focal.index, window.__lemonLeaf.tissue.focal.kind])).toEqual([a.index, 'spongy']);
+  await p2.close();
+  expect(errors).toEqual([]);
+});
+
+test('do lacunoso o nível 4 volta ao paliçádico, e o bloco volta a ser o que era', async ({ page }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=spongy&secs=22&then=4');
+  await expect(page.locator('#panelBody h2')).toHaveText('Célula do paliçádico, aberta');
+  // abrir outras células e voltar à primeira deixa as malhas do bloco como estavam
+  const same = await page.evaluate(() => {
+    const t = window.__lemonLeaf.tissue, sum = () => Object.values(t.merged).map((m) => m.geometry.index.array.reduce((s, v, i) => (s * 31 + v * (i % 97)) % 1000003, 7)).join();
+    const open = (i) => { for (const g = t.focusSteps(i); !g.next().done;); };
+    open(t.firstCell); const before = sum();
+    open(t.nearest(80, 0, 'spongy')); const other = sum(); open(t.nearest(130, 0, 'stoma')); open(t.firstCell);
+    return [before !== other, sum() === before];
+  });
+  expect(same).toEqual([true, true]);
+  expect(errors).toEqual([]);
+});
+
+const openedAt = (page) => page.evaluate(() => { const w = window.__lemonLeaf.frozen?.where; return w && { x: w.x, y: w.y, kind: window.__lemonLeaf.tissue.focal.kind, L: window.__lemonLeaf.view.L }; });
+
+test('do corte se entra em 3D numa célula do mesmo tecido, no mesmo ponto da folha', async ({ page }) => {
+  const errors = watchErrors(page), hash = '#T=0,1.8,-8.2&L=-3.2&o=1.5708,0.1&n=0,0.967,0.255&corte=tra,0';
+  await page.goto('/?debug' + hash);
+  await expect(page.locator('#in3d')).toHaveText('Abrir uma célula do lacunoso', { timeout: 60_000 });   // o centro da vista está no lacunoso
+  const from = await page.evaluate(async () => { const m = await import('/src/leafmodel.js'), T = window.__lemonLeaf.view.T; return [T.x - m.world(0, 0)[0], -T.z]; });
+  await page.goto('about:blank');
+  await runSim(page, 'sim=click&id=in3d&secs=40' + hash);
+  const cut = await openedAt(page);
+  expect(cut).toBeTruthy(); expect(cut.kind).toBe('spongy'); expect(cut.L).toBeLessThan(-4);
+  expect(Math.hypot(cut.x - from[0], cut.y - from[1])).toBeLessThan(0.7);
+  expect(await page.locator('#clipAxis').inputValue()).toBe('none');
+  expect(errors).toEqual([]);
+});
+
+test('da face de baixo se entra nas células-guarda, no mesmo ponto da folha', async ({ page }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=under&secs=16');
+  const from = await page.evaluate(async () => { const u = await import('/src/under.js'); return { p: u.lowerLeaf(window.__lemonLeaf.view.T), url: window.__lemonLeaf.viewLink().split('#')[1] }; });
+  await page.goto('about:blank');
+  await runSim(page, 'sim=click&id=guardBtn&secs=44#' + from.url);
+  const g = await openedAt(page);
+  expect([g.kind, Math.hypot(g.x - from.p[0], g.y - from.p[1]) < 0.5]).toEqual(['stoma', true]);
+  await expect(page.locator('#panelBody h2')).toHaveText('Células-guarda, abertas');
+  expect(errors).toEqual([]);
 });
 
 test('o bloco montado em fatias é igual ao montado de uma vez', async ({ page }) => {
@@ -364,7 +495,7 @@ test('a face de baixo: o zoom para num estômato, que abre e fecha, e dela se vo
   expect(v.off).toBeLessThan(0.002);                       // o estômato está no centro
   expect([v.under, v.open, v.shut]).toEqual([true, true, false]);
   // Por mm², bem abaixo dos 400/mm² medidos: o disco de 0,5 mm atravessa várias aréolas, e não há estômatos
-  // sobre as nervuras. A faixa caiu de 270-430 para 200-360 na rodada 25, quando as aréolas passaram de 5,7
+  // sobre as nervuras. A faixa caiu de 270-430 para 200-360 quando as aréolas passaram de 5,7
   // para 16 por mm² (medida em folha de limoeiro) e as nervuras miúdas passaram a tomar mais superfície:
   // a densidade realizada foi de ~327 para ~279 por mm². Se mudar o tamanho das aréolas, reveja estes limites.
   expect(v.near / (Math.PI * 0.25)).toBeGreaterThan(200);
@@ -399,6 +530,92 @@ test('a glândula de óleo se abre, com epitélio e óleo, e o link volta a ela'
   const c = await runSim(page, 'sim=gland&secs=20&then=4');
   expect(c.L, c.log).toBeLessThan(-4);
   expect(await page.evaluate(() => [window.__lemonLeaf.tissue.gland, !!window.__lemonLeaf.tissue.focal])).toEqual([false, true]);
+  expect(errors).toEqual([]);
+});
+
+test('os nomes das nervuras: cada tipo tem o seu, e o painel o explica', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/?debug');
+  await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
+  const r = await page.evaluate(async () => {
+    const { leafModel, partAt, VEIN_KINDS, halfWidth } = await import('/src/leafmodel.js');
+    const { PARTS } = await import('/src/info.js');
+    const out = {};
+    for (const v of leafModel().veins) {
+      const p = v.pts[v.pts.length >> 1], o = out[v.kind] ||= { n: 0, named: 0, title: PARTS[v.kind]?.title, out: 0 };
+      const at = partAt(p[0], p[1])?.part;
+      if (at === 'gland') continue;                       // há uma glândula em cima deste ponto
+      o.n++; if (at === v.kind) o.named++;
+      o.out += Math.abs(p[1]) / halfWidth(p[0]);          // 0 na nervura central, 1 na margem
+    }
+    return { kinds: VEIN_KINDS, out };
+  });
+  expect(Object.keys(r.out).sort()).toEqual([...r.kinds].sort());
+  for (const k of r.kinds) {
+    expect(r.out[k].title, k).toMatch(/^Nervura/);
+    expect(r.out[k].named / r.out[k].n, k).toBeGreaterThan(0.9);
+  }
+  expect(new Set(r.kinds.map((k) => r.out[k].title)).size).toBe(r.kinds.length);
+  expect(r.out.intramarginal.out / r.out.intramarginal.n).toBeGreaterThan(0.85);      // a intramarginal corre junto à margem
+  expect(r.out.intersecondary.out / r.out.intersecondary.n).toBeLessThan(0.7);        // a intersecundária se perde na lâmina
+  expect(errors).toEqual([]);
+});
+
+test('terminações livres: quantas a folha de limoeiro tem, e no lugar em que a lâmina as desenha', async ({ page }) => {
+  await page.goto('/?debug');
+  await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
+  const r = await page.evaluate(async () => {
+    const { freeEndings, minorVein } = await import('/src/leafmodel.js');
+    const F = freeEndings(30, 6, 45, 14);
+    const off = F.map((s) => Math.max(...[0.3, 0.7].map((t) => minorVein(s[0] + (s[2] - s[0]) * t, s[1] + (s[3] - s[1]) * t).d)));
+    return { mm2: F.length / (15 * 8), off: Math.max(...off) };
+  });
+  expect(r.mm2).toBeGreaterThan(14);                      // 16 a 19 por mm² (Gupta e Singh 2019)
+  expect(r.mm2).toBeLessThan(20);
+  expect(r.off).toBeLessThan(0.002);                      // mm
+});
+
+test('a epiderme e a parede da glândula usam as mesmas medidas na lâmina, no corte e no bloco', async ({ page }) => {
+  await page.goto('/?debug');
+  await page.waitForFunction(() => window.appReady, null, { timeout: 120_000 });
+  const r = await page.evaluate(async () => {
+    const m = await import('/src/leafmodel.js'), src = async (f) => (await fetch('/src/' + f)).text();
+    return { cell: m.GLAND_CELL, sheath: m.SHEATH, lining: m.LINING, files: await Promise.all(['leaf.js', 'section.js', 'tissue.js', 'cellshaders.js', 'gland.js'].map(src)) };
+  });
+  const [leaf, section, tissue, cells, gland] = r.files;
+  expect(r.lining).toBeCloseTo(2 * r.sheath, 6);          // três camadas de bainha e três de epitélio
+  expect(r.sheath).toBeCloseTo(3 * r.cell, 6);
+  for (const [name, s] of Object.entries({ leaf, section, tissue })) expect(s, name).toContain('EPI_CELL');
+  for (const [name, s] of Object.entries({ section, cells, gland })) expect(s, name).toContain('LINING');
+});
+
+test('a conta de prótons da fotossíntese: 12 entram no lúmen e os mesmos 12 saem', async ({ page }) => {
+  const errors = watchErrors(page);
+  await runSim(page, 'sim=level&to=6&secs=26');
+  const n = await page.evaluate(() => {
+    const c = window.__lemonLeaf.chl, at = {};
+    c.auto = false; c.fire();
+    for (let i = 0, t = 1e4; i < 14 * 60 && c.tau >= 0; i++) {
+      c.update(1 / 60, t += 1 / 60, 1);
+      for (const s of [1, 4.5, 6.5, 12]) if (at[s] === undefined && c.tau >= s) at[s] = c.parts.h.count;
+    }
+    return at;
+  });
+  expect(n[4.5] - n[1]).toBe(4);                          // da água
+  expect(n[6.5] - n[1]).toBe(12);                         // e 8 no citocromo b6f
+  expect(n[12]).toBe(n[1]);                               // e todos saíram pela ATP sintase
+  expect(errors).toEqual([]);
+});
+
+test('no tilacoide, a vista se abre para as últimas etapas e volta', async ({ page }) => {
+  const errors = watchErrors(page);
+  const r = await runSim(page, 'sim=tour&secs=110');
+  const L = await page.evaluate(() => {                   // o recuo mais aberto depois de a vista chegar ao tilacoide
+    const L = window.__TRACE.map((p) => p[1]), first = L.findIndex((x) => x < -6.95);
+    return { max: Math.max(...L.slice(first)), min: Math.min(...L.slice(first)) };
+  });
+  expect(L.max, r.log).toBeGreaterThan(-6.9);
+  expect(L.max, r.log).toBeLessThan(-6.05);
   expect(errors).toEqual([]);
 });
 
@@ -541,7 +758,7 @@ async function portugueseOnScreen(page) {
     for (const o of document.querySelectorAll('datalist option')) out.push(o.value);
     return [out, Object.keys(EN).filter((k) => EN[k] !== k)];
   });
-  return texts.filter((t) => keys.includes(t) || PT.test(t.replace(/https?:\S+|limão-(cravo|rosa|china)|São Paulo|Pesquisa Agropecuária Brasileira|Respostas da fotossíntese de três espécies de citros a fatores ambientais|Novas variedades de citros ganham espaço nos pomares paulistas|iniciar\.\w+/g, '')));
+  return texts.filter((t) => keys.includes(t) || PT.test(t.replace(/https?:\S+|limão-(cravo|rosa|china)|São Paulo|Pesquisa Agropecuária Brasileira|Respostas da fotossíntese de três espécies de citros a fatores ambientais|Rossi, M\. F\. de M\.|iniciar\.\w+/g, '')));
 }
 
 for (const [where, queries] of [
@@ -578,6 +795,12 @@ test('em inglês: todas as tabelas, os esquemas e as fontes; trocar de idioma ma
   await page.locator('#srcBtn').click();
   await expect(page.locator('#sources h3').first()).toHaveText('Data sources');
   await page.keyboard.press('Escape');
+  for (const [sim, title] of [['spongy', 'Spongy cell, opened'], ['guard', 'Guard cells, opened']]) {
+    await runSim(page, 'lang=en&secs=22&sim=' + sim);
+    await expect(page.locator('#panelBody h2')).toHaveText(title);
+    expect(await portugueseOnScreen(page)).toEqual([]);
+  }
+  await runSim(page, 'lang=en&sim=level&to=5');
 
   // o botão do idioma recarrega a página na mesma vista (sem a simulação no endereço)
   const L0 = await page.evaluate(() => { history.replaceState(null, '', '/?debug&lang=en'); return window.__lemonLeaf.view.L; });
@@ -683,6 +906,17 @@ for (const [axis, name, hash, side] of [['tra', 'transversal', 'T=0,2.0,-9&L=-1.
     expect(errors).toEqual([]);
   });
 }
+
+test('no corte, a vista parada não escorrega, mesmo longe do meio da lâmina', async ({ page }) => {
+  // antes: 4,4 mm em 12 s no corte longitudinal, com um campo de 0,63 mm
+  for (const [T, o, n, axis] of [['-21.4,-1.4,0', '0,0.1', '0,1,0', 'lon'], ['0,1.75,-8.2', '1.5708,0.1', '0,0.967,0.255', 'tra']]) {
+    await runSim(page, `sim=idle&secs=8#T=${T}&L=-3.2&o=${o}&n=${n}&corte=${axis},0`);
+    const [a, b] = await page.evaluate(() => [window.__TRACE[60], window.__TRACE.at(-1)]);
+    expect(b[1]).toBeCloseTo(-3.2, 2);
+    expect(Math.hypot(b[2] - a[2], b[3] - a[3], b[4] - a[4]), axis).toBeLessThan(0.005);
+    await page.goto('about:blank');
+  }
+});
 
 test('com o corte ligado, os níveis ainda vão ao tecido, e ligar o corte de perto leva a vista até ele', async ({ page }) => {
   await page.setViewportSize({ width: 920, height: 580 });

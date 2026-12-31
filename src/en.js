@@ -1,5 +1,61 @@
 // The texts of the page in English, by the Portuguese text in the code (see i18n.js).
 export const EN = {
+  'Visitas contadas pelo Cloudflare Web Analytics, sem cookies':
+    'Visits counted by Cloudflare Web Analytics, without cookies',
+  'Corte transversal — tecidos':
+    'Cross-section — tissues',
+  'Corte longitudinal — tecidos':
+    'Longitudinal section — tissues',
+  'A epiderme não tem cloroplastos: o zoom entra na célula do paliçádico mais próxima.':
+    'The epidermis has no chloroplasts: the zoom enters the nearest palisade cell.',
+  'Nesta face o zoom entra no estômato mais próximo do cursor.':
+    'On this side the zoom enters the stoma nearest to the pointer.',
+  'O zoom entra na célula aberta mais próxima do cursor.':
+    'The zoom enters the opened cell nearest to the pointer.',
+  'O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.':
+    'The zoom ends here: the chloroplast model is that of a mesophyll cell. To reach it, enter a palisade or a spongy cell.',
+  'Abrir uma célula do lacunoso':
+    'Open a spongy cell',
+  'Abrir uma célula do paliçádico':
+    'Open a palisade cell',
+  'Abrir as células-guarda':
+    'Open the guard cells',
+  'Células-guarda':
+    'Guard cells',
+  'Célula-guarda':
+    'Guard cell',
+  'Célula do lacunoso':
+    'Spongy cell',
+  'Cloroplastos da célula-guarda':
+    'Chloroplasts of the guard cell',
+  'Cloroplasto da célula-guarda':
+    'Guard cell chloroplast',
+  'Poro (ostíolo)':
+    'Pore (ostiole)',
+  'Estômato em foco':
+    'Stoma in focus',
+  'Menor que o do mesofilo e com menos grana. Em geral são 10 a 15 por célula-guarda. Fazem um pouco de fotossíntese e guardam amido; quanto isso ajuda a abrir o poro ainda se discute.':
+    'Smaller than those of the mesophyll and with fewer grana. There are usually 10 to 15 per guard cell. They do a little photosynthesis and store starch; how much this helps to open the pore is still debated.',
+  'Células-guarda, abertas':
+    'Guard cells, opened',
+  'Par de células de ~20 µm · ~{0} cloroplastos em cada uma · cortadas a meia altura':
+    'Pair of cells of ~20 µm · ~{0} chloroplasts in each · cut at half height',
+  'O corte passou pelo meio das duas células, e você olha para dentro delas; entre elas está o <b>poro</b>. Ao ganhar água, cada célula se alonga e se curva, porque as fibras de celulose, dispostas em volta dela, não a deixam engordar: o poro se abre. No desenho a parede é mais grossa do lado do poro, como é comum nos estômatos em forma de rim.':
+    'The cut went through the middle of the two cells, and you are looking down into them; between them is the <b>pore</b>. When it gains water each cell grows longer and bends, because the cellulose fibres that run around it do not let it grow wider: the pore opens. In the drawing the wall is thicker on the side of the pore, as is common in kidney-shaped stomata.',
+  'Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo: em geral 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico. Não foi achada contagem em <i>Citrus</i>.':
+    'The chloroplasts here are few, small and with fewer grana than those of the mesophyll: usually 10 to 15 per guard cell, against 30 to 70 in a palisade cell. No count was found for <i>Citrus</i>.',
+  'Passe as horas no controle do dia para ver o poro abrir e fechar. O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.':
+    'Move the hour in the day control to see the pore open and close. The zoom ends here: the chloroplast model is that of a mesophyll cell. To reach it, enter a palisade or a spongy cell.',
+  'Célula do lacunoso, aberta':
+    'Spongy cell, opened',
+  '~{0} × {1} µm · ~{2} cloroplastos · cortada a ~{3} µm da superfície':
+    '~{0} × {1} µm · ~{2} chloroplasts · cut ~{3} µm below the surface',
+  'A célula é larga e achatada, e o corte tirou a metade de cima: você olha para dentro dela como para uma tigela. O grande <b>vacúolo</b> ocupa o meio e aperta contra a <b>parede</b> uma camada fina de citoplasma, onde ficam todas as organelas. Os <b>cloroplastos</b> são placas encostadas na parede.':
+    'The cell is wide and flattened, and the cut took off its upper half: you are looking down into it as into a bowl. The large <b>vacuole</b> fills the middle and presses a thin layer of cytoplasm, where all the organelles are, against the <b>wall</b>. The <b>chloroplasts</b> are plates held against the wall.',
+  'À volta dela há muito ar: é por esses espaços que o CO₂ vindo dos estômatos se espalha. A luz chega aqui já filtrada pelo paliçádico.':
+    'Around it there is a lot of air: the CO₂ that comes in through the stomata spreads through these spaces. The light arrives here already filtered by the palisade.',
+  'O bloco de tecido se abre na lâmina, ao lado da nervura central ou da margem.':
+    'The tissue block opens in the blade, beside the midrib or the margin.',
   '☀ Amanhecer e iluminar':
     '☀ Sunrise and light',
   '☀ Iluminar (iniciar o ciclo)':
@@ -60,8 +116,8 @@ export const EN = {
     'After two electrons, QB also takes two H⁺ from the stroma and becomes plastoquinol (PQH₂). Released from PSII, it diffuses within the membrane to the cytochrome b₆f complex.',
   '5. Citocromo b₆f':
     '5. Cytochrome b₆f',
-  'No sítio Qo, o PQH₂ é oxidado: libera seus 2 H⁺ no lúmen e manda um elétron, pela proteína de Rieske e pelo citocromo f, para a plastocianina. O ciclo Q devolve o outro elétron à plastoquinona e bombeia mais prótons: ~2 H⁺ por elétron que passa. É a etapa mais lenta da cadeia (~10 ms).':
-    'At the Qo site, PQH₂ is oxidised: it releases its 2 H⁺ into the lumen and sends one electron, through the Rieske protein and cytochrome f, to plastocyanin. The Q cycle returns the other electron to plastoquinone and pumps more protons: ~2 H⁺ per electron that passes. This is the slowest step of the chain (~10 ms).',
+  'No sítio Qo, o PQH₂ é oxidado: libera seus 2 H⁺ no lúmen e manda um elétron, pela proteína de Rieske e pelo citocromo f, para a plastocianina. O ciclo Q devolve o outro elétron à plastoquinona e bombeia mais prótons: ~2 H⁺ por elétron que passa. Para cada O₂ liberado entram assim 12 H⁺ no lúmen: 4 da água e 8 daqui. É a etapa mais lenta da cadeia (~10 ms).':
+    'At the Qo site, PQH₂ is oxidised: it releases its 2 H⁺ into the lumen and sends one electron, through the Rieske protein and cytochrome f, to plastocyanin. The Q cycle returns the other electron to plastoquinone and pumps more protons: ~2 H⁺ per electron that passes. So 12 H⁺ enter the lumen for each O₂ released: 4 from the water and 8 from here. This is the slowest step of the chain (~10 ms).',
   '6. Plastocianina e fotossistema I':
     '6. Plastocyanin and photosystem I',
   'A plastocianina (uma proteína pequena com cobre) leva o elétron pelo lúmen até o PSI. Um segundo fóton, captado pela antena LHCI, excita o par P700, que lança o elétron por A₀, A₁ e os centros ferro-enxofre FX, FA e FB até a ferredoxina, no lado do estroma.':
@@ -110,7 +166,7 @@ export const EN = {
     'Thylakoid membrane (bilayer)',
   'noite':
     'night',
-  'Sem luz, a cadeia de elétrons para e a RuBisCO fica inativa. Os estômatos se fecham quase por completo. As células só respiram: gastam O₂ e soltam CO₂. O amido guardado de dia é desmontado em maltose e glicose, que viram sacarose e mantêm o floema abastecido até o amanhecer: em laranjeiras \'Valência\', num dia de verão, o consumo noturno de amido e açúcares é alto. No limão-rugoso, parente próximo do limão-cravo (os dois vêm do cruzamento de mandarina com cidra), os estômatos ainda se abrem por uns 20 minutos a cada hora, mais ou menos, no escuro; no limão-cravo isso não foi medido.':
+  'Sem luz, a cadeia de elétrons para e a RuBisCO fica inativa. Os estômatos se fecham quase por completo. As células só respiram: gastam O₂ e soltam CO₂. O amido guardado de dia é desmontado em maltose e glicose, que viram sacarose e mantêm o floema abastecido até o amanhecer: em laranjeiras \'Valência\', num dia de verão, o consumo noturno de amido e açúcares é alto. No limão-rugoso, parente próximo do limão-cravo (os dois vêm do cruzamento de tangerina com cidra), os estômatos ainda se abrem por uns 20 minutos a cada hora, mais ou menos, no escuro; no limão-cravo isso não foi medido.':
     'Without light, the electron chain stops and RuBisCO becomes inactive. The stomata close almost completely. The cells only respire: they use O₂ and release CO₂. The starch stored by day is broken down into maltose and glucose, which become sucrose and keep the phloem supplied until dawn: in \'Valencia\' orange trees, on a summer day, much starch and sugar is used overnight. In rough lemon, a close relative of Rangpur lime (both come from a cross between mandarin and citron), the stomata still open for some 20 minutes about once an hour in the dark; in Rangpur lime this has not been measured.',
   'amanhecer':
     'dawn',
@@ -146,8 +202,8 @@ export const EN = {
     'Citrus × limonia Osbeck',
   'Rutaceae':
     'Rutaceae',
-  'Também chamado de limão-rosa, limão-china ou, em inglês, Rangpur lime. É um híbrido natural de tangerina (C. reticulata) com cidra (C. medica), de frutos alaranjados e muito ácidos. No Brasil foi por décadas o porta-enxerto mais usado da citricultura, apreciado pelo vigor e pelo desempenho na seca: evita perder água e continua crescendo, embora murche antes que porta-enxertos mais tolerantes, como a tangerina Sunki Maravilha. Ganhou esse lugar com a tristeza, um vírus do floema que, a partir do fim dos anos 1930, matou milhões de laranjeiras enxertadas em laranja-azeda: o limão-cravo tolera o declínio que ela causa. Em 2005, mais de 85% dos citros do país estavam sobre ele. Mas é sensível à morte súbita dos citros, surgida em 1999 em Minas Gerais: logo abaixo da enxertia, o floema do porta-enxerto amarela e degenera, e a árvore morre. A causa provável é outro vírus, o CSDaV. Por isso perdeu espaço: hoje o principal porta-enxerto de São Paulo é o citrumelo Swingle, resistente à doença, mas menos à seca.':
-    'Known in Brazil as limão-cravo, limão-rosa or limão-china. It is a natural hybrid of mandarin (C. reticulata) and citron (C. medica), with orange-coloured, very acidic fruit. In Brazil it was for decades the most widely used rootstock in citrus growing, valued for its vigour and its performance in drought: it avoids losing water and keeps growing, although it wilts sooner than more tolerant rootstocks such as Sunki Maravilha mandarin. It earned that place through tristeza, a phloem virus that, from the late 1930s, killed millions of orange trees grafted on sour orange: Rangpur lime tolerates the decline it causes. In 2005, over 85% of the country\'s citrus trees stood on it. But it is susceptible to citrus sudden death, which appeared in 1999 in Minas Gerais: just below the graft union, the rootstock\'s phloem turns yellow and degenerates, and the tree dies. The likely cause is another virus, CSDaV. That is why it lost ground: today the main rootstock in São Paulo is Swingle citrumelo, which resists the disease but copes less well with drought.',
+  'Também chamado de limão-rosa, limão-china ou, em inglês, Rangpur lime. É um híbrido natural de tangerina (C. reticulata) com cidra (C. medica), de frutos alaranjados e muito ácidos. No Brasil foi por décadas o porta-enxerto mais usado da citricultura, apreciado pelo vigor e pelo desempenho na seca: evita perder água e continua crescendo, embora murche antes que porta-enxertos mais tolerantes, como a tangerina Sunki Maravilha. Ganhou esse lugar com a tristeza, um vírus do floema que, a partir do fim dos anos 1930, matou milhões de laranjeiras enxertadas em laranja-azeda: o limão-cravo tolera o declínio que ela causa. Em 2005, mais de 85% dos citros do país estavam sobre ele. Mas é sensível à morte súbita dos citros, surgida em 1999 em Minas Gerais: logo abaixo da enxertia, o floema do porta-enxerto amarela e degenera, e a árvore morre. A causa provável é outro vírus, o CSDaV. Por isso perdeu espaço: nas mudas novas de São Paulo o principal porta-enxerto hoje é o citrumelo Swingle, resistente à doença, mas menos à seca.':
+    'Known in Brazil as limão-cravo, limão-rosa or limão-china. It is a natural hybrid of mandarin (C. reticulata) and citron (C. medica), with orange-coloured, very acidic fruit. In Brazil it was for decades the most widely used rootstock in citrus growing, valued for its vigour and its performance in drought: it avoids losing water and keeps growing, although it wilts sooner than more tolerant rootstocks such as Sunki Maravilha mandarin. It earned that place through tristeza, a phloem virus that, from the late 1930s, killed millions of orange trees grafted on sour orange: Rangpur lime tolerates the decline it causes. In 2005, over 85% of the country\'s citrus trees stood on it. But it is susceptible to citrus sudden death, which appeared in 1999 in Minas Gerais: just below the graft union, the rootstock\'s phloem turns yellow and degenerates, and the tree dies. The likely cause is another virus, CSDaV. That is why it lost ground: in new nursery plants in São Paulo the main rootstock today is Swingle citrumelo, which resists the disease but copes less well with drought.',
   'Lâmina foliar (limbo)':
     'Leaf blade (lamina)',
   'Folha composta unifoliolada':
@@ -172,18 +228,24 @@ export const EN = {
     'Brochidodromous venation',
   'Cerca de 11 pares de nervuras saem da central a ~55–65° e se curvam em direção ao ápice. Perto da margem cada uma faz uma alça e se une à seguinte, sem chegar à borda (padrão broquidódromo, típico de Citrus).':
     'About 11 pairs of veins leave the midrib at ~55–65° and curve toward the tip. Near the margin each one loops and joins the next, without reaching the edge (the brochidodromous pattern, typical of Citrus).',
-  'Nervura intramarginal / intersecundária':
-    'Intramarginal / intersecondary vein',
-  'Nervuras de 2ª ordem menores':
-    'Minor second-order veins',
-  'Entre as alças das secundárias e a margem corre uma nervura intramarginal. Entre duas secundárias aparecem nervuras intersecundárias, mais curtas, que se perdem na lâmina.':
-    'An intramarginal vein runs between the loops of the secondaries and the margin. Between two secondaries there are intersecondary veins, shorter, which fade out in the blade.',
+  'Nervura intramarginal':
+    'Intramarginal vein',
+  'Junto à margem, por fora das alças':
+    'Along the margin, outside the loops',
+  'Nervura fina que acompanha a borda da folha, entre as alças das secundárias e a margem.':
+    'A thin vein that follows the edge of the leaf, between the loops of the secondaries and the margin.',
+  'Nervura intersecundária':
+    'Intersecondary vein',
+  'Entre duas secundárias':
+    'Between two secondaries',
+  'Sai da nervura central entre duas secundárias, na mesma direção delas, porém mais fina e mais curta: perde-se na lâmina antes de chegar à margem.':
+    'It leaves the midrib between two secondaries, in the same direction, but thinner and shorter: it fades out in the blade before reaching the margin.',
   'Nervura terciária':
     'Tertiary vein',
   'Retículo de 3ª ordem':
     'Third-order network',
-  'Liga as secundárias vizinhas em um retículo. Dentro das malhas que ela forma, nervuras ainda menores fecham as aréolas (~0,25 mm, ou cerca de 16 por mm², como medido em folhas de limoeiro), de onde partem terminações livres. São essas nervuras miúdas que fazem quase toda a rede: em angiospermas elas respondem por mais de 80% do comprimento total de nervura da folha. No desenho, quase toda a lâmina fica a menos de 0,2 mm de alguma nervura.':
-    'It links neighbouring secondaries into a network. Inside its meshes, still smaller veins close the areoles (~0.25 mm, about 16 per mm², as measured in lemon leaves), from which free endings branch off. These minor veins make up almost the whole network: in angiosperms they account for more than 80% of the total vein length of the leaf. In the drawing, almost the whole blade lies within 0.2 mm of a vein.',
+  'Liga as secundárias vizinhas em um retículo. Dentro das malhas que ela forma, nervuras ainda menores fecham as aréolas (~0,25 mm, ou cerca de 16 por mm², como medido em folhas de limoeiro). Dentro delas algumas nervuras terminam livres, em média uma por aréola. São essas nervuras miúdas que fazem quase toda a rede: em angiospermas elas respondem por mais de 80% do comprimento total de nervura da folha. No desenho, quase toda a lâmina fica a menos de 0,2 mm de alguma nervura.':
+    'It links neighbouring secondaries into a network. Inside its meshes, still smaller veins close the areoles (~0.25 mm, about 16 per mm², as measured in lemon leaves). Inside them some veins end freely, one per areole on average. These minor veins make up almost the whole network: in angiosperms they account for more than 80% of the total vein length of the leaf. In the drawing, almost the whole blade lies within 0.2 mm of a vein.',
   'Glândula de óleo':
     'Oil gland',
   'Cavidade secretora · ponto translúcido':
@@ -230,8 +292,8 @@ export const EN = {
     'Axillary bud',
   'Broto dormente':
     'Dormant shoot',
-  'Na axila da folha fica uma gema, que pode originar um ramo, flores ou o espinho.':
-    'In the axil of the leaf sits a bud, which can give rise to a branch, flowers or the thorn.',
+  'Ao lado do espinho, na axila da folha, fica uma gema dormente, que pode originar um ramo ou flores. O espinho já é um ramo modificado: não nasce dela.':
+    'Beside the thorn, in the axil of the leaf, sits a dormant bud, which can give rise to a branch or flowers. The thorn is itself a modified branch: it does not come from this bud.',
   'Película de cutina e ceras sobre a epiderme, que dá o brilho da folha. Na laranja-azeda tem só ~1 µm, uma das mais finas entre as espécies medidas, e engrossa em folhas a pleno sol. Quem segura a água são as ceras: sem elas, a cutícula isolada deixa passar água ~140 vezes mais depressa.':
     'A film of cutin and waxes over the epidermis, which gives the leaf its shine. In sour orange it is only ~1 µm thick, one of the thinnest among the species measured, and it thickens in leaves in full sun. It is the waxes that hold the water: without them, the isolated cuticle lets water through ~140 times faster.',
   'Camada única de células sem cloroplastos, transparentes: a luz passa direto para o mesofilo. Guarda pouco cálcio; logo abaixo dela ficam idioblastos com cristais de oxalato de cálcio.':
@@ -304,10 +366,10 @@ export const EN = {
     'Click',
   'Família {2} · folha de um ramo jovem':
     'Family {2} · leaf from a young twig',
-  'Uma folha de ~8,9 × 4,3 cm tem ~0,25 mm de espessura, cerca de 2 m de nervuras visíveis (uns 20 m contando as mais finas), ~5.000 glândulas de óleo, cerca de 600 mil estômatos na face inferior e alguns bilhões de cloroplastos.':
-    'A leaf of ~8.9 × 4.3 cm is ~0.25 mm thick and has about 2 m of visible veins (some 20 m counting the finest), ~5,000 oil glands, about 600 thousand stomata on its lower face and a few billion chloroplasts.',
-  '{4}. Ao aproximar, a vista se endireita para olhar a lâmina de cima; continue para descer pelas camadas da folha até uma célula, um cloroplasto e a fotossíntese.':
-    '{4}. As you get closer, the view straightens to look at the blade from above; keep going to descend through the layers of the leaf to a cell, a chloroplast and photosynthesis.',
+  'Uma folha de ~8,9 × 4,3 cm tem ~0,25 mm de espessura, cerca de 2 m de nervuras visíveis (uns 25 m contando as mais finas), ~5.000 glândulas de óleo, cerca de 600 mil estômatos na face inferior e alguns bilhões de cloroplastos.':
+    'A leaf of ~8.9 × 4.3 cm is ~0.25 mm thick and has about 2 m of visible veins (some 25 m counting the finest), ~5,000 oil glands, about 600 thousand stomata on its lower face and a few billion chloroplasts.',
+  '{4}. Ao aproximar, a vista se endireita para olhar a lâmina de cima; continue para descer pelas camadas da folha até uma célula do paliçádico, um cloroplasto e a fotossíntese.':
+    '{4}. As you get closer, the view straightens to look at the blade from above; keep going to descend through the layers of the leaf to a palisade cell, a chloroplast and photosynthesis.',
   '<b>Arrastar</b>{5}':
     '<b>Drag</b>{5}',
   '<b>{6}</b> numa parte para ver detalhes · <b>{7}</b>: aproximar · <b>Contraluz</b> (controles): mostra as glândulas.':
@@ -336,12 +398,12 @@ export const EN = {
     'The cutting plane crosses this leaf at the point you are looking at. Fresh, unstained section under a bright-field microscope: the chloroplasts give the green, the walls are almost colourless and the oil of the glands is yellowish.',
   'Cortado ao comprido, o feixe mostra as células deitadas: os vasos, abertos uns para os outros, com anéis e hélices de lignina ou pontuações na parede; os tubos crivados, interrompidos por placas com poros; e, na nervura central, as fibras, muito longas e finas.':
     'Cut lengthwise, the bundle shows its cells lying down: the vessels, open into one another, with rings and helices of lignin or pits on the wall; the sieve tubes, interrupted by plates with pores; and, in the midrib, the fibres, very long and thin.',
-  'No corte, a nervura é um feixe vascular: xilema em cima, floema embaixo, cercados por uma bainha de células grandes. Nas maiores, extensões da bainha vão até as duas epidermes.':
-    'In section, the vein is a vascular bundle: xylem on top, phloem below, enclosed by a sheath of large cells. In the larger ones, extensions of the sheath reach both epidermises.',
+  'No corte, a nervura é um feixe vascular: xilema em cima, floema embaixo, cercados por uma bainha de células grandes. Nas maiores, o desenho leva extensões da bainha até as duas epidermes (estimativa: não foi achada descrição em <i>Citrus</i>).':
+    'In section, the vein is a vascular bundle: xylem on top, phloem below, enclosed by a sheath of large cells. In the larger ones, the drawing takes extensions of the sheath up to both epidermises (an estimate: no description was found for <i>Citrus</i>).',
   'Lâmina · espessura ~{0} µm':
     'Blade · thickness ~{0} µm',
-  'Continue o zoom para ver as células de perto, e arraste com o botão direito para andar ao longo do corte.':
-    'Keep zooming to see the cells up close, and drag with the right button to move along the section.',
+  'Continue o zoom para ver as células de perto (até ~50 µm de campo), e arraste com o botão direito para andar ao longo do corte. Para chegar às organelas, abra uma célula deste mesmo ponto.':
+    'Keep zooming to see the cells up close (down to a field of ~50 µm), and drag with the right button to move along the section. To reach the organelles, open a cell at this same place.',
   'O centro da vista está fora da folha. Arraste com o botão direito (ou Shift) para trazer o corte da lâmina ao centro.':
     'The centre of the view is off the leaf. Drag with the right button (or Shift) to bring the blade section to the centre.',
   'Corte da folha':
@@ -358,8 +420,8 @@ export const EN = {
     'Notice the difference: the palisade is dense, with almost no air, and gets the light first; the spongy layer is open, and the CO₂ that comes in through the stomata spreads through it.',
   'Neste bloco de {2} × {3} mm: ~{4} células do paliçádico, ~{5} do lacunoso, {6} estômatos e ~{7} mil cloroplastos{8}{9}.':
     'In this block of {2} × {3} mm: ~{4} palisade cells, ~{5} spongy cells, {6} stomata and ~{7} thousand chloroplasts{8}{9}.',
-  'Clique numa célula para saber o que é. Continue o zoom para entrar numa célula do paliçádico.':
-    'Click a cell to find out what it is. Keep zooming to enter a palisade cell.',
+  'Clique numa célula para saber o que é. Continue o zoom sobre uma célula para entrar nela: do paliçádico, do lacunoso ou as de um estômato. A barra de escala vale para o plano do centro da vista: as partes mais altas do bloco aparecem um pouco maiores, e as mais fundas, um pouco menores.':
+    'Click a cell to find out what it is. Keep zooming over a cell to enter it: a palisade cell, a spongy one, or those of a stoma. The scale bar holds for the plane at the centre of the view: the higher parts of the block look a little larger, and the deeper ones a little smaller.',
   'Ver um estômato':
     'See a stoma',
   'Tipos de célula':
@@ -396,8 +458,8 @@ export const EN = {
     'The cut took the lid off the cavity: you are looking down into it. Some of the <b>essential oil</b> is left at the bottom; in the intact leaf it fills the whole cavity. This is what shows as a bright dot against the light, and what scents your fingers when you crush the leaf.',
   'A cavidade nasce de um grupo de células que se afastam no meio (esquizogenia); se células de dentro também se rompem (lisigenia) é discutido há décadas, e estudos com fixação melhor acharam o epitélio inteiro.':
     'The cavity starts as a group of cells that move apart in the middle (schizogeny); whether inner cells also break down (lysigeny) has been debated for decades, and studies with better fixation found the epithelium intact.',
-  'Clique numa célula para saber o que é. São quatro camadas de epitélio e quatro de bainha, dentro do descrito para <i>Citrus</i> (3 a 5 de cada). As cores são ilustrativas.':
-    'Click a cell to find out what it is. There are four layers of epithelium and four of sheath, within what is described for <i>Citrus</i> (3 to 5 of each). The colours are illustrative.',
+  'Clique numa célula para saber o que é. São três camadas de epitélio e três de bainha, dentro do descrito para <i>Citrus</i> (3 a 5 de cada). As cores são ilustrativas.':
+    'Click a cell to find out what it is. There are three layers of epithelium and three of sheath, within what is described for <i>Citrus</i> (3 to 5 of each). The colours are illustrative.',
   'Estômato, visto de dentro da folha':
     'Stoma, seen from inside the leaf',
   'Face inferior · par de células-guarda de ~20 µm':
@@ -428,8 +490,8 @@ export const EN = {
     'When RuBisCO takes O₂ instead of CO₂, chloroplast, <b>peroxisome</b> and <b>mitochondrion</b> recycle the product together (photorespiration); that is why they sit side by side.',
   'Ver a fotorrespiração':
     'See photorespiration',
-  'Clique num componente para destacá-lo na lista. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.':
-    'Click a component to highlight it in the list. Keep zooming: the view goes down through the vacuole to a chloroplast lying at the bottom of the cell.',
+  'Clique num componente para destacá-lo na lista. O número de cloroplastos é uma estimativa: é quantos cabem junto à parede, e no desenho eles cobrem ~{5}% dela, talvez mais do que na folha real. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.':
+    'Click a component to highlight it in the list. The number of chloroplasts is an estimate: it is how many fit along the wall, and in the drawing they cover ~{5}% of it, perhaps more than in the real leaf. Keep zooming: the view goes down through the vacuole to a chloroplast lying at the bottom of the cell.',
   'Fotossíntese na membrana do tilacoide':
     'Photosynthesis in the thylakoid membrane',
   'Margem de um granum, vista de cima · estroma por cima, lúmen embaixo':
@@ -514,8 +576,8 @@ export const EN = {
     'Surface of the blade, seen from above',
   'Face adaxial (superior) · epiderme e cutícula':
     'Adaxial (upper) face · epidermis and cuticle',
-  'As células da epiderme (~18 µm) são poligonais e transparentes: não têm cloroplastos, e a luz passa direto para o mesofilo. Nesta face não há estômatos — a folha de <i>Citrus</i> é hipoestomática, eles ficam só na face de baixo. As glândulas de óleo, logo abaixo da epiderme, aparecem como pequenos pontos; as nervuras menores só se destacam contra a luz.':
-    'The epidermal cells (~18 µm) are polygonal and transparent: they have no chloroplasts, and light goes straight through to the mesophyll. This face has no stomata — the <i>Citrus</i> leaf is hypostomatous; they are only on the lower face. The oil glands, just under the epidermis, show as small dots; the smaller veins stand out only against the light.',
+  'As células da epiderme (~17 µm) são poligonais e transparentes: não têm cloroplastos, e a luz passa direto para o mesofilo. Nesta face não há estômatos — a folha de <i>Citrus</i> é hipoestomática, eles ficam só na face de baixo. As glândulas de óleo, logo abaixo da epiderme, aparecem como pequenos pontos; as nervuras menores só se destacam contra a luz.':
+    'The epidermal cells (~17 µm) are polygonal and transparent: they have no chloroplasts, and light goes straight through to the mesophyll. This face has no stomata — the <i>Citrus</i> leaf is hypostomatous; they are only on the lower face. The oil glands, just under the epidermis, show as small dots; the smaller veins stand out only against the light.',
   'Continue o zoom: uma janela se abre na lâmina e mostra os tecidos em 3D, cortados em degraus, da epiderme de cima até a de baixo.':
     'Keep zooming: a window opens in the blade and shows the tissues in 3D, cut in steps, from the upper epidermis to the lower one.',
   '■ Parar viagem':
@@ -662,8 +724,8 @@ export const EN = {
     'Two glycines (2 + 2 carbons) form one serine (3 carbons). The fourth carbon leaves as CO₂. Ammonia leaves too, and the chloroplast recovers it at the cost of energy.',
   '4. A volta':
     '4. The way back',
-  'No peroxissomo a serina vira glicerato, que entra no cloroplasto e, com um ATP, se torna 3-fosfoglicerato. Três em cada quatro carbonos desviados foram salvos.':
-    'In the peroxisome serine becomes glycerate, which enters the chloroplast and, with one ATP, turns into 3-phosphoglycerate. Three out of every four diverted carbons have been saved.',
+  'No peroxissomo a serina vira hidroxipiruvato e este, com um NADH, glicerato, que entra no cloroplasto e, com um ATP, se torna 3-fosfoglicerato. Três em cada quatro carbonos desviados foram salvos.':
+    'In the peroxisome serine becomes hydroxypyruvate and this, with one NADH, glycerate, which enters the chloroplast and, with one ATP, turns into 3-phosphoglycerate. Three out of every four diverted carbons have been saved.',
   '2 fosfoglicolato':
     '2 phosphoglycolate',
   '2 glicolato':
@@ -720,12 +782,12 @@ export const EN = {
     'A single layer of tabular cells without chloroplasts (almost all the volume is vacuole), covered by a thin cuticle of cutin and waxes that greatly reduces water loss. Being transparent, it lets light reach the palisade.',
   'Cristal de oxalato de cálcio (idioblasto)':
     'Calcium oxalate crystal (idioblast)',
-  'Cristal prismático único, dentro de uma célula especializada (idioblasto cristalífero). No limão-rugoso, parente próximo do limão-cravo, idioblastos grandes ficam logo abaixo da epiderme de cima e outros menores sob a de baixo; muitas vezes um idioblasto com cristal fica ao lado de outro sem cristal, rico em potássio. A folha de Citrus junta muito cálcio, quase todo dissolvido nos vacúolos do paliçádico e do lacunoso; a epiderme e a bainha das nervuras ficam com pouco, o que provavelmente protege os sinais que controlam os estômatos. O cristal é mais um depósito desse cálcio e pode servir de defesa contra herbívoros. Aqui ele aparece logo abaixo da epiderme de cima, no alto do paliçádico, e se vê através dela.':
-    'A single prismatic crystal inside a specialised cell (a crystal idioblast). In rough lemon, a close relative of Rangpur lime, large idioblasts lie just beneath the upper epidermis and smaller ones beneath the lower one; a crystal idioblast often sits next to a crystal-free one rich in potassium. A Citrus leaf gathers a lot of calcium, almost all of it dissolved in the vacuoles of the palisade and spongy cells; the epidermis and the bundle sheath keep little, which probably protects the signals that control the stomata. The crystal is one more store of this calcium and may serve as a defence against herbivores. Here it is shown just beneath the upper epidermis, at the top of the palisade, and is seen through it.',
+  'Cristal prismático único, dentro de uma célula especializada (idioblasto cristalífero). No limão-rugoso, parente próximo do limão-cravo, idioblastos grandes ficam logo abaixo da epiderme de cima e outros menores sob a de baixo; muitas vezes um idioblasto com cristal fica ao lado de outro sem cristal, rico em potássio. A folha de Citrus junta muito cálcio, quase todo dissolvido nos vacúolos do paliçádico e do lacunoso; a epiderme e a bainha das nervuras ficam com pouco, o que provavelmente protege os sinais que controlam os estômatos. O cristal é mais um depósito desse cálcio e pode servir de defesa contra herbívoros. Aqui os grandes aparecem logo abaixo da epiderme de cima, no alto do paliçádico, e se veem através dela; os menores ficam sobre a epiderme de baixo, no último degrau.':
+    'A single prismatic crystal inside a specialised cell (a crystal idioblast). In rough lemon, a close relative of Rangpur lime, large idioblasts lie just beneath the upper epidermis and smaller ones beneath the lower one; a crystal idioblast often sits next to a crystal-free one rich in potassium. A Citrus leaf gathers a lot of calcium, almost all of it dissolved in the vacuoles of the palisade and spongy cells; the epidermis and the bundle sheath keep little, which probably protects the signals that control the stomata. The crystal is one more store of this calcium and may serve as a defence against herbivores. Here the large ones are shown just beneath the upper epidermis, at the top of the palisade, and are seen through it; the smaller ones stand on the lower epidermis, on the last step.',
   'Célula do parênquima paliçádico':
     'Palisade parenchyma cell',
-  'Células colunares e estreitas, perpendiculares à superfície, em 2–3 camadas muito compactas. Entre elas só há ar nos cantos, onde três células se encontram: por esses canais o CO₂ se difunde. Cada uma tem dezenas de cloroplastos em forma de placa curva, colados à parede numa camada quase contínua.':
-    'Narrow, columnar cells, perpendicular to the surface, in 2–3 very compact layers. Between them there is air only at the corners, where three cells meet: CO₂ diffuses along these channels. Each cell has dozens of chloroplasts shaped like curved plates, held against the wall in an almost continuous layer.',
+  'Células colunares e estreitas, perpendiculares à superfície, em duas camadas muito compactas (raramente três). Entre elas só há ar nos cantos, onde três células se encontram: por esses canais o CO₂ se difunde. Cada uma tem dezenas de cloroplastos em forma de placa curva, colados à parede numa camada quase contínua.':
+    'Narrow, columnar cells, perpendicular to the surface, in two very compact layers (rarely three). Between them there is air only at the corners, where three cells meet: CO₂ diffuses along these channels. Each cell has dozens of chloroplasts shaped like curved plates, held against the wall in an almost continuous layer.',
   'Célula do parênquima lacunoso':
     'Spongy parenchyma cell',
   'Células largas e achatadas, de ~35 × 19 µm, unidas em cadeias que contornam grandes espaços de ar. Em limão-cravo diploide elas foram medidas com 518 ± 32 µm² de área no corte, quase o dobro das do paliçádico (263 ± 10 µm²): no lacunoso as células são as maiores, não as menores. São achatadas porque o lacunoso tem de oito a dez camadas, e célula redonda desse tamanho não caberia nelas; achatada, a célula ainda põe mais parede diante do ar. Por esses espaços o CO₂ que entra pelos estômatos chega a todas as células, e o O₂ e o vapor de água saem.':
@@ -916,8 +978,8 @@ export const EN = {
     'Greening bacterium',
   'Calose':
     'Callose',
-  'Açúcar em cadeia (β-1,3-glucano) que a planta deposita nos poros das placas crivadas quando o floema é atacado. No greening ela estreita os poros e se acumula também nas paredes do tubo. A cor azulada é ilustrativa.':
-    'A chain of sugars (β-1,3-glucan) that the plant deposits in the pores of the sieve plates when the phloem is attacked. In greening it narrows the pores and also builds up on the walls of the tube. The bluish colour is illustrative.',
+  'Polissacarídeo (β-1,3-glucana) que a planta deposita nos poros das placas crivadas quando o floema é atacado. No greening ela estreita os poros e se acumula também nas paredes do tubo. A cor azulada é ilustrativa.':
+    'A polysaccharide (β-1,3-glucan) that the plant deposits in the pores of the sieve plates when the phloem is attacked. In greening it narrows the pores and also builds up on the walls of the tube. The bluish colour is illustrative.',
   'Candidatus Liberibacter asiaticus, que vive nos tubos crivados. Tem formas arredondadas, de até ~1 µm, e formas alongadas e finas, que conseguem passar pelos poros. A cor e a quantidade são ilustrativas.':
     'Candidatus Liberibacter asiaticus, which lives in the sieve tubes. It has round forms, up to ~1 µm, and long thin forms that can pass through the pores. The colour and the number are illustrative.',
 };

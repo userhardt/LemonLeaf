@@ -8,7 +8,7 @@
 import { trAll } from './i18n.js';
 import { SICK } from './day.js';
 import * as THREE from 'three';
-import { LB, WH, XC, halfWidth, height, normal, thickness, world, leafModel, midribHalf, VEIN_GLSL, MOTTLE_GLSL, RIB_U, MINOR_R } from './leafmodel.js';
+import { LB, WH, XC, halfWidth, height, normal, thickness, world, leafModel, midribHalf, VEIN_GLSL, MOTTLE_GLSL, RIB_U, MINOR_R, GLAND_CELL, SHEATH, LINING, EPI_CELL } from './leafmodel.js';
 
 const V3 = THREE.Vector3;
 const { abs, min, max, sqrt, hypot } = Math;
@@ -75,9 +75,10 @@ vec3 voro(vec2 p, float sc, float seed) {
   return vec3(bd * sc, sqrt(md) * sc, h2(n + mg + seed + 3.3));
 }
 
-// living cells rounded and joined in chains: p in µm; returns (depth inside the cell, < 0 in the air between
-// them; cell id), and the vector to its seed. Each pair of neighbours either touches or is held apart
-vec2 chain(vec2 p, float sc, float seed, out vec2 c) {
+// living cells rounded and joined in chains: p in µm, sc: width and height of the lattice cell; returns (depth inside the cell, < 0 in the air between
+// them; cell id), the vector to its seed, and its two nearest walls: normal (outwards), distance; w1.w: a number of
+// that wall. Each pair of neighbours either touches or is held apart
+vec2 chain(vec2 p, vec2 sc, float seed, out vec2 c, out vec4 w1, out vec3 w2) {
   vec2 q = p / sc, n = floor(q), f = q - n;
   float md = 8.0; vec2 mr = vec2(0.0), mg = vec2(0.0);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
@@ -86,16 +87,19 @@ vec2 chain(vec2 p, float sc, float seed, out vec2 c) {
     if (d < md) { md = d; mr = r; mg = g; }
   }
   float id = h2(n + mg + seed + 3.3), sum = 0.0;
+  w1 = vec4(1.0, 0.0, 1e3, 0.0); w2 = vec3(1.0, 0.0, 1e3);
   for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
     vec2 g = mg + vec2(float(i), float(j)); vec2 o = vec2(h2(n + g + seed), h2(n + g + seed + 19.7)) * 0.6 + 0.2;
     vec2 r = g + o - f; vec2 e = r - mr;
     if (dot(e, e) < 1e-5) continue;
     float pair = fract((id + h2(n + g + seed + 3.3)) * 7.13);
-    float gap = pair < 0.42 ? 0.0 : 0.4 + 3.4 * pair;                    // touching, or apart
-    sum += exp(-1.1 * (dot(0.5 * (mr + r), normalize(e)) * sc - gap));   // a smooth minimum: no corners
+    float gap = pair < 0.47 ? 0.0 : 0.3 + 2.8 * pair;                    // touching, or apart
+    vec2 nn = e / sc; float l = length(nn), dd = dot(0.5 * (mr + r), e) / l - gap;   // µm to that side
+    if (dd < w1.z) { w2 = w1.xyz; w1 = vec4(nn / l, dd, pair); } else if (dd < w2.z) w2 = vec3(nn / l, dd);
+    sum += exp(-0.5 * dd);                                               // a smooth minimum: no corners
   }
   c = mr * sc;
-  return vec2(-log(sum) / 1.1, id);
+  return vec2(-log(sum) / 0.5, id);
 }
 // A cut along a bundle shows its cells lengthwise. axial: position along the bundle (µm); al: how much of
 // it a step along the cut covers (0 across the bundle, 1 along it). The distance to the end wall of a cell of length len
@@ -215,15 +219,20 @@ vec3 epidermis(float s, float d, float top, float bot, float w, float seed, bool
 }
 
 vec3 spongy(float s, float d) {
-  // smooth rounded cells in chains, with arms toward the neighbours they touch
-  vec2 to; vec2 v = chain(vec2(s, d), 19.0, 41.0, to);
+  // smooth, wide and flat cells in chains, with arms toward the neighbours they touch. The lattice gives them ~39 x 17 µm
+  // and ~510 µm2, with ~29% of air: the cell of the tissue block (tissue.js), 518 +- 32 µm2 and 28-29% of air in
+  // Rangpur lime (Allario et al. 2011). The rows wave a little, or they would look like bricks.
+  const vec2 SC = vec2(40.0, 18.0);
+  vec2 to; vec4 w1; vec3 w2; vec2 v = chain(vec2(s, d + 4.5 * sin(s / 43.0) + 2.5 * sin(s / 17.0 + d / 40.0)), SC, 41.0, to, w1, w2);
   float bd = v.x, id = v.y * 91.0;
   if (bd < 0.0) return AIR;
   vec3 c = mix(LUMEN, CHL, 0.10) * (0.96 + 0.04 * h1(id));
   // chloroplasts: flattened against the wall, one row
-  float n = 9.0 + floor(3.0 * h1(id + 4.0)), a = fract(atan(to.y, to.x) / 6.2832 * n + h1(id));
-  vec2 e = vec2((bd - 1.75) / 1.15, (a - 0.5) * 6.2832 * length(to) / n / 2.3);
-  float chl = 1.0 - smoothstep(0.82, 1.0, length(e));
+  // (evenly spaced along each wall; those that would fall in the corner with the next wall are left out)
+  vec2 tg = vec2(-w1.y, w1.x); float pitch = 5.1 + 1.2 * h1(w1.w * 57.0 + id);
+  float off = (fract(dot(-to, tg) / pitch + h1(w1.w * 91.0 + id)) - 0.5) * pitch;
+  vec2 e = vec2((bd - 1.75) / 1.15, off / 2.3);
+  float chl = (1.0 - smoothstep(0.82, 1.0, length(e))) * step(1.3, w2.z - dot(w1.xy * (bd - 1.75) - tg * off, w2.xy) - 2.1 * abs(dot(tg, w2.xy)));
   float far = smoothstep(0.7, 1.6, px);                        // farther away the row blurs into a band
   chl = mix(chl, 0.7 * smoothstep(0.4, 1.0, bd) * (1.0 - smoothstep(2.6, 3.4, bd)), far);
   c = mix(c, CHL * (0.88 + 0.24 * h1(id + 2.0)), chl);
@@ -236,10 +245,28 @@ vec3 spongy(float s, float d) {
   return c;
 }
 
+// the stoma of the stretch k of the section, 50 µm each (~400 per mm² of the abaxial epidermis): where it is; true if the plane cuts one
+bool stomaOf(float k, out float s0) { s0 = (k + 0.25 + 0.5 * h1(k + 77.0)) * 50.0; return h1(k + 31.0) <= 0.40; }
+
+// the smaller crystal idioblasts under the lower side of the spongy tissue, on the epidermis and away from the substomatal
+// chambers (Storey & Leigh 2004; Coutinho et al. 2026). a: 1 where there is one
+vec4 lowIdioblast(float s, float d, float spBot) {
+  float k = floor(s / 40.0), x0 = (k + 0.3 + 0.4 * h1(k + 53.0)) * 40.0, r = 5.0 + 0.8 * h1(k + 61.0), s0;
+  vec2 q = vec2(s - x0, d - (spBot - r));
+  float io = length(q / vec2(1.12, 1.0)) - r;
+  if (h1(k + 59.0) > 0.30 || io > 0.8) return vec4(0.0);
+  for (int i = -1; i <= 1; i++) if (stomaOf(floor(x0 / 50.0) + float(i), s0) && abs(x0 - s0) < 22.0) return vec4(0.0);
+  if (io > 0.0) return vec4(AIR, 1.0);
+  vec3 c = mix(LUMEN, vec3(0.88, 0.92, 0.84), 0.5);
+  float hex = max(abs(q.x) * 0.866 + abs(q.y) * 0.5, abs(q.y)) - 2.3;
+  c = mix(c, vec3(0.97, 0.98, 1.0), 1.0 - smoothstep(-0.4, 0.2, hex));
+  c = mix(c, vec3(0.45, 0.48, 0.5), edge(abs(hex), 0.3) * detail());
+  return vec4(mix(c, WALL * 0.8, edge(-io, 0.45) * detail()), 1.0);
+}
+
 vec3 stomaLayer(float s, float d, float th, inout bool hit) {
-  // stomata every ~50 µm along the section (~400 per mm² of the abaxial epidermis)
-  float k = floor(s / 50.0), s0 = (k + 0.25 + 0.5 * h1(k + 77.0)) * 50.0;
-  if (h1(k + 31.0) > 0.40 || abs(s - s0) > 13.0) { hit = false; return vec3(0.0); }
+  float k = floor(s / 50.0), s0;
+  if (!stomaOf(k, s0) || abs(s - s0) > 13.0) { hit = false; return vec3(0.0); }
   hit = true;
   float dy = d - (th - 9.0), dx = s - s0;
   vec3 c = AIR * 0.85;
@@ -300,20 +327,23 @@ vec3 bundle(vec2 r, float R, float order, float axial, float al, out float insid
 }
 
 vec3 gland(vec2 r, float R) {
-  float q = length(r);
-  if (q < R - 8.0) {
+  const float CW = ${GLAND_CELL.toFixed(1)}, SH = ${SHEATH.toFixed(1)}, LN = ${LINING.toFixed(1)};   // leafmodel.js: the same wall in every view
+  float q = length(r), dep = R - q;                             // µm from the outside in
+  if (dep > LN) {
     // the cavity: essential oil, with refraction rings at its rim
-    float k = (R - 8.0 - q);
+    float k = dep - LN;
     return mix(OIL * 0.92, OIL, smoothstep(0.0, 6.0, k)) - vec3(0.06, 0.08, 0.1) * edge(abs(k - 1.5), 0.6);
   }
-  // epithelium: two or three layers of flattened secretory cells
-  float ang = atan(r.y, r.x), n = max(8.0, floor(6.283 * R / 7.0));
-  float a = fract(ang / 6.283 * n);
-  float ring = (q - (R - 8.0)) / 4.0, layer = floor(ring);
-  float bd = min(min(a, 1.0 - a) * 6.283 * q / n, min(fract(ring), 1.0 - fract(ring)) * 4.0);
-  vec3 c = vec3(0.86, 0.88, 0.74);
-  if (fract(a + layer * 0.37) > 0.3 && fract(a + layer * 0.37) < 0.5 && fract(ring) > 0.3 && fract(ring) < 0.7) c = vec3(0.6, 0.58, 0.62);   // nuclei
-  return mix(c, WALL * 0.75, edge(bd, 0.35) * detail());
+  // the wall: layers of flattened cells, a thick-walled sheath outside and the secretory epithelium inside
+  float ring = dep / CW, layer = floor(ring), n = max(8.0, floor(6.283 * R / 17.0));
+  float turn = atan(r.y, r.x) / 6.283 * n + layer * 0.5, a = fract(turn), id = mod(floor(turn), n) + layer * 37.0;
+  float bd = min(min(a, 1.0 - a) * 6.283 * q / n, min(fract(ring), 1.0 - fract(ring)) * CW);
+  bool sheath = dep < SH;
+  vec3 c = sheath ? vec3(0.82, 0.87, 0.72) : mix(vec3(0.84, 0.86, 0.70), vec3(0.92, 0.90, 0.72), (dep - SH) / (LN - SH));
+  vec2 at = vec2((a - 0.5) * 6.283 * q / n, (fract(ring) - 0.5) * CW);
+  if (sheath) c = mix(c, CHL, (1.0 - smoothstep(0.8, 1.0, length((at - vec2(3.0 * h1(id) - 1.5, 0.0)) / vec2(1.5, 0.7)))) * step(0.4, h1(id + 5.0)) * 0.8);   // small chloroplasts
+  else c = mix(c, vec3(0.60, 0.58, 0.62), (1.0 - smoothstep(0.8, 1.0, length(at / vec2(1.9, 0.95)))) * step(0.35, h1(id + 9.0)));      // nuclei
+  return mix(c, WALL * (sheath ? 0.68 : 0.75), edge(bd, sheath ? 0.55 : 0.3) * detail());
 }
 
 vec3 midrib(float lat, float d, float th, float hw, float axial, float al) {
@@ -375,9 +405,13 @@ void main() {
     vec2 r = vec2(s - g.x, d - g.y);
     if (dot(r, r) < g.z * g.z) { c = gland(r, g.z); done = true; break; }
   }
-  if (!done && abs(vMidU) < 1.0) { c = midrib(vMidU * vMidW, d, th, vMidW, along, alM); done = true; }
+  // the mesophyll does not stop at the midrib in a straight line: its layers thin out over the side of it, the spongy one first
+  // and the palisade last (the shape is an estimate). Depth it reaches here:
+  float um = abs(vMidU), reach = um < 0.72 ? 0.0 : um < 0.88 ? mix(17.0, 88.0, (um - 0.72) / 0.16) : mix(88.0, th - 15.0, smoothstep(0.88, 1.0, um));
+  bool mid = um < 1.0 && d > reach;
+  if (!done && mid) { c = midrib(vMidU * vMidW, d, th, vMidW, along, alM); if (um > 0.73) c = mix(c, WALL * 0.8, edge(d - reach, 0.5) * detail()); done = true; }
   if (!done) {
-    float spBot = th - 15.0;
+    float spBot = th - 15.0, palBot = um < 1.0 ? reach : 88.0;
     // vascular bundles (veins of order 1-3 from the list, then the minor network)
     if (d > 19.0 && d < spBot) {
       for (int i = 0; i < ${MAXV}; i++) {
@@ -410,18 +444,18 @@ void main() {
     }
     if (!done) {
       if (d < KU) c = CUT;
-      else if (d < 19.0) c = epidermis(s, d, KU, 19.0, 19.0, 1.0, false);
-      else if (d < 54.0) c = palisade(s, d, 19.0, 54.0, 11.0);
-      else if (d < 88.0) c = palisade(s + 4.3, d, 54.0, 88.0, 23.0);
+      else if (d < 19.0) c = epidermis(s, d, KU, 19.0, ${EPI_CELL.toFixed(1)}, 1.0, false);
+      else if (d < 54.0) c = palisade(s, d, 19.0, max(25.0, min(54.0, palBot)), 11.0);
+      else if (d < 88.0) c = palisade(s + 4.3, d, 54.0, max(60.0, min(88.0, palBot)), 23.0);
       else if (d < spBot) {
         // substomatal chambers: air pockets above the stomata
-        float k = floor(s / 50.0), s0 = (k + 0.25 + 0.5 * h1(k + 77.0)) * 50.0;
-        bool st = h1(k + 31.0) <= 0.55 && length(vec2((s - s0) / 15.0, (d - (spBot - 8.0)) / 14.0)) < 1.0;
-        c = st ? AIR * 0.9 : spongy(s, d);
+        float s0; bool st = stomaOf(floor(s / 50.0), s0) && length(vec2((s - s0) / 15.0, (d - (spBot - 8.0)) / 14.0)) < 1.0;
+        vec4 id = lowIdioblast(s, d, spBot);
+        c = id.a > 0.5 ? id.rgb : st ? AIR * 0.9 : spongy(s, d);
       } else if (d < th - KL) {
         bool hit;
         vec3 sc = stomaLayer(s, d, th, hit);
-        c = hit ? sc : epidermis(s, d, spBot, th - KL, 13.0, 2.0, true);
+        c = hit ? sc : epidermis(s, d, spBot, th - KL, ${EPI_CELL.toFixed(1)}, 2.0, true);
       } else c = CUT;
     }
   }
@@ -431,7 +465,7 @@ void main() {
   float far = smoothstep(1.4, 5.0, px);
   if (far > 0.0) {
     vec3 avg = d < max(KU, 0.6 * px) || d > th - max(KL, 0.6 * px) ? CUT : d < 19.0 || d > th - 15.0 ? vec3(0.86, 0.9, 0.8) : d < 88.0 ? mix(LUMEN, CHL, 0.72) : mix(LUMEN, CHL, 0.5) * 0.88;
-    if (abs(vMidU) < 1.0) avg = mix(vec3(0.84, 0.88, 0.78), vec3(0.9, 0.88, 0.72), 0.4);
+    if (mid) avg = mix(vec3(0.84, 0.88, 0.78), vec3(0.9, 0.88, 0.72), 0.4);
     c = mix(c, avg, far * 0.85);
   }
   // where the 3D tissue block takes over, the face recedes into dim tissue
@@ -706,7 +740,7 @@ export class Section {
       if (hypot(g.x - x, g.y - y, (dC - depth) / 1000) < g.r) out.gland = true;
     }
     const near = this.M.segIndex.nearest(x, y, 0.3, 3);
-    if (near && near.order > 0 && near.d < near.r * 1.2) out.vein = near.order;
+    if (near && near.order > 0 && near.d < near.r * 1.2) out.vein = near.kind;
     return out;
   }
 }

@@ -86,13 +86,19 @@ export class Outline {
 // Neighbouring cells get their outlines from the distances to each other (a rounded Voronoi cell):
 // they touch along flat facets and leave triangular air channels at the corners. The exponent p sets
 // how sharp the corners are (low: round cells and wide channels; high: polygons, no channels).
-export function voronoiOutline(x, z, nbrs, p, shrink, rmax) {
+// pads: ellipses { x, z, a, b, rot } that the cell bends around (the guard cells of a stoma)
+export function voronoiOutline(x, z, nbrs, p, shrink, rmax, pads = []) {
   const rho = new Float32Array(NS);
   for (let i = 0; i < NS; i++) {
     const c = cos(i / NS * TAU), s = sin(i / NS * TAU);
     let q = Math.pow(1 / rmax, p);
     for (const n of nbrs) { const dx = n.x - x, dz = n.z - z, k = (dx * c + dz * s) / (dx * dx + dz * dz) * 2; if (k > 0) q += Math.pow(k, p); }
     rho[i] = Math.pow(q, -1 / p) * shrink;
+    for (const e of pads) {                                             // where the ray from the centre of the cell meets the ellipse
+      const er = cos(e.rot), es = sin(e.rot), X = ((x - e.x) * er + (z - e.z) * es) / e.a, Z = ((z - e.z) * er - (x - e.x) * es) / e.b, U = (c * er + s * es) / e.a, W = (s * er - c * es) / e.b;
+      const A = U * U + W * W, B = X * U + Z * W, D = B * B - A * (X * X + Z * Z - 1);
+      if (D > 0 && B < 0) rho[i] = Math.min(rho[i], Math.max(0.5, (-B - sqrt(D)) / A));
+    }
   }
   return new Outline(x, z, rho);
 }
@@ -268,10 +274,10 @@ export function tubes(lines, r, n = 5) {
 }
 // two guard cells around the pore, ~20 µm long: each a tube bent along half an ellipse. Built closed;
 // D collects how far each vertex moves when they swell and bow apart (attribute aO)
-export function guardPair(M, s, rng, D) {
-  const rot = rng.range(0, PI), cr = cos(rot), sr = sin(rot), n = 18, m = 14;
+export function guardPair(M, s, rot, seeds, D) {
+  const cr = cos(rot), sr = sin(rot), n = 18, m = 14;
   for (const side of [1, -1]) {
-    const i0 = M.n, seed = rng.next();
+    const i0 = M.n, seed = seeds[side > 0 ? 0 : 1];
     for (let i = 0; i <= n; i++) {
       const t = PI * i / n, r = 2.5 + 0.55 * sin(t), cx = cos(t) * 7.2, cz = side * sin(t) * 3.12, dz = side * sin(t) * 1.75;
       let nx = cos(t) * 3.75, nz = side * sin(t) * 7.2; const l = hypot(nx, nz) || 1; nx /= l; nz /= l;

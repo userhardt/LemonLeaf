@@ -7,7 +7,7 @@ import { openCalvin } from './calvin.js';
 import { openPhotoresp } from './photoresp.js';
 import { underSite, lowerPoint, lowerLeaf } from './under.js';
 import { glandSite } from './gland.js';
-import { LB, XC, halfWidth, midribHalf, normal as leafNormal, world as leafWorld, thickness as leafThickness, partAt, leafModel } from './leafmodel.js';
+import { LB, XC, halfWidth, midribHalf, normal as leafNormal, world as leafWorld, thickness as leafThickness, partAt, leafModel, VEIN_KINDS } from './leafmodel.js';
 import { PARTS, SPECIES, LAYER_TEXT } from './info.js';
 import { veinSite } from './vein.js';
 import { tr, trAll, decimal, LANG } from './i18n.js';
@@ -66,7 +66,20 @@ const band = (l, a, b) => smoothstep(a - l, 0, a - b);   // 0 at a, 1 at b (b < 
 
 // On an upright screen the leaf stands along it, and the levels leave a little more room at the sides.
 const portrait = () => window.innerWidth < window.innerHeight * 0.8;
-const HOME = { get T() { return new V3(portrait() ? 5 : -4, 0, 0); }, get yaw() { return portrait() ? 1.95 : 0.55; }, get pitch() { return portrait() ? 1.12 : 0.95; }, get L() { return portrait() ? -0.8 : -0.95; } };
+// the part of the window that the panels at the sides leave free, in pixels
+function freeArea() {
+  const W = window.innerWidth, a = { x0: 0, x1: W }, box = (id) => document.getElementById(id).getBoundingClientRect(), p = box('panel'), l = box('levels');
+  if (p.width > 0 && p.width < W * 0.45 && p.left > W / 2) a.x1 = p.left;
+  if (l.width > 0 && l.width < W * 0.35 && l.right < W * 0.4) a.x0 = l.right;
+  return a;
+}
+// the point to look at for the whole leaf to come out in the middle of that part, seen from `yaw` at the scale L
+function homeT(yaw, L) {
+  if (portrait()) return new V3(5, 0, 0);
+  const { x0, x1 } = freeArea(), dx = (x0 + x1 - window.innerWidth) / 2 * Math.pow(10, L) * 1e3 / window.innerHeight;
+  return new V3(-4 - Math.cos(yaw) * dx, 0, Math.sin(yaw) * dx);
+}
+const HOME = { get T() { return homeT(HOME.yaw, HOME.L); }, get yaw() { return portrait() ? 1.95 : 0.55; }, get pitch() { return portrait() ? 1.12 : 0.95; }, get L() { return portrait() ? -0.8 : -0.95; } };
 const view = { T: HOME.T.clone(), yaw: HOME.yaw, pitch: HOME.pitch, L: HOME.L, frame: null };
 // Three values, and keeping them apart is the whole point:
 //   Lwant - the depth the USER ASKED FOR. Never clipped against anything that can move; only against the
@@ -93,9 +106,10 @@ const allowed = () => clamp(Lwant, minL(), L_MAX);
 const askedL = () => Math.min(view.L, Lwant);
 const upCur = new V3(0, 1, 0);
 const cam = { P: new V3(), q: new THREE.Quaternion(), d: 1 };
-let anchor = null, flying = null, tourToken = 0;
+let anchor = null, hold = null, flying = null, tourToken = 0;   // hold: the anchor and where the cursor is (holdAnchor)
 let frozen = null;          // { O, n, m, q, key, where }: frame of the tissue block (µm)
 let selectedCell = null, panelKey = '';
+let cursor = null, aimed = null;   // where the last zoom in was asked for, and the cell of the block it goes to (aimCell)
 let onCut = false;          // the zoom goes into the face of the user's cut, not through the surface
 let secReq = null, secInfo = null, secInfoAt = 0;
 let lastW = 0;
@@ -200,10 +214,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 const num = (v, d = 0) => decimal(v.toFixed(d));
 
 function fmtLen(m) {
-  if (m >= 0.01) return +(m * 100).toPrecision(3) + ' cm';
-  if (m >= 1e-3) return +(m * 1e3).toPrecision(3) + ' mm';
-  if (m >= 1e-6) return +(m * 1e6).toPrecision(3) + ' µm';
-  return +(m * 1e9).toPrecision(3) + ' nm';
+  const [k, unit] = m >= 0.01 ? [100, ' cm'] : m >= 1e-3 ? [1e3, ' mm'] : m >= 1e-6 ? [1e6, ' µm'] : [1e9, ' nm'];
+  return decimal(String(+(m * k).toPrecision(3))) + unit;
 }
 
 const LEVELS = trAll([
@@ -309,8 +321,8 @@ function leafPanel() {
     const html = tr`<h2>${SPECIES.name} <i class="sci">${esc(SPECIES.sci)}</i></h2>
       <p class="sub">Família ${SPECIES.family} · folha de um ramo jovem</p>
       <p>${esc(SPECIES.text)}</p>
-      <p>Uma folha de ~8,9 × 4,3 cm tem ~0,25 mm de espessura, cerca de 2 m de nervuras visíveis (uns 20 m contando as mais finas), ~5.000 glândulas de óleo, cerca de 600 mil estômatos na face inferior e alguns bilhões de cloroplastos.</p>
-      <ul class="tips"><li>${TOUCH ? tr('<b>Pinça com dois dedos</b>: zoom') : tr('<b>Roda do mouse</b>: zoom em direção ao cursor')}. Ao aproximar, a vista se endireita para olhar a lâmina de cima; continue para descer pelas camadas da folha até uma célula, um cloroplasto e a fotossíntese.</li>
+      <p>Uma folha de ~8,9 × 4,3 cm tem ~0,25 mm de espessura, cerca de 2 m de nervuras visíveis (uns 25 m contando as mais finas), ~5.000 glândulas de óleo, cerca de 600 mil estômatos na face inferior e alguns bilhões de cloroplastos.</p>
+      <ul class="tips"><li>${TOUCH ? tr('<b>Pinça com dois dedos</b>: zoom') : tr('<b>Roda do mouse</b>: zoom em direção ao cursor')}. Ao aproximar, a vista se endireita para olhar a lâmina de cima; continue para descer pelas camadas da folha até uma célula do paliçádico, um cloroplasto e a fotossíntese.</li>
       <li><b>Arrastar</b>${TOUCH ? tr(' com um dedo: girar · com dois: mover') : tr(': girar · <b>Botão direito / Shift</b>: mover')}</li>
       <li><b>${TOUCH ? tr('Toque') : tr('Clique')}</b> numa parte para ver detalhes · <b>${TOUCH ? tr('Toque duplo') : tr('Duplo clique')}</b>: aproximar · <b>Contraluz</b> (controles): mostra as glândulas.</li>
       <li><b>Hora do dia</b>: mude a hora para ver os estômatos abrirem e fecharem e o amido crescer de dia e ser gasto à noite.</li></ul>`;
@@ -323,7 +335,7 @@ function leafPanel() {
   showPanel(`<h2>${esc(i.title)}</h2>
     <p class="sub">${esc(i.sub)}</p>
     <p>${esc(i.desc)}</p>
-    ${m === leaf.blade ? tr('<div class="row"><button class="btn" id="diveBtn">Mergulhar neste ponto ↓</button>') + (['secondary', 'midrib', 'secondary2', 'tertiary'].includes(key) ? tr('<button class="btn" id="veinBtn">Abrir uma nervura: xilema e floema</button>') : '') + (key === 'gland' ? tr('<button class="btn" id="glandBtn">Abrir a glândula</button>') : '') + '</div>' : ''}`, 'leaf:' + key);
+    ${m === leaf.blade ? tr('<div class="row"><button class="btn" id="diveBtn">Mergulhar neste ponto ↓</button>') + (VEIN_KINDS.includes(key) ? tr('<button class="btn" id="veinBtn">Abrir uma nervura: xilema e floema</button>') : '') + (key === 'gland' ? tr('<button class="btn" id="glandBtn">Abrir a glândula</button>') : '') + '</div>' : ''}`, 'leaf:' + key);
   if ($('veinBtn')) $('veinBtn').onclick = () => goVein();
   if ($('glandBtn')) $('glandBtn').onclick = () => goGland();
   if ($('diveBtn')) $('diveBtn').onclick = () => diveHere();
@@ -337,26 +349,29 @@ function sectionPanel() {
   if (info) kind = info.midrib ? 'midrib' : info.gland ? 'gland' : info.vein ? 'vein' : info.inside ? 'lamina' : 'near';
   const lay = info?.layer?.key || '';
   const lon = $('clipAxis').value === 'lon' && (kind === 'midrib' || kind === 'vein');
-  const key = 'section:' + kind + ':' + lay + (lon ? ':lon' : '');
+  const key = 'section:' + kind + ':' + (info?.vein || '') + ':' + lay + (lon ? ':lon' : '');
   if (key === panelKey) return;
   const intro = tr`<p>O plano de corte atravessa esta folha no ponto que você está olhando. Corte fresco, sem coloração, ao microscópio de campo claro: os cloroplastos dão o verde, as paredes são quase incolores e o óleo das glândulas é amarelado.</p>`;
   const layers = `<ul class="layers">${LAYERS.map(l => `<li class="${l.key === lay ? 'on' : ''}"><b>${esc(l.name)}</b><br>${esc(LAYER_TEXT[l.key])}</li>`).join('')}</ul>`;
   const lengthwise = lon ? tr`<p>Cortado ao comprido, o feixe mostra as células deitadas: os vasos, abertos uns para os outros, com anéis e hélices de lignina ou pontuações na parede; os tubos crivados, interrompidos por placas com poros; e, na nervura central, as fibras, muito longas e finas.</p>` : '';
   if (kind === 'midrib') body = tr`<p class="sub">Nervura central</p>${intro}<p>${esc(PARTS.midrib.desc)}</p>${lengthwise}`;
   else if (kind === 'gland') body = tr`<p class="sub">Glândula de óleo</p>${intro}<p>${esc(PARTS.gland.desc)}</p>${layers}`;
-  else if (kind === 'vein') body = tr`<p class="sub">${esc(PARTS[['', 'secondary', 'secondary2', 'tertiary'][info.vein]].title)}</p>${intro}<p>No corte, a nervura é um feixe vascular: xilema em cima, floema embaixo, cercados por uma bainha de células grandes. Nas maiores, extensões da bainha vão até as duas epidermes.</p>${lengthwise}${layers}`;
-  else if (kind === 'lamina') body = tr`<p class="sub">Lâmina · espessura ~${Math.round(info.th)} µm</p>${intro}${layers}<p class="muted">Continue o zoom para ver as células de perto, e arraste com o botão direito para andar ao longo do corte.</p>`;
+  else if (kind === 'vein') body = tr`<p class="sub">${esc(PARTS[info.vein].title)}</p>${intro}<p>No corte, a nervura é um feixe vascular: xilema em cima, floema embaixo, cercados por uma bainha de células grandes. Nas maiores, o desenho leva extensões da bainha até as duas epidermes (estimativa: não foi achada descrição em <i>Citrus</i>).</p>${lengthwise}${layers}`;
+  else if (kind === 'lamina') body = tr`<p class="sub">Lâmina · espessura ~${Math.round(info.th)} µm</p>${intro}${layers}<p class="muted">Continue o zoom para ver as células de perto (até ~50 µm de campo), e arraste com o botão direito para andar ao longo do corte. Para chegar às organelas, abra uma célula deste mesmo ponto.</p><div class="row"><button class="btn" id="in3d">${lay === 'spongy' ? tr('Abrir uma célula do lacunoso') : lay === 'epiAb' || lay === 'cuticleAb' ? tr('Abrir as células-guarda') : tr('Abrir uma célula do paliçádico')}</button></div>`;
   else body = tr`<p>O centro da vista está fora da folha. Arraste com o botão direito (ou Shift) para trazer o corte da lâmina ao centro.</p>`;
   if (info) body = SICK.value ? sickBox('section') + body : body + sickBox('section');
   showPanel(tr`<h2>Corte da folha</h2>${body}`, key);
+  if ($('in3d')) $('in3d').onclick = () => openHere(lay === 'spongy' ? 'spongy' : lay === 'epiAb' || lay === 'cuticleAb' ? 'guard' : 'palisade', cutLeaf(view.T));
 }
 
 const CELL_L = -3.75;       // below this the panel is about the cell and its organelles
 const CELL_PARTS = ['wall', 'cytoplasm', 'vacuole', 'chloroplast', 'nucleus', 'mitochondrion', 'peroxisome', 'golgi', 'er'];
 const rgb = (t) => `rgb(${CELL_TYPES[t].color.map(v => v * 255 | 0)})`;
-const atStoma = () => !!(frozen?.key && tissue.stoma && view.L < CELL_L && view.L > -4.5 && b2m(view.T).distanceTo(tissue.stoma) < 26);
+const atStoma = () => !!(frozen?.key && view.L < CELL_L && (aimedKind() === 'stoma' || (tissue.stoma && view.L > -4.5 && b2m(view.T).distanceTo(tissue.stoma) < 26)));
+const inGuard = () => atStoma() && tissue.focal?.kind === 'stoma' && view.L < -4.3;          // the guard cells, opened
+const inSpongy = () => !!(frozen?.key && view.L < CELL_L && aimedKind() === 'spongy');
 const inVein = () => !!(frozen?.key && tissue.vein), inGland = () => !!(frozen?.key && tissue.gland), inSpot = () => inVein() || inGland();
-const tissueKey = () => (inVein() ? 'vein:' : inGland() ? 'gland:' : atStoma() ? 'stoma:' : view.L < CELL_L ? 'cell:' : 'tissue:');
+const tissueKey = () => (inVein() ? 'vein:' : inGland() ? 'gland:' : inGuard() ? 'guard:' : atStoma() ? 'stoma:' : inSpongy() ? 'spongy:' : view.L < CELL_L ? 'cell:' : 'tissue:');
 // what the hour of the day means for what is on screen
 const dayCard = () => { const p = PHASES[day.phase]; return tr`<div class="card day"><h3>${p.icon} Agora é ${p.name}</h3><p>${esc(p.text)}</p></div>`; };
 // greening (HLB): what the disease does to what is on screen, and the way in and out of it
@@ -375,6 +390,7 @@ function tissuePanel() {
   if (!frozen?.key) return;
   if (inVein()) { veinPanel(); return; }
   if (inGland()) { glandPanel(); return; }
+  if (inGuard()) { guardPanel(); return; }
   if (atStoma()) { stomaPanel(); return; }
   if (view.L < CELL_L) { cellPanel(); return; }
   const I = tissue.info || {};
@@ -388,11 +404,12 @@ function tissuePanel() {
     ${cell}
     <p>Repare na diferença: o paliçádico é denso, quase sem ar, e recebe a luz primeiro; o lacunoso é aberto, e por ele o CO₂ que entra pelos estômatos se espalha.</p>
     <p>Neste bloco de ${num(BLOCK_W / 1000, 2)} × ${num(BLOCK_D / 1000, 2)} mm: ~${I.palisade} células do paliçádico, ~${I.spongy} do lacunoso, ${I.stomata} estômatos e ~${Math.round(I.chl / 1000)} mil cloroplastos${I.tubes ? tr`, com ${I.tubes} trecho(s) de nervura` : ''}${I.glands ? tr` e ${I.glands} glândula(s) de óleo` : ''}.</p>
-    <p class="muted">Clique numa célula para saber o que é. Continue o zoom para entrar numa célula do paliçádico.</p>
-    <div class="row"><button class="btn" id="veinBtn">Abrir uma nervura</button><button class="btn" id="stomaBtn">Ver um estômato</button><button class="btn" id="glandBtn">Abrir uma glândula de óleo</button></div>
+    <p class="muted">Clique numa célula para saber o que é. Continue o zoom sobre uma célula para entrar nela: do paliçádico, do lacunoso ou as de um estômato. A barra de escala vale para o plano do centro da vista: as partes mais altas do bloco aparecem um pouco maiores, e as mais fundas, um pouco menores.</p>
+    <div class="row"><button class="btn" id="veinBtn">Abrir uma nervura</button><button class="btn" id="spoBtn">Abrir uma célula do lacunoso</button><button class="btn" id="stomaBtn">Ver um estômato</button><button class="btn" id="glandBtn">Abrir uma glândula de óleo</button></div>
     ${dayCard()}
     <h3>Tipos de célula</h3><ul class="legend">${legend}</ul>`, 'tissue:' + (selectedCell?.type || ''));
   $('veinBtn').onclick = () => goVein();
+  $('spoBtn').onclick = () => goSpongy();
   $('stomaBtn').onclick = () => goStoma();
   $('glandBtn').onclick = () => goGland();
 }
@@ -420,7 +437,7 @@ function glandPanel() {
     <p>A cavidade nasce de um grupo de células que se afastam no meio (esquizogenia); se células de dentro também se rompem (lisigenia) é discutido há décadas, e estudos com fixação melhor acharam o epitélio inteiro.</p>
     ${cellCard()}
     <h3>O que há dentro</h3><ul class="layers parts">${['oil', 'epithelium', 'spongy', 'palisade'].map(part).join('')}</ul>
-    <p class="muted">Clique numa célula para saber o que é. São quatro camadas de epitélio e quatro de bainha, dentro do descrito para <i>Citrus</i> (3 a 5 de cada). As cores são ilustrativas.</p>
+    <p class="muted">Clique numa célula para saber o que é. São três camadas de epitélio e três de bainha, dentro do descrito para <i>Citrus</i> (3 a 5 de cada). As cores são ilustrativas.</p>
     <div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button></div>`, 'gland:' + (selectedCell?.type || ''));
   $('toCell').onclick = () => goLevel(4);
 }
@@ -432,27 +449,49 @@ function stomaPanel() {
     <p><span class="sw in" style="background:#ffdc8c"></span><b>CO₂</b> entra pelo poro e se espalha pelos espaços de ar. <span class="sw in" style="background:#73b8ff"></span><b>Vapor de água</b> sai. A folha perde centenas de moléculas de água para cada CO₂ que ganha: por isso o poro se ajusta o tempo todo.</p>
     ${dayCard()}
     <p class="muted">Passe as horas no controle do dia para ver o poro abrir e fechar. O tamanho do poro é aproximado.</p>
-    <div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button><button class="btn" id="veinBtn">Abrir uma nervura</button><button class="btn" id="outBtn">Ver por fora, de baixo</button></div>`, 'stoma:' + (selectedCell?.type || ''));
+    <div class="row"><button class="btn" id="guardBtn">Abrir as células-guarda</button><button class="btn" id="toCell">Ir para a célula do paliçádico</button><button class="btn" id="veinBtn">Abrir uma nervura</button><button class="btn" id="outBtn">Ver por fora, de baixo</button></div>`, 'stoma:' + (selectedCell?.type || ''));
   $('toCell').onclick = () => goLevel(4);
   $('veinBtn').onclick = () => goVein();
   $('outBtn').onclick = () => goUnderStoma();
+  $('guardBtn').onclick = () => { if (tissue.focal?.kind === 'stoma' && !focusJob) { tourToken++; fly({ target: m2b(tissue.focal.top), L: -4.55, dir: topDir(), duration: 1.6 }); } else goGuard(); };
+}
+const GUARD_PARTS = ['guard', 'wall', 'guardPlastid', 'nucleus', 'mitochondrion'];
+function guardPanel() {
+  const sel = selectedCell?.type, t = sel && !GUARD_PARTS.includes(sel) ? cellCard() : '';
+  const part = (k) => `<li class="${k === sel ? 'on' : ''}" style="border-left-color:${rgb(k)}"><b>${esc(CELL_TYPES[k].pt)}</b><br>${esc(CELL_TYPES[k].desc)}</li>`;
+  showPanel(tr`<h2>Células-guarda, abertas</h2>
+    <p class="sub">Par de células de ~20 µm · ~${tissue.info?.perCell} cloroplastos em cada uma · cortadas a meia altura</p>
+    <p>O corte passou pelo meio das duas células, e você olha para dentro delas; entre elas está o <b>poro</b>. Ao ganhar água, cada célula se alonga e se curva, porque as fibras de celulose, dispostas em volta dela, não a deixam engordar: o poro se abre. No desenho a parede é mais grossa do lado do poro, como é comum nos estômatos em forma de rim.</p>
+    <p>Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo: em geral 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico. Não foi achada contagem em <i>Citrus</i>.</p>
+    ${t}${dayCard()}
+    <h3>O que há dentro</h3><ul class="layers parts">${GUARD_PARTS.slice().sort((a, b) => (b === sel) - (a === sel)).map(part).join('')}</ul>
+    <p class="muted">Passe as horas no controle do dia para ver o poro abrir e fechar. O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.</p>
+    <div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button><button class="btn" id="spoBtn">Abrir uma célula do lacunoso</button></div>`, 'guard:' + (sel || ''));
+  $('toCell').onclick = () => goLevel(4);
+  $('spoBtn').onclick = () => goSpongy();
 }
 function cellPanel() {
-  const I = tissue.info || {}, o = tissue.focal, sel = selectedCell?.type;
+  const I = tissue.info || {}, sel = selectedCell?.type, spongy = inSpongy(), size = (tissue.focal?.kind === aimedKind() && tissue.focal?.size) || (spongy ? [35, 19] : [11, 35]);
   const t = sel && !CELL_PARTS.includes(sel) && CELL_TYPES[sel];
   const cell = t ? `<div class="card"><h3>${esc(t.pt)}</h3><p>${esc(t.desc)}</p></div>` : '';
   const part = (k) => `<li class="${k === sel ? 'on' : ''}" style="border-left-color:${rgb(k)}"><b>${esc(CELL_TYPES[k].pt)}</b><br>${esc(CELL_TYPES[k].desc)}</li>`;
   const parts = CELL_PARTS.slice().sort((a, b) => (b === sel) - (a === sel)).map(part).join('');
-  showPanel(tr`<h2>Célula do paliçádico, aberta</h2>
+  const depth = Math.round(tissue.TOP - tissue.cutY[spongy ? 2 : 1]);
+  const head = spongy ? tr`<h2>Célula do lacunoso, aberta</h2>
+    <p class="sub">~${size[0]} × ${size[1]} µm · ~${I.perCell} cloroplastos · cortada a ~${depth} µm da superfície</p>
+    <p>A célula é larga e achatada, e o corte tirou a metade de cima: você olha para dentro dela como para uma tigela. O grande <b>vacúolo</b> ocupa o meio e aperta contra a <b>parede</b> uma camada fina de citoplasma, onde ficam todas as organelas. Os <b>cloroplastos</b> são placas encostadas na parede.</p>
+    <p>À volta dela há muito ar: é por esses espaços que o CO₂ vindo dos estômatos se espalha. A luz chega aqui já filtrada pelo paliçádico.</p>` : tr`<h2>Célula do paliçádico, aberta</h2>
     <p class="sub">~11 × 35 µm · ~${I.perCell} cloroplastos · cortada a ~30 µm da superfície</p>
-    <p>A célula é uma coluna em pé, e o corte tirou a tampa: você olha para dentro dela. O grande <b>vacúolo</b> ocupa o meio e aperta contra a <b>parede</b> uma camada fina de citoplasma, onde ficam todas as organelas. Os <b>cloroplastos</b> são placas curvas coladas à parede, o caminho mais curto para o CO₂.</p>
+    <p>A célula é uma coluna em pé, e o corte tirou a tampa: você olha para dentro dela. O grande <b>vacúolo</b> ocupa o meio e aperta contra a <b>parede</b> uma camada fina de citoplasma, onde ficam todas as organelas. Os <b>cloroplastos</b> são placas curvas coladas à parede, o caminho mais curto para o CO₂.</p>`;
+  showPanel(tr`${head}
     ${cell}${dayCard()}${sickBox('cell')}
     <h3>O caminho do carbono</h3>
     <p>CO₂ do espaço de ar → parede úmida → citoplasma → <b>cloroplasto</b>, onde a RuBisCO o fixa com a energia da luz. O açúcar sai como triose-fosfato e vira <b>sacarose</b> no citoplasma, levada pelo floema, ou fica no cloroplasto como grãos de <b>amido</b>, gastos à noite. O O₂ faz o caminho de volta. <button class="btn small" id="veinBtn">Seguir o açúcar até o floema</button></p>
     <p>Em <i>Citrus</i> esse trajeto pesa: as folhas são grossas e compactas, e a condutância do mesofilo ao CO₂ é baixa, a ponto de limitar a fotossíntese mesmo com os estômatos abertos. O gargalo não está nos espaços de ar, e sim na passagem pela parede molhada e pelo citoplasma até o cloroplasto. Numa tangerina medida junto com outras catorze espécies, a parede do mesofilo era das mais grossas (~0,5 µm) e os cloroplastos cobriam só cerca de um terço da superfície das células voltada para o ar: a menor cobertura das quinze, e também a menor condutância.</p>
     <p>Quando a RuBisCO pega O₂ em vez de CO₂, cloroplasto, <b>peroxissomo</b> e <b>mitocôndria</b> reciclam o produto juntos (fotorrespiração); por isso ficam encostados. <button class="btn small" id="respBtn">Ver a fotorrespiração</button></p>
     <h3>O que há dentro</h3><ul class="layers parts">${parts}</ul>
-    <p class="muted">Clique num componente para destacá-lo na lista. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.</p>`, 'cell:' + (sel || ''));
+    <p class="muted">Clique num componente para destacá-lo na lista. O número de cloroplastos é uma estimativa: é quantos cabem junto à parede, e no desenho eles cobrem ~${spongy ? 50 : 60}% dela, talvez mais do que na folha real. Continue o zoom: ele desce pelo vacúolo até um cloroplasto deitado no fundo da célula.</p>${spongy ? tr`<div class="row"><button class="btn" id="toCell">Ir para a célula do paliçádico</button></div>` : ''}`, (spongy ? 'spongy:' : 'cell:') + (sel || ''));
+  if (spongy) $('toCell').onclick = () => goLevel(4);
   $('veinBtn').onclick = () => goVein();
   $('respBtn').onclick = showPhotoresp;
 }
@@ -520,14 +559,14 @@ function underPanel() {
     <p><span class="sw in" style="background:#ffcc6b"></span><b>CO₂</b> entra. <span class="sw in" style="background:#59a8ff"></span><b>Vapor de água</b> sai. Do lado de dentro, o poro dá para a câmara subestomática e os espaços de ar do lacunoso.</p>
     ${dayCard()}
     <p class="muted">Passe as horas no controle do dia para ver o poro abrir e fechar. A abertura do poro é aproximada.</p>
-    <div class="row"><button class="btn" id="inBtn">Ver por dentro da folha</button><button class="btn" id="topBtn">Voltar à face de cima</button></div>` : tr`<h2>Face de baixo da folha</h2>
+    <div class="row"><button class="btn" id="inBtn">Ver por dentro da folha</button><button class="btn" id="guardBtn">Abrir as células-guarda</button><button class="btn" id="topBtn">Voltar à face de cima</button></div>` : tr`<h2>Face de baixo da folha</h2>
     <p class="sub">Face abaxial (inferior) · epiderme com estômatos</p>
     <p>Mais clara e fosca que a de cima, com as nervuras salientes. Aqui ficam todos os <b>estômatos</b> da folha: ~400 por mm² (valor medido em limão-cravo, entre as nervuras), cerca de 600 mil no total: não há estômatos sobre as nervuras, e as miúdas tomam boa parte da superfície. Em <i>Citrus</i> a face de cima não tem nenhum.</p>
     <p>Entre eles, células alongadas da epiderme, em fileiras. O verde manchado é o parênquima lacunoso, visto através delas: mais escuro onde há células, mais claro onde há ar.</p>
     ${dayCard()}
-    <div class="row"><button class="btn" id="outBtn">Aproximar de um estômato</button><button class="btn" id="topBtn">Voltar à face de cima</button></div>`, key);
+    <div class="row"><button class="btn" id="outBtn">Aproximar de um estômato</button><button class="btn" id="spoBtn">Abrir uma célula do lacunoso</button><button class="btn" id="topBtn">Voltar à face de cima</button></div>`, key);
   if ($('outBtn')) $('outBtn').onclick = () => goUnderStoma();
-  if ($('inBtn')) $('inBtn').onclick = () => goStoma();
+  for (const [id, kind] of [['inBtn', 'stoma'], ['guardBtn', 'guard'], ['spoBtn', 'spongy']]) if ($(id)) $(id).onclick = () => openHere(kind, view.frame ? lowerLeaf(view.T) : divePoint);
   $('topBtn').onclick = () => goLevel(0);
 }
 function surfacePanel() {
@@ -536,7 +575,7 @@ function surfacePanel() {
   showPanel(tr`<h2>Superfície da lâmina, vista de cima</h2>
     <p class="sub">Face adaxial (superior) · epiderme e cutícula</p>
     <p>${esc(LAYER_TEXT.cuticle)}</p>
-    <p>As células da epiderme (~18 µm) são poligonais e transparentes: não têm cloroplastos, e a luz passa direto para o mesofilo. Nesta face não há estômatos — a folha de <i>Citrus</i> é hipoestomática, eles ficam só na face de baixo. As glândulas de óleo, logo abaixo da epiderme, aparecem como pequenos pontos; as nervuras menores só se destacam contra a luz.</p>
+    <p>As células da epiderme (~17 µm) são poligonais e transparentes: não têm cloroplastos, e a luz passa direto para o mesofilo. Nesta face não há estômatos — a folha de <i>Citrus</i> é hipoestomática, eles ficam só na face de baixo. As glândulas de óleo, logo abaixo da epiderme, aparecem como pequenos pontos; as nervuras menores só se destacam contra a luz.</p>
     <p class="muted">Continue o zoom: uma janela se abre na lâmina e mostra os tecidos em 3D, cortados em degraus, da epiderme de cima até a de baixo.</p>`, 'surface');
 }
 function refreshPanel(w) {
@@ -576,12 +615,20 @@ function leaveLocal() { const o = offsetDir(); view.frame = null; setOffsetDir(o
 
 // ---- the face of the user's cut: the zoom goes down to its cells, the point in focus moves along it
 const cutFacing = () => leaf.clipPlane.normal.clone().negate();   // toward the viewer
-// the leaf point (x, y) nearest to a world point, on the blade
+// the leaf point (x, y) nearest to a world point, on the blade: its foot along the normal of the leaf, not
+// straight down. With the vertical one a view at rest off the middle of a sloping blade crept along the cut
+// (4 mm in 12 s, in a field of 0.6 mm).
 function cutLeaf(p) {
-  let x = clamp(p.x + XC, 0.3, LB - 0.3), y = -p.z;
-  if (leaf.clipPlane.normal.z) while (Math.abs(y) > halfWidth(x) - 0.05 && Math.abs(x - 45) > 0.1) x += Math.sign(45 - x) * 0.05;   // along the cut, not off it
-  const w = halfWidth(x) - 0.05;
-  return [x, clamp(y, -w, w)];
+  let x = p.x + XC, y = -p.z;
+  for (let i = 0; ; i++) {
+    x = clamp(x, 0.3, LB - 0.3);
+    if (leaf.clipPlane.normal.z) while (Math.abs(y) > halfWidth(x) - 0.05 && Math.abs(x - 45) > 0.1) x += Math.sign(45 - x) * 0.05;   // along the cut, not off it
+    const w = halfWidth(x) - 0.05;
+    y = clamp(y, -w, w);
+    if (i === 3) return [x, y];
+    const n = leafNormal(x, y), up = clamp(heightAt(p, x, y), -0.5, 0.5);
+    x = p.x - n[0] * up + XC; y = -(p.z - n[2] * up);
+  }
 }
 const heightAt = (p, x, y) => { const m = leafWorld(x, y), n = leafNormal(x, y); return (p.x - m[0]) * n[0] + (p.y - m[1]) * n[1] + (p.z - m[2]) * n[2]; };
 // the point of the cut at the leaf point nearest to p, up mm above the middle of the blade
@@ -682,10 +729,12 @@ function lamPoint(x, y) {
   for (let d = 0.05; d < 12; d += 0.05) for (const yy of [y + s * d, y - s * d]) if (ok(x, yy)) return [x, yy];
   return null;
 }
-function placeBlock({ x, y, ax, vein, gland }) {
+function placeBlock({ x, y, ax, vein, gland, focus }) {
   const inside = x >= 0 && x <= LB && Math.abs(y) <= halfWidth(x);
   const p = vein || gland ? [x, y] : inside ? lamPoint(x, y) : null;
   let key = null, where = null, O, built = false;
+  aimNoted = false; aimed = null; dropFocusJob();
+  if (p && Math.hypot(p[0] - x, p[1] - y) > 0.4) note(tr('O bloco de tecido se abre na lâmina, ao lado da nervura central ou da margem.'));
   if (p) [x, y] = p;
   const nA = leafNormal(x, y), nAd = new V3(nA[0], nA[1], nA[2]).normalize();
   const xAx = ax.clone().addScaledVector(nAd, -ax.dot(nAd));
@@ -694,7 +743,7 @@ function placeBlock({ x, y, ax, vein, gland }) {
   const zAx = new V3().crossVectors(xAx, nAd).normalize();
   const leafDir = (v) => { const l = Math.hypot(v.x, v.z) || 1; return [v.x / l, -v.z / l]; };
   if (p) {
-    where = { x, y, eL: leafDir(xAx), mL: leafDir(zAx), vein, gland };
+    where = { x, y, eL: leafDir(xAx), mL: leafDir(zAx), vein, gland, focus };
     const w = tissue.ready && tissue.where;      // already built here: use it
     if (w && w.vein === vein && !w.gland === !gland && Math.hypot(w.x - x, w.y - y) < 1e-4 && Math.hypot(w.eL[0] - where.eL[0], w.eL[1] - where.eL[1]) < 1e-3) built = true;
     O = new V3(...leafWorld(x, y));
@@ -707,11 +756,53 @@ function placeBlock({ x, y, ax, vein, gland }) {
     tissue.setDive(-1);
     selectedCell = null; panelKey = '';
   };
-  if (key && !built) blockJob = { steps: blockSteps(where), done }; else done();
+  // the same block with another cell open (from a link)
+  const cell = built && tissue.focal && focus !== undefined ? (tissue.cells[focus] ? focus : tissue.firstCell) : -1;
+  if (key && !built) blockJob = { steps: blockSteps(where), done };
+  else if (cell >= 0 && cell !== tissue.focal.index) blockJob = { steps: tissue.focusSteps(cell), done };
+  else done();
 }
 // The block is built in slices of a few milliseconds, one per frame, so that the zoom never stops for
 // it (the zoom waits at the surface until it is ready, see minL); then its buffers go to the GPU.
 let blockJob = null;
+// Another cell of the block opened in detail, in slices too (the zoom waits before getting to it, see minL)
+let focusJob = null;       // { index, steps, promise, done }
+function dropFocusJob() { if (focusJob) { const j = focusJob; focusJob = null; j.steps.return(); j.done(); } }
+function openCell(i) {
+  if (focusJob?.index === i) return focusJob.promise;
+  dropFocusJob();
+  if (!tissue.focal || tissue.focal.index === i) return Promise.resolve();
+  const j = { index: i, steps: tissue.focusSteps(i, (group) => warm(tissue, false, group)) };
+  j.promise = new Promise((r) => { j.done = r; });
+  focusJob = j;
+  return j.promise;
+}
+function stepFocus(render) {
+  const t0 = performance.now(), budget = render ? 9 : Infinity;
+  while (performance.now() - t0 < budget) if (focusJob.steps.next().done) { const j = focusJob; focusJob = null; panelKey = ''; invalidate(); j.done(); return; }
+}
+// The cell the zoom goes into: the one under the cursor when the block has opened. It is chosen once for each gesture
+const AIM_L = -3.28, AIM_END = -4;          // from here the cells can be told apart; and from here on the zoom is already inside one
+let panned = false, lastIn = 0, aimNoted = false;
+const aimedKind = () => (focusJob ? tissue.cells[focusJob.index].kind : tissue.focal?.kind);
+function aimCell() {
+  if (aimed) return aimed;
+  let i = focusJob ? focusJob.index : tissue.focal.index;
+  if (!flying && cursor && (view.L > AIM_END || panned)) {
+    const r = masterRay(cursor.x, cursor.y), h = tissue.cellAt(new THREE.Ray(b2m(r.origin), r.direction.clone().applyQuaternion(frozen.q.clone().invert())));
+    if (h) {
+      i = h.index;
+      if (!aimNoted && h.away > 22) {
+        aimNoted = true;
+        note(h.zone === 0 ? tr('A epiderme não tem cloroplastos: o zoom entra na célula do paliçádico mais próxima.') : h.zone === 3 ? tr('Nesta face o zoom entra no estômato mais próximo do cursor.') : tr('O zoom entra na célula aberta mais próxima do cursor.'));
+      }
+    }
+  }
+  panned = false;
+  aimed = { i, ...cursor };
+  openCell(i);
+  return aimed;
+}
 function* blockSteps(where) {
   yield* tissue.buildSteps(where);
   yield* warm(tissue, false);
@@ -726,10 +817,11 @@ function stepJob(render) {
 const warmCam = new THREE.PerspectiveCamera();
 warmCam.layers.set(5);
 let canWarm = false;
-function* warm(s, both) {
+function* warm(s, both, root = s.scene) {
   if (!canWarm) return;
   const list = [], seen = new Set();
-  s.scene.traverse((o) => {
+  if (root !== s.scene) s.scene.traverse((o) => { if (o.isLight) o.layers.enable(5); });
+  root.traverse((o) => {
     if (o.isLight) o.layers.enable(5);
     else if (o.geometry && o.material && !(both && seen.has(o.material.uuid + !!o.isInstancedMesh))) { seen.add(o.material.uuid + !!o.isInstancedMesh); list.push(o); }
   });
@@ -807,6 +899,7 @@ function stepWarm() {
 }
 function unfreeze() {
   clearLabels(tissue);
+  dropFocusJob(); aimed = null;
   tissue.setDive(-1);
   frozen = null;
   leaf.setHole(null);
@@ -814,12 +907,15 @@ function unfreeze() {
 }
 function clearLabels(s) { for (const sp of s.labelsSpec || []) { sp._el?.remove(); sp._el = null; } }
 
+const GUARD_MIN = -4.72;                      // the zoom ends inside the guard cells: their chloroplasts are not the ones of the model
 function minL() {
   if (onCut) return CUT_MIN;
   if (under()) return -4.2;
   if (!frozen) return view.frame ? -2.85 : L_MIN;
   if (!frozen.key) return -3.5;
   if (!tissue.focal) return -4.4;
+  if (focusJob) return Math.min(-3.75, view.L);        // the cell is being opened
+  if (tissue.focal.dive < 0) return GUARD_MIN;
   return L_MIN;
 }
 
@@ -835,7 +931,7 @@ const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const ZOOM_RATE = 0.42, STRETCH = 2.5, WHEEL_RATE = 2.4;
 function fly({ L: L1 = view.L, target = null, dir = null, duration = 2.5 } = {}) {
   return new Promise((resolve) => {
-    anchor = null;
+    anchor = hold = aimed = null; framing = false;
     onCut = false; panelKey = '';
     pendingBlock = pendingDir = debugL = null;
     // ... but never stretch a flight beyond STRETCH times what it asked for. A pull-back such as "see a
@@ -872,7 +968,7 @@ function waitFrozen(ms = 20000) {
   return new Promise((res) => { const t0 = performance.now(); const chk = () => (frozen || performance.now() - t0 > ms ? res() : setTimeout(chk, 16)); chk(); });
 }
 function cancelAuto() {
-  tourToken++;
+  tourToken++; framing = false;
   if (flying) { const r = flying.resolve; flying = null; r(); }
   pendingBlock = pendingDir = debugL = null;
   syncTourBtn();
@@ -969,12 +1065,36 @@ async function underStoma(L, ok) {
 }
 function goUnderStoma(L = -4.05) { const tok = ++tourToken; return underStoma(L, () => tok === tourToken); }
 function goVein() { const tok = ++tourToken; selectedCell = null; return veinFlight(() => tok === tourToken); }
-async function goStoma() {
+async function goStoma(L = -4.1) {
   const tok = ++tourToken, ok = () => tok === tourToken;
   await levelFlights(3, ok);
   if (!ok() || !tissue.stoma) return;
   selectedCell = null;
-  await fly({ target: m2b(tissue.stoma.clone().add(new V3(0, 3, 0))), dir: topDir(), L: -4.1, duration: 2.8 });
+  const i = tissue.nearest(tissue.stoma.x, tissue.stoma.z, 'stoma');
+  if (i >= 0) { await openCell(i); if (!ok()) return; }
+  await fly({ target: m2b(tissue.stoma.clone().add(new V3(0, 3, 0))), dir: topDir(), L, duration: 2.8 });
+}
+const goGuard = () => goStoma(-4.55);
+// a cell of the spongy tissue: the one in focus already, or the one nearest to the middle of its step
+async function goSpongy() {
+  const tok = ++tourToken, ok = () => tok === tourToken;
+  if (!frozen?.key || inSpot() || view.L < CELL_L) await levelFlights(3, ok);
+  if (!ok() || !frozen?.key) return;
+  selectedCell = null;
+  const i = tissue.focal.kind === 'spongy' ? tissue.focal.index : tissue.nearest(79, 0, 'spongy');
+  if (i < 0) return;
+  await openCell(i); if (!ok()) return;
+  await fly({ target: m2b(tissue.focal.top), L: portrait() ? -4.1 : -4.25, dir: topDir(), duration: 2.8 });
+}
+// from the face of a cut or from the lower side: the same place of the leaf, in the 3D block, with a cell of that tissue opened
+async function openHere(kind, at) {
+  const tok = ++tourToken;
+  if (onCut) {
+    await fly({ L: -2.3, target: surfacePoint(...at), dir: topDir(), duration: 1.8 }); if (tok !== tourToken) return;
+    $('clipAxis').value = 'none'; $('clipAxis').onchange();
+  }
+  divePoint = at;
+  await (kind === 'spongy' ? goSpongy() : kind === 'guard' ? goGuard() : kind === 'stoma' ? goStoma() : goLevel(4));
 }
 
 async function levelFlights(i, ok) {
@@ -1001,6 +1121,13 @@ async function levelFlights(i, ok) {
   if (i === 2) { tissue.setDive(-1); await fly({ L: LEVELS[2].L, duration: 2.2 }); return; }
   if (!frozen) return;
   if (i === 3 || !frozen.key) { tissue.setDive(-1); await fly({ L: Math.max(levelL(3), minL()), target: frozen.key ? m2b(new V3(0, tissue.TOP, 0)) : null, dir: topDir(), duration: 2.4 }); return; }
+  if (focusJob) { await focusJob.promise; if (!ok()) return; }
+  // the levels go through a cell with the chloroplast of the model: the palisade one, or for the chloroplast also the spongy one that is open
+  if (i === 4 ? tissue.focal.kind !== 'palisade' : tissue.focal.dive < 0) {
+    tissue.setDive(-1);
+    if (view.L < CELL_L) { await fly({ L: -3.6, target: m2b(new V3(0, tissue.cutY[1], 0)), dir: topDir(), duration: 1.8 }); if (!ok()) return; }
+    await openCell(tissue.firstCell); if (!ok()) return;
+  }
   const fTop = tissue.focal.top.clone();   // the open top of the cell in focus
   if (i === 4) { tissue.setDive(-1); await fly({ target: m2b(fTop), L: levelL(4), dir: topDir(), duration: 2.6 }); return; }
   if (levelIndex(view.L) < 4) { await fly({ target: m2b(fTop), L: levelL(4), dir: topDir(), duration: 2.2 }); if (!ok()) return; }
@@ -1011,6 +1138,7 @@ async function levelFlights(i, ok) {
   await fly({ L: -6.3, target: c2b(new V3(0, 0, 0)), duration: 2.2 }); if (!ok()) return;
   // the thylakoid patch, from straight above the chloroplast (its thin axis)
   await fly({ L: levelL(6), target: c2b(PATCH), dir: Y.clone().applyQuaternion(chlFrame().q), duration: 3.4 });
+  if (ok()) framing = true;
 }
 // go to a level of the tissue and show what a kind of cell or organelle is
 async function goCell(i, type) {
@@ -1020,6 +1148,25 @@ async function goCell(i, type) {
   selectedCell = { type }; panelKey = ''; tissuePanel();
 }
 function goLevel(i) { const tok = ++tourToken; return levelFlights(i, () => tok === tourToken); }
+
+// On the thylakoid the last steps of the cycle (PSI, NADPH, ATP synthase, RuBisCO) happen beside the patch the view goes down to,
+// off the screen or under the panel. While the view stays where the flight left it, it draws back for them and comes in again for the next cycle.
+let framing = false;                   // false again as soon as the user moves the view
+const FAR_FROM = 5.2;                  // seconds of the cycle: just before plastocyanin leaves for PSI
+function cycleL() {
+  const { x0, x1 } = freeArea(), W = window.innerWidth, H = window.innerHeight, X = new V3(1, 0, 0).applyQuaternion(cam.q), U = new V3(0, 1, 0).applyQuaternion(cam.q), o = c2b(PATCH);
+  let h = viewH(levelL(6));
+  for (const p of [chl.cpx.B.qo, chl.cpx.F.pos, chl.cpx.D.headPos, chl.cpx.R.pos, chl.cpx.C.mesh.position]) {
+    const v = c2b(p).sub(o), x = v.dot(X), y = v.dot(U);
+    h = Math.max(h, Math.abs(y) * H / (H / 2 - 95), Math.abs(x) * H / Math.max(60, (x > 0 ? x1 - W / 2 : W / 2 - x0) - 45));   // 95 px: the bars above and below
+  }
+  return Math.min(-6.15, Math.log10(h * 1e-3));
+}
+function frameCycle(dt) {
+  if (!framing || flying || !chl || chl.tau < 0 || !(frozen?.key && tissue.focal && tissue.diveIndex >= 0)) return;
+  const goal = chl.tau >= FAR_FROM ? cycleL() : levelL(6), step = 0.28 * dt;
+  setWant(Lwant + clamp(goal - Lwant, -step, step));
+}
 
 let tourActive = -1, tourBtnOn = false;
 function syncTourBtn() {
@@ -1041,8 +1188,8 @@ async function tourSteps(tok) {
   const ok = () => tok === tourToken;
   leaf.vis.twig = true; leaf.setSelected(null); divePoint = null; syncControls(); leaf.setMode('natural');
   setPlaying(false); setHour(HOUR0);
-  await fly({ target: HOME.T, L: HOME.L + 0.1, dir: dirYawPitch(0.4, 0.9), duration: 2.5 }); if (!ok()) return;
-  await fly({ dir: dirYawPitch(-0.9, 0.55), duration: 4 }); if (!ok()) return;
+  await fly({ target: homeT(0.4, HOME.L + 0.1), L: HOME.L + 0.1, dir: dirYawPitch(0.4, 0.9), duration: 2.5 }); if (!ok()) return;
+  await fly({ target: homeT(-0.9, HOME.L + 0.1), dir: dirYawPitch(-0.9, 0.55), duration: 4 }); if (!ok()) return;
   // against the light: the pellucid dots
   setColor('backlit');
   await fly({ dir: dirYawPitch(-0.4, -0.75), L: -1.0, duration: 3.5 }); if (!ok()) return;
@@ -1058,7 +1205,7 @@ async function tourSteps(tok) {
   await levelFlights(5, ok); if (!ok()) return;
   await levelFlights(6, ok); if (!ok()) return;
   chl.fire();
-  await fly({ duration: 10 });   // stays looking straight down while the cycle runs
+  while (ok() && chl.tau >= 0) await new Promise(r => setTimeout(r, 50));   // the whole cycle, looking straight down
 }
 
 // ------------------------------------------------------------------ input
@@ -1101,10 +1248,31 @@ let wheelAnchor = null;
 function zoomBy(dl, x, y, given) {
   cancelAuto();
   zoomAnchor(dl, x, y, given);        // first: it tells how deep the zoom goes there
+  hold = anchor && { p: anchor, x, y, left: 1 };
+  if (dl < 0) {
+    const now = performance.now();
+    // a new gesture somewhere else goes to the cell there
+    if (aimed && now - lastIn > 400 && view.L > AIM_END && Math.hypot(x - (aimed.x ?? 1e9), y - aimed.y) > 12) aimed = null;
+    lastIn = now; cursor = { x, y };
+    if (frozen?.key && tissue.focal?.dive < 0 && !focusJob && Lwant < GUARD_MIN - 0.3 && !guardNoted) { guardNoted = true; note(tr('O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.'), 8000); }
+  }
   setWant(Lwant + dl); Lgoal = allowed();           // o pedido guarda tudo; o piso entra so no derivado
 }
+// The zoom alone keeps the anchor under the cursor, but the view also turns while it comes in (to look at the blade from
+// above), and that takes the anchor away. After each frame the view slides, parallel to the screen, to bring it back.
+function holdAnchor(dt) {
+  if (!hold) return;
+  hold.left = anchor ? 1 : hold.left - Math.min(dt, 0.05);        // a second more after the zoom arrives, for the turn to end (not by the clock: a slow frame would drop it)
+  if (flying || frozen || onCut || hold.left < 0) { hold = null; return; }
+  const o = offsetDir(), r = masterRay(hold.x, hold.y), k = r.direction.dot(o);
+  if (k > -0.05) return;
+  const d = hold.p.clone().sub(r.at(cam.P.clone().sub(hold.p).dot(o) / -k, new V3()));
+  view.T.add(d); cam.P.add(d);
+}
+let guardNoted = false;
 function zoomAnchor(dl, x, y, given) {
-  if (dl >= 0) { anchor = null; return; }
+  // going out, the same anchor only over the leaf: in the block the way out is the way in, and with the cut on the pick would leave its face
+  if (dl === 0 || (dl > 0 && (frozen || leaf.clipOn || view.L > HOME.L - 0.35))) { anchor = null; return; }
   if (given !== undefined) { anchor = given; return; }
   const now = performance.now(), mode = anchorMode(), w = wheelAnchor;
   if (w && now - w.t < 400 && Math.abs(w.x - x) <= 2 && Math.abs(w.y - y) <= 2 && w.mode === mode) { w.t = now; anchor = w.p; return; }
@@ -1116,6 +1284,7 @@ function panBy(dx, dy) {
   const right = new V3(1, 0, 0).applyQuaternion(cam.q), up = new V3(0, 1, 0).applyQuaternion(cam.q);
   view.T.addScaledVector(right, -dx * upp).addScaledVector(up, dy * upp);
   if (frozen && tissue.diveIndex >= 0) tissue.setDive(-1);
+  else if (frozen?.key) { panned = true; aimed = null; }
 }
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
@@ -1148,8 +1317,8 @@ canvas.addEventListener('pointermove', (e) => {
     Object.assign(pinch, now);
     return;
   }
-  if (p.button === 2 || p.button === 1 || p.shift) { panBy(dx, dy); anchor = null; }
-  else { view.yaw -= dx * 0.006; view.pitch = clamp(view.pitch + dy * 0.006, -1.5, 1.5); }
+  if (p.button === 2 || p.button === 1 || p.shift) { panBy(dx, dy); anchor = hold = null; }
+  else { hold = null; view.yaw -= dx * 0.006; view.pitch = clamp(view.pitch + dy * 0.006, -1.5, 1.5); }
 });
 const endPointer = (e) => {
   const p = pointers.get(e.pointerId);
@@ -1303,6 +1472,7 @@ function viewLink() {
     parts.push('b=' + [fx(w.x, 5), fx(w.y, 5), ...frozen.m.toArray().map(v => fx(v, 6))].join(','));
     if (tissue.vein) parts.push('v=1');
     if (tissue.gland) parts.push('g=1');
+    if (tissue.focal && tissue.focal.index !== tissue.firstCell) parts.push('f=' + tissue.focal.index);
     if (tissue.diveIndex >= 0) parts.push('c=' + tissue.diveIndex);
   }
   if (leaf.selected) parts.push('sel=' + (leaf.selected === leaf.blade ? 'blade' : leaf.selected.userData.part) + (divePoint ? ',' + divePoint.map(v => fx(v, 3)).join(',') : ''));
@@ -1331,7 +1501,8 @@ function applyViewLink(hash) {
   anchor = null;
   const b = nums('b', 5);
   if (b && L < FREEZE_IN) {
-    pendingBlock = { x: b[0], y: b[1], ax: new V3(b[2], b[3], b[4]).normalize() };
+    const f = p.has('f') ? Number(p.get('f')) : -1;
+    pendingBlock = { x: b[0], y: b[1], ax: new V3(b[2], b[3], b[4]).normalize(), focus: Number.isInteger(f) ? f : -1 };
     if (p.get('v') === '1') pendingBlock = { x: veinSite().x, y: veinSite().y, ax: veinSite().ax.clone(), vein: veinSite() };
     const g = p.get('g') === '1' && glandSite(b[0], b[1]);
     if (g) pendingBlock = { x: g.x, y: g.y, ax: new V3(b[2], b[3], b[4]).normalize(), gland: g };
@@ -1403,7 +1574,7 @@ function buildLeafLabels() {
   L('Articulação', c.getPointAt(0).add(new V3(0, 1.6, 0)), -1.7, -1.0);
   const th = leaf.meshes.find(m => m.userData.part === 'thorn');
   L('Espinho', new V3(0.45, 5, 0).applyQuaternion(th.quaternion).add(th.position), -1.5, -0.6, [], [46, -44]);
-  L('Ramo', leaf.meshes.find(m => m.userData.part === 'twig').geometry.parameters.path.getPointAt(0.15).add(new V3(0, 0.8, 0)), -1.3, -0.6, [], [-30, 44]);
+  L('Ramo', leaf.meshes.find(m => m.userData.part === 'twig').geometry.parameters.path.getPointAt(0.93).add(new V3(0, 0.8, 0)), -1.3, -0.6, [], [-62, 6]);   // the end that the list of levels does not cover
   L('Glândulas de óleo (pontos)', new V3(...leafWorld(30, 9)).add(new V3(0, 0.6, 0)), -2.1, -1.5);
   L('Nervura secundária', new V3(...leafWorld(44, 6)).add(new V3(0, 0.6, 0)), -2.1, -1.5);
 }
@@ -1449,6 +1620,10 @@ function drawLabels(microA, w) {
 }
 
 // ------------------------------------------------------------------ HUD
+// a sentence over the scale bar, for a few seconds
+const HINT_OFF = $('hint').textContent;
+let noteText = '', noteUntil = 0;
+function note(text, ms = 5000) { noteText = text; noteUntil = performance.now() + ms; announce('msg', text); }
 let lastLevel = -1;
 const faceUnder = () => under() || (!view.frame && view.pitch < -0.1);
 $('faceBtn').onclick = () => { setOpen('ctl', false); if (faceUnder()) goLevel(0); else goUnder(); };
@@ -1459,7 +1634,7 @@ function drawHud() {
   $('barLine').style.width = (nice * pxPerM).toFixed(1) + 'px';
   $('barText').textContent = fmtLen(nice);
   $('fov').textContent = tr('Campo de visão: ') + fmtLen(viewHm);
-  const place = inVein() && view.L < -2.95 ? tr('Nervura aberta — xilema e floema') : inGland() && view.L < -2.95 ? tr('Glândula de óleo, aberta') : atStoma() ? tr('Estômato') : under() && view.L < -2.2 ? (view.L < -3.4 ? tr('Estômato, visto de fora') : tr('Face de baixo — epiderme')) : '', li = under() && view.L < -2.2 ? 2 : place ? 3 : levelIndex(view.L);
+  const place = onCut && view.L < -2.2 ? ($('clipAxis').value === 'lon' ? tr('Corte longitudinal — tecidos') : tr('Corte transversal — tecidos')) : inVein() && view.L < -2.95 ? tr('Nervura aberta — xilema e floema') : inGland() && view.L < -2.95 ? tr('Glândula de óleo, aberta') : inGuard() ? tr('Células-guarda') : atStoma() ? tr('Estômato') : inSpongy() && levelIndex(view.L) === 4 ? tr('Célula do lacunoso') : under() && view.L < -2.2 ? (view.L < -3.4 ? tr('Estômato, visto de fora') : tr('Face de baixo — epiderme')) : '', li = under() && view.L < -2.2 ? 2 : place ? 3 : levelIndex(view.L);
   const face = faceUnder() ? tr('Ver a face de cima') : tr('Ver a face de baixo');
   if ($('faceBtn').textContent !== face) $('faceBtn').textContent = face;
   if (li + place !== lastLevel) {
@@ -1474,7 +1649,9 @@ function drawHud() {
   $('leafCtl').classList.toggle('hidden', view.L < -2.2 && !cut);
   $('leafCtl').classList.toggle('cutonly', view.L < -2.2 && cut);
   document.body.classList.toggle('cut', cut);
-  $('hint').classList.toggle('hidden', !(frozen && !frozen.key && view.L < -3.3));
+  const off = frozen && !frozen.key && view.L < -3.3, text = off ? HINT_OFF : performance.now() < noteUntil ? noteText : '';
+  if (text && $('hint').textContent !== text) $('hint').textContent = text;
+  $('hint').classList.toggle('hidden', !text);
   syncTourBtn();
 }
 
@@ -1517,6 +1694,7 @@ function setPixelRatio(pr) { renderer.setPixelRatio(pr); drawStats.pixelRatio = 
 
 function tick(dt, time, now, render) {
   if (playing) setHour(hour + dt * 24 / DAY_SECONDS);
+  frameCycle(dt);
   Lgoal = allowed();                 // antes de o suavizador o ler: o permitido pode ter mudado neste quadro
   if (flying) stepFlight(dt);
   else {
@@ -1529,22 +1707,15 @@ function tick(dt, time, now, render) {
     // This ceiling could not be put in before the cut descent was fixed at the root: any slowing used to
     // trap the view at -2,85, because the cut mode was kept alive by view.L, the animated value, instead
     // of by the depth the user had asked for (see askedL). With that race gone, slowing down is safe.
-    // WHY 4,0 AND NOT 2,4, which reads calmer: 2,4 runs into a SECOND and deeper problem, which is not
-    // about time and is not fixed by giving the run more frames (tried: 300 instead of 120, same result).
-    // A hurried wheel spends all its notches in ONE frame, so Lgoal is clamped to the floor of the scale
-    // there and then, and no further notch ever comes to push it back down. Later, enterLocal() re-bases
-    // the view and shifts Lgoal by the same delta to keep the gap - right for a gesture in progress, but
-    // it lifts a goal that was PINNED TO THE FLOOR off that floor, and the asked-for depth is silently
-    // lost: -7,45 + 1,45 = the -6,00 the view stops at. The floor moves too (-2,85 while the block is
-    // unbuilt, -7,45 after). An ordinary wheel never shows this because its notches keep arriving and
-    // keep re-pushing the goal down. The real fix is to keep the user's request UNCLAMPED and apply the
-    // floors only when the view is drawn, instead of clamping the goal every frame against a floor that
-    // moves. That is a change to how the zoom holds its goal, not a constant - do it before lowering this.
+    // 2,4 also needed the request (Lwant) to be kept apart from the permission (Lgoal): while they were one
+    // value, a hurried wheel lost the depth it had asked for and stopped at -6,00 (see Lwant, above).
     const want = (Lgoal - view.L) * (1 - Math.exp(-dt * 9)), cap = WHEEL_RATE * dt;
     view.L += clamp(want, -cap, cap);
     if (anchor) view.T.sub(anchor).multiplyScalar(Math.pow(10, view.L - before)).add(anchor);
     if (Math.abs(Lgoal - view.L) < 1e-4) anchor = null;
   }
+  // zooming all the way out, the leaf comes back to the middle
+  if (!flying && !frozen && !leaf.clipOn && view.L > prevL && view.L > HOME.L - 0.35) view.T.lerp(homeT(view.yaw, HOME.L), Math.min(1, (view.L - prevL) * 8));
   if (!view.frame && view.L < LOCAL_IN && !(flying && (flying.target || flying.dir))) enterLocal();
   else if (view.frame && view.L > LOCAL_OUT) leaveLocal();
   if (debugL !== null && view.frame) {
@@ -1555,7 +1726,7 @@ function tick(dt, time, now, render) {
   // the last jump of a link: the view it kept comes back, and is not turned in this frame
   const landed = debugL === null && pendingDir !== null;
   if (landed) { [view.yaw, view.pitch] = pendingDir; pendingDir = null; }
-  if (pendingChl >= 0 && frozen?.key && tissue.focal) { tissue.setDive(Math.min(pendingChl, tissue.focal.chl.length - 1)); pendingChl = -1; }
+  if (pendingChl >= 0 && frozen?.key && tissue.focal) { if (tissue.focal.dive >= 0) tissue.setDive(Math.min(pendingChl, tissue.focal.chl.length - 1)); pendingChl = -1; }
 
   const dL = view.L - prevL;
   // zooming in turns the view to look straight down (on the leaf, then on the chloroplast)
@@ -1570,6 +1741,7 @@ function tick(dt, time, now, render) {
   if (onCut) blockJob = null;
   if (onCut && view.frame && !flying) holdCut(dt, dL);
   syncSection();
+  if (focusJob) stepFocus(render);
   if (blockJob) stepJob(render);
   else if (!frozen && !onCut && view.L < FREEZE_IN && view.frame && !under() && !(flying && flying.L1 > FREEZE_OUT)) freeze();
   else if (frozen && view.L > FREEZE_OUT) unfreeze();
@@ -1579,17 +1751,27 @@ function tick(dt, time, now, render) {
     const p = lowerPoint(...lowerLeaf(view.T));
     if (p.distanceToSquared(view.T) > 1e-9) view.T.lerp(p, 1 - Math.exp(-dt * 8));
   }
-  // zooming in on the block: the point in focus follows the peel down to the focal cell
+  // zooming in on the block, the point in focus goes first onto the middle of it, where the window opens, and then to the cell under
+  // the cursor, which stays there while it grows and slides to the middle of the screen near the end
   if (frozen && frozen.key && tissue.focal && tissue.diveIndex < 0 && dL < 0 && view.L < -2.76 && !(flying && flying.target)) {
-    const p = b2m(view.T), c = p.clone(), f = tissue.focal.top;
-    // first onto the middle of the block (where the window opens), then onto the focal cell
-    const k = band(view.L, -3.5, -4.1), k0 = band(view.L, -2.8, -3.2);
-    const hw = BLOCK_W * 0.4;
-    c.x = THREE.MathUtils.lerp(THREE.MathUtils.lerp(clamp(c.x, -hw, hw), 0, k0), f.x, k);
-    c.z = THREE.MathUtils.lerp(THREE.MathUtils.lerp(clamp(c.z, -hw, hw), 0, k0), f.z, k);
-    c.y = THREE.MathUtils.lerp(tissue.TOP, f.y, band(view.L, -3.2, -3.9));
-    if (c.distanceToSquared(p) > 0.01) view.T.lerp(m2b(c), Math.min(1, Math.max(-dL * 3, 1 - Math.exp(-dt * 6))));
-  }
+    const p = b2m(view.T), c = p.clone();
+    if (view.L > AIM_L) {
+      const k0 = band(view.L, -2.8, -3.2), hw = BLOCK_W * 0.4;
+      c.x = THREE.MathUtils.lerp(clamp(c.x, -hw, hw), 0, k0); c.z = THREE.MathUtils.lerp(clamp(c.z, -hw, hw), 0, k0);
+      c.y = tissue.TOP;
+      if (c.distanceToSquared(p) > 0.01) view.T.lerp(m2b(c), Math.min(1, Math.max(-dL * 3, 1 - Math.exp(-dt * 6))));
+    } else {
+      const f = tissue.cellTop(aimCell().i);
+      // what is left of a way that ends at the depth b, after this step (what a pan put there late goes away in time)
+      const left = (a, b) => { const r0 = 1 - band(prevL, a, b), r1 = 1 - band(view.L, a, b); return r0 > 0.05 ? r1 / r0 : Math.exp(-dt * 6); };
+      const far = (l, y) => viewH(l) * 1e3 / (2 * TAN) + y - f.y;     // from the camera to the depth of the cell
+      c.y = f.y + (p.y - f.y) * left(AIM_L, -3.95);
+      const d0 = far(prevL, p.y), k = left(-3.6, -4.2) * (anchor || d0 <= 0 ? 1 : far(view.L, c.y) / d0);
+      anchor = null;
+      c.x = f.x + (p.x - f.x) * k; c.z = f.z + (p.z - f.z) * k;
+      view.T.copy(m2b(c));
+    }
+  } else if (aimed && view.L > AIM_L + 0.03) aimed = null;
   if (inSpot() && dL < 0 && view.L < -2.76 && !(flying && flying.target)) {   // over the opened vein: down to its cut
     const p = b2m(view.T), c = p.clone();
     c.x = clamp(c.x, -60, 110); c.z = clamp(c.z, -70, 70); c.y = THREE.MathUtils.lerp(tissue.TOP, tissue.centre.y, band(view.L, -2.9, -3.5));
@@ -1597,14 +1779,14 @@ function tick(dt, time, now, render) {
   }
   // the point in focus never leaves the window onto the block (beyond it, deep down, is nothing)
   if (frozen && frozen.key && (tissue.focal || tissue.vein || tissue.gland) && view.L < -3.0 && tissue.diveIndex < 0) {
-    const p = b2m(view.T), lim = 150 * band(view.L, -3.0, -3.4) + 170 * (1 - band(view.L, -3.0, -3.4));
+    const p = b2m(view.T), lim = 150 * band(view.L, -3.0, -3.4) + 170 * (1 - band(view.L, -3.0, -3.4)) + (aimedKind() === 'stoma' ? 30 * band(view.L, -3.3, -3.8) : 0);
     const r = Math.hypot(p.x, p.z);
     if (r > lim) { p.x *= lim / r; p.z *= lim / r; view.T.copy(m2b(p)); }
   }
-  if (frozen && frozen.key && tissue.focal && !flying) {
+  if (frozen && frozen.key && tissue.focal && tissue.focal.dive >= 0 && !focusJob && !flying) {
     if (view.L < DIVE_AT) {
       if (tissue.diveIndex < 0) {
-        // the dive always goes into the chloroplast lying flat on the floor of the open cell: seen from
+        // the dive goes into the chloroplast lying flat on the floor of the open cell: seen from
         // above, like the rest of the zoom (one on a side wall would turn the view onto its side)
         tissue.setDive(tissue.topChloroplast());
       }
@@ -1619,6 +1801,7 @@ function tick(dt, time, now, render) {
 
   // cameras
   computeCamera(dt);
+  holdAnchor(dt);
   const diving = frozen && frozen.key && tissue.focal && tissue.diveIndex >= 0;
   const w = diving && chl ? band(view.L, BC[0], BC[1]) : 0;
   const microA = frozen && frozen.key ? band(view.L, MICRO_BAND[0], MICRO_BAND[1]) : 0;
@@ -1739,6 +1922,17 @@ async function simulate(q) {
   else if (mode === 'search') { $('search').value = q.get('q'); $('search').dispatchEvent(new Event('change')); await steps(60 * +(q.get('secs') ?? 24)); }
   else if (mode === 'vein') { goVein(); await steps(60 * +(q.get('secs') ?? 20)); if (q.has('then')) { goLevel(+q.get('then')); await steps(60 * 26); } }
   else if (mode === 'stoma') { goStoma(); await steps(60 * +(q.get('secs') ?? 24)); }
+  else if (mode === 'aim') {                            // the wheel over the cell of a kind nearest to a place of the block (bx, bz)
+    goLevel(3); await steps(60 * 16);
+    const want = tissue.nearest(+q.get('bx'), +q.get('bz'), q.get('kind')), px = () => { const p = tissue.cellTop(want).project(tissue.camera); return [(p.x + 1) / 2 * window.innerWidth, (1 - p.y) / 2 * window.innerHeight]; };
+    const [x, y] = px(), a = window.__aim = { want, x, y, off: 0 };
+    for (let k = 0; k < +(q.get('n') ?? 8); k++) await steps(10, (i) => { if (i === 0) zoomBy(-0.12, x, y); if (view.L > -3.6) { const p = px(); a.off = Math.max(a.off, Math.hypot(p[0] - x, p[1] - y)); } });
+    await steps(120);
+  } else if (mode === 'click') {                         // some panels wait for parts that load on their own time
+    for (let k = 0; k < 120 && !$(q.get('id')); k++) { await steps(6); refreshPanel(lastW); await new Promise((r) => setTimeout(r, 50)); }
+    $(q.get('id')).click(); await steps(60 * +(q.get('secs') ?? 40));
+  } else if (mode === 'guard') { goGuard(); await steps(60 * +(q.get('secs') ?? 24)); }
+  else if (mode === 'spongy') { goSpongy(); await steps(60 * +(q.get('secs') ?? 24)); if (q.has('then')) { goLevel(+q.get('then')); await steps(60 * 30); } }
   else if (mode === 'under') { goUnderStoma(+(q.get('to') ?? -4.05)); await steps(60 * +(q.get('secs') ?? 16)); if (q.has('then')) { goLevel(+q.get('then')); await steps(60 * 30); } }
   else if (mode === 'gland') { goGland(); await steps(60 * +(q.get('secs') ?? 20)); if (q.has('then')) { goLevel(+q.get('then')); await steps(60 * 30); } }
   else if (mode === 'idle') await steps(60 * +(q.get('secs') ?? 10));
@@ -1784,7 +1978,7 @@ async function simulate(q) {
     ['Parênquima paliçádico', () => goLevel(4)], ['Parênquima lacunoso (espaços de ar)', () => goCell(3, 'spongy')], ['Nervura aberta: xilema e floema (feixe vascular)', () => goVein()], ['Xilema', () => goVein()], ['Floema', () => goVein()], ['Tubo crivado', () => goVein()], ['Placa crivada', () => goVein()], ['Célula companheira', () => goVein()], ['Vaso do xilema', () => goVein()],
     ['Folha com greening (HLB)', () => { setSick(true); goLevel(0); }], ['Folha sadia', () => { setSick(false); goLevel(0); }], ['Calose (greening)', () => { setSick(true); goVein(); }], ['Bactéria do greening', () => { setSick(true); goVein(); }],
     ['Noite: estômato fechado', () => goHour(23, goStoma)], ['Dia: estômato aberto', () => goHour(HOUR0, goStoma)], ['Noite na célula (respiração)', () => goHour(23, () => goLevel(4))],
-    ['Célula do paliçádico', () => goLevel(4)], ['Cloroplasto', () => goLevel(5)],
+    ['Célula do paliçádico', () => goLevel(4)], ['Célula do lacunoso', () => goSpongy()], ['Células-guarda', () => goGuard()], ['Cloroplastos da célula-guarda', () => goGuard()], ['Cloroplasto', () => goLevel(5)],
     ['Núcleo', () => goCell(4, 'nucleus')], ['Vacúolo', () => goCell(4, 'vacuole')], ['Mitocôndria', () => goCell(4, 'mitochondrion')], ['Peroxissomo (fotorrespiração)', () => goCell(4, 'peroxisome')],
     ['Complexo de Golgi', () => goCell(4, 'golgi')], ['Retículo endoplasmático', () => goCell(4, 'er')], ['Parede celular', () => goCell(4, 'wall')], ['Citoplasma', () => goCell(4, 'cytoplasm')],
     ['Amido', () => goLevel(5)], ['Estroma', () => goLevel(5)], ['Plastoglóbulo', () => goLevel(5)], ['Granum (tilacoides)', () => goLevel(5)],
@@ -1806,10 +2000,11 @@ async function simulate(q) {
   $('loading').classList.add('done');
   leafPanel();
   window.appReady = true;
-  window.__lemonLeaf = { leaf, tissue, chl, section, view, drawStats, viewLink, renderer, resize, setHour, setSick, goVein, goStoma, goGland, goUnder, goUnderStoma, get day() { return day; }, get frozen() { return frozen; } };
+  window.__lemonLeaf = { leaf, tissue, chl, section, view, drawStats, viewLink, renderer, resize, setHour, setSick, goVein, goStoma, goGland, goUnder, goUnderStoma, goSpongy, goGuard, get opening() { return !!focusJob; }, get day() { return day; }, get frozen() { return frozen; } };
+  view.T.copy(HOME.T);                 // again, now that the panels have their size
   if (location.hash.includes('T=')) applyViewLink(location.hash);
   computeCamera(0);
-  if (DEBUG && QS.has('sim')) await simulate(QS);
+  if (DEBUG && QS.has('sim')) await simulate(QS).catch((e) => { window.__simDone = 'ERRO ' + e.message; console.error('sim', e); });
   frame();
   if (QS.has('level')) goLevel(+QS.get('level'));
   if (QS.has('tour')) tour();

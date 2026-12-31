@@ -5,14 +5,14 @@ import { foliageBackdrop } from './backdrop.js';
 import { STOMA_GLSL, UnderGas } from './under.js';
 import { PORE, SICK } from './day.js';
 import * as THREE from 'three';
-import { SHAPE_A, SHAPE_B, LB, WH, XC, PETIOLE, halfWidth, height, normal, thickness, world, leafModel, partAt, midribHalf, VEIN_GLSL, MOTTLE_GLSL, RIB_U } from './leafmodel.js';
+import { SHAPE_A, SHAPE_B, LB, WH, XC, PETIOLE, halfWidth, height, normal, thickness, world, leafModel, partAt, midribHalf, VEIN_GLSL, MOTTLE_GLSL, RIB_U, EPI_CELL } from './leafmodel.js';
 import { jitterTable, JIT_N } from './rng.js';
 
 const V3 = THREE.Vector3;
 const { abs, min, max, sin, cos, PI } = Math;
 
 // ------------------------------------------------------------------ vein texture
-// RGBA over the blade (u = x, v = y): R = veins up to the tertiaries, G = oil glands, B = order
+// RGBA over the blade (u = x, v = y): R = veins up to the tertiaries, G = oil glands, B = kind of vein
 // of the vein (midrib brightest), A = 1. Drawn once on a canvas with the "lighten" mode (per-channel
 // maximum), so the veins and the glands do not erase each other.
 const TX0 = -1, TX1 = LB + 1, TY0 = -WH - 1, TY1 = WH + 1;
@@ -27,7 +27,7 @@ function veinTexture(big) {
   const px = (x) => (x - TX0) * sx, py = (y) => (y - TY0) * sy;
   g.lineCap = 'round'; g.lineJoin = 'round';
   const M = leafModel();
-  const ORDER_B = [255, 200, 150, 100];
+  const KIND_B = { midrib: 255, secondary: 200, intramarginal: 165, intersecondary: 135, tertiary: 100 };
   for (const v of M.veins) {
     const n = v.pts.length;
     // draw in short runs so the width can taper along the vein
@@ -43,7 +43,7 @@ function veinTexture(big) {
       for (const [wf, kf] of passes) {
         g.lineWidth = max(1.1, 2 * vis * sx * wf);
         const k = Math.round(k0 * kf * 255);
-        g.strokeStyle = `rgb(${k},0,${ORDER_B[v.order]})`;
+        g.strokeStyle = `rgb(${k},0,${KIND_B[v.kind]})`;
         g.beginPath();
         g.moveTo(px(v.pts[i][0]), py(v.pts[i][1]));
         for (let j = i + 1; j <= min(n - 1, i + run); j++) g.lineTo(px(v.pts[j][0]), py(v.pts[j][1]));
@@ -529,8 +529,8 @@ if (near > 0.0 && abs(vLeaf.y) > 0.6) {
 float cellK = 1.0 - smoothstep(0.0045, 0.009, pxmm);
 vec2 hG = vec2(0.0); float hAO = 1.0, hEm = 1.0;             // lower face: slope of the relief (leaf axes), shade in the pores, brightness
 if (cellK > 0.0 && sd > 0.0) {
-  // epidermal cells (~18 µm), polygonal outlines; no stomata on this face
-  float cs = 0.018;
+  // epidermal cells (~17 µm), polygonal outlines; no stomata on this face
+  float cs = ${(EPI_CELL * 1e-3).toFixed(3)};
   vec2 q = vLeaf / cs; vec2 n = floor(q), f = fract(q);
   float m1 = 8.0, m2 = 8.0; vec2 cid = vec2(0.0), d1 = vec2(0.0);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
@@ -553,7 +553,7 @@ if (cellK > 0.0 && sd > 0.0) {
   vec2 r = (vLeaf - s1) * 1000.0;                              // µm from the nearest stoma
   float px = max(pxmm * 1000.0, 0.02);
   vec4 ts = textureLod(uVein, leafUV(s1), 0.0);
-  bool st = minorVein(s1) > 0.021 && ts.r < 0.3 && ts.g < 0.3;    // none over the veins and the glands
+  bool st = minorVeins(s1).y > 0.021 && ts.r < 0.3 && ts.g < 0.3;    // none over the veins and the glands (the free endings lie deep in the mesophyll)
   vec2 wn = vec2(1.0, 0.0); vec3 pv = pavement(vLeaf, A, wn);
   float e = pv.x * 1000.0, tone = lfHash(mod(pv.yz, 97.0));
   // the mesophyll shows through: green cells and paler air spaces
@@ -702,7 +702,8 @@ if (uMode == 1) {        // backlit: light through the leaf; veins pale, glands 
       if (s.part === 'midrib') u.set(1, 0, 0, 0);
       else if (s.part === 'gland') u.set(2, s.gland.x, s.gland.y, s.gland.r);
       else if (s.part === 'secondary') u.set(3, 200 / 255, 0, 0);
-      else if (s.part === 'secondary2') u.set(3, 150 / 255, 0, 0);
+      else if (s.part === 'intramarginal') u.set(3, 165 / 255, 0, 0);
+      else if (s.part === 'intersecondary') u.set(3, 135 / 255, 0, 0);
       else if (s.part === 'tertiary') u.set(3, 100 / 255, 0, 0);
       else u.set(0, 0, 0, 0);
     } else u.set(0, 0, 0, 0);

@@ -53,7 +53,7 @@ const clear = (x, y) => {
 };
 export function stomataNear(x, y, R) {
   const out = [], i0 = floor((x - R) / ST), i1 = floor((x + R) / ST), j0 = floor((y - R) / ST), j1 = floor((y + R) / ST);
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const [a, b] = stomaAt(i, j), d = hypot(a - x, b - y); if (d < R && minorVein(a, b).d > 0.021) out.push({ x: a, y: b, d }); }
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const [a, b] = stomaAt(i, j), d = hypot(a - x, b - y); if (d < R && minorVein(a, b).edge > 0.021) out.push({ x: a, y: b, d }); }
   return out.sort((a, b) => a.d - b.d);
 }
 // the stoma to look at: the nearest one to x, y that is away from veins and glands

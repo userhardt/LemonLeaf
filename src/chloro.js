@@ -40,7 +40,7 @@ export const STEPS = trAll([
   { t: 1.0, title: '2. Separação de carga no PSII', text: 'P680 excitado cede um elétron à feofitina e daí às plastoquinonas QA e QB, no lado do estroma. P680⁺ é o oxidante biológico mais forte que se conhece (~+1,2 V): é ele que consegue tirar elétrons da água.' },
   { t: 1.8, title: '3. Fotólise da água', text: 'No complexo de evolução de oxigênio (aglomerado Mn₄CaO₅, no lado do lúmen), quatro fótons em sequência (ciclo dos estados S de Kok) oxidam duas moléculas de água: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. O O₂ é liberado — é a origem do oxigênio da atmosfera — e os H⁺ ficam no lúmen.' },
   { t: 3.1, title: '4. Plastoquinona', text: 'Depois de dois elétrons, QB recebe também dois H⁺ do estroma e vira plastoquinol (PQH₂). Solto do PSII, ele se difunde dentro da membrana até o complexo citocromo b₆f.' },
-  { t: 4.7, title: '5. Citocromo b₆f', text: 'No sítio Qo, o PQH₂ é oxidado: libera seus 2 H⁺ no lúmen e manda um elétron, pela proteína de Rieske e pelo citocromo f, para a plastocianina. O ciclo Q devolve o outro elétron à plastoquinona e bombeia mais prótons: ~2 H⁺ por elétron que passa. É a etapa mais lenta da cadeia (~10 ms).' },
+  { t: 4.7, title: '5. Citocromo b₆f', text: 'No sítio Qo, o PQH₂ é oxidado: libera seus 2 H⁺ no lúmen e manda um elétron, pela proteína de Rieske e pelo citocromo f, para a plastocianina. O ciclo Q devolve o outro elétron à plastoquinona e bombeia mais prótons: ~2 H⁺ por elétron que passa. Para cada O₂ liberado entram assim 12 H⁺ no lúmen: 4 da água e 8 daqui. É a etapa mais lenta da cadeia (~10 ms).' },
   { t: 6.0, title: '6. Plastocianina e fotossistema I', text: 'A plastocianina (uma proteína pequena com cobre) leva o elétron pelo lúmen até o PSI. Um segundo fóton, captado pela antena LHCI, excita o par P700, que lança o elétron por A₀, A₁ e os centros ferro-enxofre FX, FA e FB até a ferredoxina, no lado do estroma.' },
   { t: 7.7, title: '7. NADPH', text: 'A ferredoxina reduzida entrega os elétrons à ferredoxina-NADP⁺ redutase (FNR): NADP⁺ + 2 e⁻ + H⁺ → NADPH. O NADPH fica no estroma, pronto para o ciclo de Calvin.' },
   { t: 8.9, title: '8. ATP sintase', text: 'Os H⁺ acumulados deixam o lúmen ~100 vezes mais ácido que o estroma (pH ~6 contra ~8; na luz, o lúmen fica entre ~5,8 e 6,5). A força que empurra os prótons vem em parte dessa diferença de pH e em parte da diferença de carga elétrica entre os dois lados da membrana. Eles voltam ao estroma pela ATP sintase: cada H⁺ gira um passo do anel c₁₄ na membrana, o eixo γ gira junto dentro da cabeça α₃β₃, e cada volta completa (14 H⁺) produz 3 ATP a partir de ADP + Pi.' },
@@ -619,14 +619,14 @@ export class ChloroScene {
       m.count = 0; m.frustumCulled = false; P.add(m); return m;
     };
     this.parts = {
-      photon: sph(0.6, 0xfff2a0, 0xfff2a0, 2),
-      exc: sph(0.9, 0xc8ff80, 0xa8ff60, 2),          // excitation energy
-      e: sph(0.45, 0x80f0ff, 0x60e8ff, 6),           // electrons
+      photon: sph(0.6, 0xfff2a0, 0xfff2a0, 4),
+      exc: sph(0.9, 0xc8ff80, 0xa8ff60, 4),          // excitation energy
+      e: sph(0.45, 0x80f0ff, 0x60e8ff, 12),           // electrons
       h: sph(0.42, 0xff5a4a, 0x601010, 64),           // protons
       h2o: sph(0.55, 0x6ab0ff, 0x000000, 4),
       o2: sph(0.6, 0xd8f0ff, 0x203040, 4),
-      pq: sph(0.75, 0xf6a040, 0x301800, 1),           // PQH2 on its way
-      pc: sph(1.6, 0x3a6ee8, 0x000000, 1),            // plastocyanin carrying the electron
+      pq: sph(0.75, 0xf6a040, 0x301800, 2),           // PQH2 on its way
+      pc: sph(1.6, 0x3a6ee8, 0x000000, 4),            // plastocyanin carrying the electron
       fd: sph(1.2, 0xa0452a, 0x000000, 1),            // ferredoxin
       nadph: sph(0.9, 0xe060d0, 0x401030, 3),
       atp: sph(0.85, 0xffc040, 0x403000, 4),
@@ -703,11 +703,20 @@ export class ChloroScene {
     const ph = [], exc = [];
     const upY = YTOP + (LUMEN + MEM) / 2, loY = YTOP - (LUMEN + MEM) / 2;
     const lhcP = c.L.mesh.position;
-    if (on(0, 0.55)) ph.push(lhcP.clone().add(new V3(-30, 60, 25)).lerp(lhcP, ease(u(0, 0.55))));
-    if (on(0.5, 1.1)) exc.push(lhcP.clone().lerp(c.A.p680, ease(u(0.5, 1.1))));
-    const ps1 = c.C.mesh.position.clone().add(new V3(-4, 0, 6.2));
-    if (on(6.2, 6.7)) ph.push(ps1.clone().add(new V3(20, 60, 30)).lerp(ps1, ease(u(6.2, 6.7))));
-    if (on(6.65, 7.0)) exc.push(ps1.clone().lerp(c.C.p700, u(6.65, 7.0)));
+    // one O2 takes four photons at each photosystem: all are drawn, the first one slower
+    const el = [];
+    for (const s of [0, 0.7, 1.15, 1.6]) {
+      const a = s + (s ? 0.4 : 0.55), b = a + (s ? 0.3 : 0.55);          // reaches the antenna, reaches P680
+      if (on(s, a)) ph.push(lhcP.clone().add(new V3(-30, 60, 25)).lerp(lhcP, ease(u(s, a))));
+      if (on(a - 0.05, b)) exc.push(lhcP.clone().lerp(c.A.p680, ease(u(a - 0.05, b))));
+      if (on(b - 0.1, b + 0.5)) el.push(c.A.p680.clone().lerp(c.A.qb, ease(u(b - 0.1, b + 0.5))));    // to QB...
+      if (on(b + 0.1, b + 0.8)) el.push(c.A.oec.clone().lerp(c.A.p680, ease(u(b + 0.1, b + 0.8))));   // ...and one from the water in its place
+    }
+    const ps1 = c.C.mesh.position.clone().add(new V3(-4, 0, 6.2)), FOUR = [0, 0.2, 0.4, 0.6];
+    for (const s of FOUR) {
+      if (on(6.2 + s, 6.7 + s)) ph.push(ps1.clone().add(new V3(20, 60, 30)).lerp(ps1, ease(u(6.2 + s, 6.7 + s))));
+      if (on(6.65 + s, 7.0 + s)) exc.push(ps1.clone().lerp(c.C.p700, u(6.65 + s, 7.0 + s)));
+    }
     put(P.photon, ph); put(P.exc, exc);
     glowSet(this.glow.L1, on(0.4, 1.0) ? 0.5 * sin(PI * u(0.4, 1.0)) : 0);
     glowSet(this.glow.A, on(0.9, 2.6) ? 0.35 * sin(PI * u(0.9, 2.6)) : 0, [1, 0.4, 0.2]);
@@ -715,23 +724,23 @@ export class ChloroScene {
     glowSet(this.glow.B, on(4.6, 5.8) ? 0.35 * sin(PI * u(4.6, 5.8)) : 0, [1, 0.6, 0.2]);
     glowSet(this.glow.R, on(10.7, 13.2) ? 0.35 * sin(PI * u(10.7, 13.2)) : 0, [0.4, 1, 0.6]);
 
-    // electrons along the chain
-    const el = [];
-    if (on(1.0, 1.7)) el.push(c.A.p680.clone().lerp(c.A.qb, ease(u(1.0, 1.7))));
-    if (on(1.8, 3.1)) el.push(c.A.oec.clone().lerp(c.A.p680, ease(u(1.8, 3.1))));
-    if (on(4.7, 5.5)) el.push(path([c.B.qo, c.B.cytf], u(4.7, 5.5)));
-    if (on(6.9, 7.7)) el.push(path([c.C.p700, c.C.mesh.position.clone().add(new V3(0, 2.4, -1)), c.C.fd], u(6.9, 7.7)));
+    // the same four electrons along the chain
+    for (const s of FOUR) {
+      if (on(4.7 + s, 5.5 + s)) el.push(path([c.B.qo, c.B.cytf], u(4.7 + s, 5.5 + s)));
+      if (on(6.9 + s, 7.7 + s)) el.push(path([c.C.p700, c.C.mesh.position.clone().add(new V3(0, 2.4, -1)), c.C.fd], u(6.9 + s, 7.7 + s)));
+    }
     put(P.e, el);
 
     // water splitting: two H2O at the OEC, O2 leaving, 4 H+ into the lumen
     const w = [], o2 = [];
-    if (on(1.8, 2.6)) { w.push(c.A.oec.clone().add(new V3(1.5, 1.5, 1.2)), c.A.oec.clone().add(new V3(-1.2, 1.7, -1))); }
-    if (on(2.5, 4.5)) { const p = c.A.oec.clone().add(new V3(0, 2, 0)).lerp(c.A.oec.clone().add(new V3(12, 2.5, 22)), ease(u(2.5, 4.5))); o2.push(p, p.clone().add(new V3(0.9, 0.2, 0))); }
+    if (on(1.8, 2.9)) { w.push(c.A.oec.clone().add(new V3(1.5, 1.5, 1.2)), c.A.oec.clone().add(new V3(-1.2, 1.7, -1))); }
+    if (on(2.9, 4.8)) { const p = c.A.oec.clone().add(new V3(0, 2, 0)).lerp(c.A.oec.clone().add(new V3(12, 2.5, 22)), ease(u(2.9, 4.8))); o2.push(p, p.clone().add(new V3(0.9, 0.2, 0))); }
     put(P.h2o, w); put(P.o2, o2);
 
     // protons: a population in the lumen that grows with each cycle and drains through the ATP synthase
-    const pump = (t >= 2.4 ? 4 : 0) + (t >= 5.0 ? 4 : 0);
-    const drain = t >= 9.0 ? min(14, floor(u(9.0, 10.6) * 14)) : 0;
+    // (12 H+ for each O2: 4 of the water and 8 at the cytochrome b6f, two per electron; the same 12 go out)
+    const pump = (t >= 3.5 ? 4 : 0) + (t >= 5.9 ? 8 : 0);
+    const drain = t >= 9.0 ? min(12, floor(u(9.0, 10.6) * 12)) : 0;
     const nL = THREE.MathUtils.clamp(this.lumenH + pump - drain, 4, 40);
     const hs = [];
     const lr = this.rng;
@@ -743,14 +752,14 @@ export class ChloroScene {
       hs.push(new V3(x, y, z));
     }
     // the protons of the water and of the Qo site arriving, those of QB taken from the stroma
-    if (on(2.3, 3.2)) for (let k = 0; k < 4; k++) hs.push(c.A.oec.clone().lerp(c.A.oec.clone().add(new V3(-8 + k * 5, 2.4, 6 - k * 3)), u(2.3, 3.2)));
-    if (on(2.9, 3.4)) for (let k = 0; k < 2; k++) hs.push(c.A.qb.clone().add(new V3(k * 2 - 1, -6, 2)).lerp(c.A.qb, u(2.9, 3.4)));
-    if (on(4.8, 5.6)) for (let k = 0; k < 4; k++) hs.push(c.B.qo.clone().lerp(c.B.qo.clone().add(new V3(-6 + k * 4, 3, 5)), u(4.8, 5.6)));
-    if (on(7.8, 8.4)) hs.push(c.F.pos.clone().add(new V3(5, 6, 4)).lerp(c.F.pos, u(7.8, 8.4)));
+    if (on(2.9, 3.5)) for (let k = 0; k < 4; k++) hs.push(c.A.oec.clone().lerp(c.A.oec.clone().add(new V3(-8 + k * 5, 2.4, 6 - k * 3)), u(2.9, 3.5)));
+    if (on(2.9, 3.4)) for (let k = 0; k < 4; k++) hs.push(c.A.qb.clone().add(new V3(k * 2 - 3, -6, 2)).lerp(c.A.qb, u(2.9, 3.4)));
+    if (on(4.8, 5.9)) for (let k = 0; k < 8; k++) hs.push(c.B.qo.clone().lerp(c.B.qo.clone().add(new V3(-7 + k * 2, 3, 5 - (k % 2) * 3)), u(4.8, 5.9)));
+    for (const s of [0, 0.4]) if (on(7.8 + s, 8.4 + s)) hs.push(c.F.pos.clone().add(new V3(5, 6, 4)).lerp(c.F.pos, u(7.8 + s, 8.4 + s)));
     // through the ATP synthase: from the lumen into the c-ring, out to the stroma
     if (on(8.9, 10.6)) {
       for (let k = 0; k < 4; k++) {
-        const f = (u(8.9, 10.6) * 4 + k / 4) % 1;
+        const f = (u(8.9, 10.6) * 3 + k / 4) % 1;                      // four at a time, three times: the 12
         const a = c.D.ring.clone().add(new V3(3.4, -(LUMEN + MEM) / 2 + 1, 0)), b = c.D.ring.clone().add(new V3(3.4, 0, 0)), e2 = c.D.ring.clone().add(new V3(6, 4, 2));
         hs.push(path([a, b, e2], f));
       }
@@ -758,22 +767,24 @@ export class ChloroScene {
     put(P.h, hs.slice(0, 64));
     if (t < 0 || t >= CYCLE - dt) this.lumenH = THREE.MathUtils.clamp(this.lumenH, 6, 26);
 
-    // PQH2: from QB through the membrane to the Qo site of b6f
-    put(P.pq, on(3.1, 4.7) ? [path([c.A.qb, c.A.qb.clone().lerp(c.B.qo, 0.5).add(new V3(0, 0.8, -6)), c.B.qo], u(3.3, 4.7))] : []);
-    // plastocyanin: from cyt f through the lumen to PsaF of PSI
-    const pcRest = c.B.cytf.clone().add(new V3(-2, 2.2, 0));
-    put(P.pc, [t >= 5.4 && t < 6.9 ? path([pcRest, pcRest.clone().lerp(c.C.pc, 0.5).add(new V3(0, 0, 4)), c.C.pc], u(5.6, 6.6)) : t >= 6.9 && t < 9 ? c.C.pc : pcRest]);
-    // ferredoxin: docks under PSI's ridge, then carries the electrons to FNR
+    // PQH2, two electrons each: from QB through the membrane to the Qo site of b6f
+    put(P.pq, [0, 0.4].filter((s) => on(3.1 + s, 4.7 + s)).map((s) => path([c.A.qb, c.A.qb.clone().lerp(c.B.qo, 0.5).add(new V3(0, 0.8, -6)), c.B.qo], u(3.3 + s, 4.7 + s))));
+    // plastocyanin, one electron each: from cyt f through the lumen to PsaF of PSI
+    const pcRest = c.B.cytf.clone().add(new V3(-2, 2.2, 0)), pcWay = [pcRest, pcRest.clone().lerp(c.C.pc, 0.5).add(new V3(0, 0, 4)), c.C.pc];
+    put(P.pc, [t >= 5.4 && t < 6.9 ? path(pcWay, u(5.6, 6.6)) : t >= 6.9 && t < 9 ? c.C.pc : pcRest, ...FOUR.slice(1).filter((s) => on(5.6 + s, 6.6 + s)).map((s) => path(pcWay, u(5.6 + s, 6.6 + s)))]);
+    // ferredoxin (one is drawn for the four electrons): docks under PSI's ridge, then carries the electrons to FNR
     const fdRest = c.C.fd.clone().add(new V3(-6, 3, 4));
     put(P.fd, [t >= 6.8 && t < 7.4 ? fdRest.clone().lerp(c.C.fd, u(6.8, 7.2)) : t >= 7.4 && t < 8.2 ? c.C.fd.clone().lerp(c.F.pos.clone().add(new V3(-2.5, 0.5, 2)), u(7.4, 8.0)) : t >= 8.2 && t < 9 ? c.F.pos.clone().add(new V3(-2.5, 0.5, 2)).lerp(fdRest, u(8.2, 9)) : fdRest]);
     // NADP+ -> NADPH at FNR, drifting toward RuBisCO
     const nadph = [];
-    if (on(7.7, 8.4)) nadph.push(c.F.pos.clone().add(new V3(4, 5, 2)).lerp(c.F.pos.clone().add(new V3(1.5, 2.6, 0)), u(7.7, 8.2)));
-    if (on(8.4, 12.2)) nadph.push(c.F.pos.clone().add(new V3(1.5, 2.6, 0)).lerp(c.R.pos.clone().add(new V3(5, -3, 3)), ease(u(8.4, 11.6))));
+    for (const s of [0, 0.4]) {                                      // two for each O2
+      if (on(7.7 + s, 8.4 + s)) nadph.push(c.F.pos.clone().add(new V3(4, 5, 2)).lerp(c.F.pos.clone().add(new V3(1.5, 2.6, 0)), u(7.7 + s, 8.2 + s)));
+      if (on(8.4 + s, 12.2)) nadph.push(c.F.pos.clone().add(new V3(1.5, 2.6, 0)).lerp(c.R.pos.clone().add(new V3(5 - 6 * s, -3, 3 + 5 * s)), ease(u(8.4 + s, 11.6))));
+    }
     put(P.nadph, nadph);
     // ATP synthase: the rotor turns (faster while protons flow), ATP leaves the beta subunits
     const flow = on(8.9, 10.6) ? 1 : this.night ? 0 : 0.06;
-    this.rotor += dt * flow * (2 * PI / 1.7) * (t >= 0 ? 1 : 0.3);
+    this.rotor += dt * flow * (2 * PI * 12 / 14 / 1.7) * (t >= 0 ? 1 : 0.3);   // a step of the c14 ring per H+: 12 of the 14
     c.D.rotor.rotation.y = this.rotor;
     for (const r of this.extraRotors || []) r.rotation.y = this.rotor * 0.7 + 1;
     const atp = [], adp = [];

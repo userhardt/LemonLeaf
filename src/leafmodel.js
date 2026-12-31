@@ -17,6 +17,7 @@ export const LB = 88.5;        // blade length
 export const WH = 21.25;       // largest half-width
 export const XC = LB / 2;      // the scene is centred on the middle of the blade
 export const TH = 0.25;        // lamina thickness between veins (~250 µm)
+export const EPI_CELL = 17;    // width of the epidermis cells, µm: the same on the blade, in the section and in the block
 export const PETIOLE = 13;     // petiole length
 const { PI, sin, cos, abs, sqrt, min, max, pow, exp, hypot } = Math;
 const smooth = (a, b, x) => { const t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -88,8 +89,11 @@ export function thickness(x, y, out = [0, 0]) {
 }
 
 // ------------------------------------------------------------------ veins
-// Polylines in leaf coordinates. order: 0 midrib, 1 secondary, 2 intramarginal / intersecondary,
-// 3 tertiary. r: radius of the vascular bundle with its sheath (mm).
+// Polylines in leaf coordinates. order sets how a vein is drawn and which ones keep the glands away: 0 midrib,
+// 1 secondary, 2 the loops of the secondaries, 3 the finer ones. kind is what the vein IS, and what names it
+// (partAt, the section): the loops are secondaries, and the intramarginal and intersecondary veins are as thin
+// as a tertiary without being one. r: radius of the vascular bundle with its sheath (mm).
+export const VEIN_KINDS = ['midrib', 'secondary', 'intramarginal', 'intersecondary', 'tertiary'];
 export const VEIN_R = [0, 0.06, 0.038, 0.024];
 export const MINOR_R = 0.0125;        // veinlets of the areoles (~25 µm bundles)
 export const AREOLE = 0.25;           // areole size: 1/0.25^2 = 16 areoles per mm2, the vein-islet number measured in lemon leaves (README)
@@ -97,12 +101,12 @@ export const AREOLE = 0.25;           // areole size: 1/0.25^2 = 16 areoles per 
 function buildVeins() {
   const rng = new Rng(1913);           // fixed seed: the same leaf every time
   const veins = [];
-  const add = (pts, order, r0, r1 = r0) => veins.push({ pts, order, r0, r1 });
+  const add = (pts, order, r0, r1 = r0, kind = order === 3 ? 'tertiary' : 'secondary') => veins.push({ pts, order, r0, r1, kind });
 
   // midrib
   const mid = [];
   for (let x = -0.2; x <= LB - 0.05; x += 0.5) mid.push([x, 0]);
-  veins.push({ pts: mid, order: 0, r0: 0.34, r1: 0.025, midrib: true });
+  veins.push({ pts: mid, order: 0, r0: 0.34, r1: 0.025, midrib: true, kind: 'midrib' });
 
   // secondary veins: ~11 pairs, alternate to subopposite, leaving the midrib at ~55-65 degrees and
   // curving toward the apex; each one loops near the margin and joins the next one (brochidodromous)
@@ -159,7 +163,7 @@ function buildVeins() {
         const x = a[0] + (b[0] - a[0]) * u;
         im.push([x, side * halfWidth(x) * (0.955 - 0.02 * sin(PI * u))]);
       }
-      add(im, 3, 0.02, 0.02);
+      add(im, 3, 0.02, 0.02, 'intramarginal');
     }
     // intersecondary veins: shorter, between two secondaries, fading out in the lamina
     for (let i = 0; i + 1 < s.length; i++) {
@@ -173,7 +177,7 @@ function buildVeins() {
         ang -= 0.02; x += cos(ang) * 0.4; y += side * sin(ang) * 0.4;
         pts.push([x, y]);
       }
-      add(pts, 3, 0.026, 0.018);
+      add(pts, 3, 0.026, 0.018, 'intersecondary');
     }
     // tertiary veins: a reticulum between neighbouring secondaries (mostly percurrent, wavy)
     for (let i = 0; i + 1 < s.length; i++) {
@@ -209,7 +213,11 @@ function buildVeins() {
 }
 
 // ------------------------------------------------------------------ oil glands
-// Secretory cavities (schizolysigenous) of 114-165 µm (mean 139 µm) at ~2 per mm², just under the
+// The wall of a gland, the same in the section, in the tissue block and in the opened gland: 3 layers of
+// sheath outside and 3 of epithelium inside (3 to 5 of each in Citrus: Turner & Lange 2015), of flattened
+// cells ~3.3 µm thick (an estimate: the nucleus has to fit). Outside in, µm.
+export const GLAND_CELL = 3.3, SHEATH = 3 * GLAND_CELL, LINING = 6 * GLAND_CELL;
+// Secretory cavities of 114-165 µm (mean 139 µm) at ~2 per mm², just under the
 // epidermis of either face (more often under the adaxial one), kept off the larger veins; one more
 // in the sinus of each crenation of the margin. Both figures come from cleared leaves of a lemon
 // (Citrus limon cv. 'Glueck'): 1-2 glands per mm², 139.40 +- 25.72 µm across (README).
@@ -239,15 +247,17 @@ function buildGlands(segIndex) {
 // ------------------------------------------------------------------ spatial index of the segments
 class SegIndex {
   constructor(veins) {
-    const segs = [];
+    const segs = [], kinds = [];
     for (const v of veins) {
       const n = v.pts.length;
       for (let i = 0; i + 1 < n; i++) {
         const r = v.r0 + (v.r1 - v.r0) * (i / max(1, n - 1));
         segs.push(v.pts[i][0], v.pts[i][1], v.pts[i + 1][0], v.pts[i + 1][1], r, v.order);
+        kinds.push(VEIN_KINDS.indexOf(v.kind));
       }
     }
     this.segs = new Float32Array(segs);
+    this.kinds = new Uint8Array(kinds);      // one per segment, beside the six numbers of each
     this.C = 1.0;
     this.x0 = -2; this.y0 = -WH - 2;
     this.nx = Math.ceil((LB + 4) / this.C); this.ny = Math.ceil((2 * WH + 4) / this.C);
@@ -262,7 +272,7 @@ class SegIndex {
   }
   cx(x) { return min(this.nx - 1, max(0, Math.floor((x - this.x0) / this.C))); }
   cy(y) { return min(this.ny - 1, max(0, Math.floor((y - this.y0) / this.C))); }
-  // nearest segment within `rad` mm: { d (to the centre line), r, order, k, dx, dy (direction) }
+  // nearest segment within `rad` mm: { d (to the centre line), r, order, kind, k, dx, dy (direction) }
   nearest(x, y, rad = 0.5, maxOrder = 3) {
     const S = this.segs;
     let best = null, bd = Infinity;
@@ -276,7 +286,7 @@ class SegIndex {
         const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1e-9;
         const t = min(1, max(0, ((x - ax) * vx + (y - ay) * vy) / l2));
         const d = hypot(x - ax - vx * t, y - ay - vy * t) - S[o + 4];
-        if (d < bd) { bd = d; const l = sqrt(l2); best = { d: d + S[o + 4], r: S[o + 4], order: S[o + 5], k, dx: vx / l, dy: vy / l }; }
+        if (d < bd) { bd = d; const l = sqrt(l2); best = { d: d + S[o + 4], r: S[o + 4], order: S[o + 5], kind: VEIN_KINDS[this.kinds[k]], k, dx: vx / l, dy: vy / l }; }
       }
     }
     return best;
@@ -311,7 +321,21 @@ class GlandIndex {
 // A Voronoi network in leaf coordinates (cells of ~0.25 mm): its borders are the quaternary veins
 // that close the areoles. The seeds come from the shared jitter table, so the section shader
 // (VEIN_GLSL, same algorithm) and the tissue block (here) draw the same veinlets.
-const GX0 = 4, GY0 = 30;
+//
+// Inside the areoles some veinlets end freely. Each one is a straight line from a border of the areole to
+// near its seed: an areole is convex, so the line always starts on a border and never leaves the cell. How
+// many, and which way, come from two more numbers of the same table: none in 10% of the areoles, one in 72%,
+// two in 18% - 1.08 per areole, 17 per mm2, against the 16-19 counted in Citrus leaves (Gupta & Singh 2019).
+export const GX0 = 4, GY0 = 30;
+const FREE_I = 101, FREE_J = 57, FREE_0 = 0.10, FREE_2 = 0.82;
+// the free endings of the areole (i, j): [angle, where it ends (from the seed, in units of AREOLE)]
+function freeOf(i, j) {
+  const J = jitterTable(), k = (((j + FREE_J) & (JIT_N - 1)) * JIT_N + ((i + FREE_I) & (JIT_N - 1))) * 2;
+  const a = (J[k] - 0.12) / 0.76 * 2 * PI, h = (J[k + 1] - 0.12) / 0.76, t = 0.04 + 0.12 * h;
+  return h < FREE_0 ? [] : h < FREE_2 ? [[a, t]] : [[a, t], [a + 2.3 + (h - FREE_2) * 8.9, t]];
+}
+// distance (mm) to the border of the areole (edge) and to the nearest veinlet, border or free ending (d), with
+// the direction of that veinlet
 export function minorVein(x, y) {
   const J = jitterTable();
   const px = (x + GX0) / AREOLE, py = (y + GY0) / AREOLE;
@@ -333,14 +357,38 @@ export function minorVein(x, y) {
     const l = sqrt(el), d = (0.5 * (mrx + rx) * ex + 0.5 * (mry + ry) * ey) / l;
     if (d < md) { md = d; bdx = -ey / l; bdy = ex / l; }
   }
-  return { d: md * AREOLE, dx: bdx, dy: bdy };
+  const edge = md * AREOLE;
+  for (const [a, t] of freeOf(nx + mgx, ny + mgy)) {
+    const ux = cos(a), uy = sin(a), l = max(t, -mrx * ux - mry * uy), d = hypot(-mrx - ux * l, -mry - uy * l);
+    if (d < md) { md = d; bdx = ux; bdy = uy; }
+  }
+  return { d: md * AREOLE, edge, dx: bdx, dy: bdy };
+}
+// the free endings inside a box of the leaf (mm), as segments [x, y of the tip, x, y on the border]
+export function freeEndings(x0, y0, x1, y1) {
+  const J = jitterTable(), C = AREOLE, out = [];
+  const seed = (i, j) => { const k = ((j & (JIT_N - 1)) * JIT_N + (i & (JIT_N - 1))) * 2; return [(i + J[k]) * C - GX0, (j + J[k + 1]) * C - GY0]; };
+  for (let j = Math.floor((y0 + GY0) / C) - 1; j <= Math.floor((y1 + GY0) / C) + 1; j++) for (let i = Math.floor((x0 + GX0) / C) - 1; i <= Math.floor((x1 + GX0) / C) + 1; i++) {
+    const s = seed(i, j);
+    for (const [a, t] of freeOf(i, j)) {
+      const ux = cos(a), uy = sin(a);
+      let l = Infinity;
+      for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) if (b || c) {
+        const q = seed(i + c, j + b), ex = q[0] - s[0], ey = q[1] - s[1], k = ux * ex + uy * ey;
+        if (k > 1e-9) l = min(l, (ex * ex + ey * ey) / 2 / k);
+      }
+      if (l > t * C + 0.01) out.push([s[0] + ux * t * C, s[1] + uy * t * C, s[0] + ux * l, s[1] + uy * l]);
+    }
+  }
+  return out;
 }
 // the same in GLSL (uniform sampler2D uJit: RG32F, JIT_N x JIT_N)
 export const VEIN_GLSL = `
 uniform highp sampler2D uJit;
 vec2 jitAt(ivec2 c) { return texelFetch(uJit, ivec2(c.x & ${JIT_N - 1}, c.y & ${JIT_N - 1}), 0).rg; }
-// distance (mm) from leaf point p to the nearest border of the areole network
-float minorVein(vec2 p) {
+// distance (mm) from leaf point p to the nearest veinlet (x: a border of the areole or a free ending) and to
+// the border alone (y)
+vec2 minorVeins(vec2 p) {
   vec2 q = (p + vec2(${GX0}.0, ${GY0}.0)) / ${AREOLE};
   ivec2 n = ivec2(floor(q)); vec2 f = q - floor(q);
   float md = 8.0; vec2 mr = vec2(0.0); ivec2 mg = ivec2(0);
@@ -354,8 +402,18 @@ float minorVein(vec2 p) {
     if (dot(e, e) < 1e-5) continue;
     md = min(md, dot(0.5 * (mr + r), normalize(e)));
   }
-  return md * ${AREOLE};
+  float bd = md;
+  vec2 q2 = (jitAt(n + mg + ivec2(${FREE_I}, ${FREE_J})) - 0.12) / 0.76;
+  float a = q2.x * 6.2831853, t = 0.04 + 0.12 * q2.y;
+  for (int k = 0; k < 2; k++) {
+    if (q2.y < (k == 0 ? ${FREE_0.toFixed(2)} : ${FREE_2.toFixed(2)})) break;
+    vec2 u = vec2(cos(a), sin(a));
+    md = min(md, length(mr + u * max(t, -dot(mr, u))));
+    a += 2.3 + (q2.y - ${FREE_2.toFixed(2)}) * 8.9;
+  }
+  return vec2(md, bd) * ${AREOLE};
 }
+float minorVein(vec2 p) { return minorVeins(p).x; }
 `;
 
 // smooth noise in leaf coordinates, and the patches of greening: the surface and the section share them
@@ -395,7 +453,7 @@ export function partAt(x, y) {
   if (abs(y) < midribHalf(x) * 0.8) return { part: 'midrib' };
   for (const g of M.glandIndex.inBox(x - 0.2, y - 0.2, x + 0.2, y + 0.2)) if (hypot(g.x - x, g.y - y) < g.r + 0.03) return { part: 'gland', gland: g };
   const n = M.segIndex.nearest(x, y, 0.4, 3);
-  if (n && n.d < max(0.12, n.r * 2.2)) return { part: ['midrib', 'secondary', 'secondary2', 'tertiary'][n.order] };
+  if (n && n.d < max(0.12, n.r * 2.2)) return { part: n.kind };
   if (abs(y) > w - 0.4) return { part: 'margin' };
   return { part: 'lamina' };
 }

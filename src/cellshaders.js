@@ -2,7 +2,7 @@
 // from two attributes carried by every merged mesh: aU (surface coordinates in µm, or in the local
 // frame of a cut organelle) and aS (seed, and a second number that depends on the material).
 import * as THREE from 'three';
-import { LINING, SHEATH } from './gland.js';
+import { LINING, SHEATH, GLAND_CELL } from './leafmodel.js';
 import { STARCH, PORE, SICK } from './day.js';
 
 const COMMON = `
@@ -53,6 +53,28 @@ vec3 plastidLayer(vec2 u, float sd, float n, vec3 gap){
   gr *= 1.0 - 0.35 * granaSpots(vec2(u.x * 4.6, u.y), sd, px);
   return mix(gap, gr, pl);
 }`;
+
+// the wall of an oil gland, d µm in from its outer edge: a sheath of tabular thick-walled cells, then flattened
+// secretory cells with more vacuole (paler) towards the cavity, whose edge (ed) is uneven. The layers are those of
+// leafmodel.js; aU = µm from the centre, aS = (seed, radius of the section)
+const GLAND_WALL = `
+vec3 glandWall(float d, out float ed){
+  const float SH = ${SHEATH.toFixed(1)}, CW = ${GLAND_CELL.toFixed(1)};
+  float a = atan(vU.y, vU.x) / 6.2831853 + 0.5, n = floor(6.2831853 * vS.y / 17.0);
+  ed = ${LINING.toFixed(1)} + 0.9 * sin(a * 6.2831853 * n) + 0.8 * vn(vec2(a * 60.0, 3.0));
+  if (d < SH) {                                               // sheath: thick walls, a few small chloroplasts
+    float k = d / CW, lay = floor(k), m = floor(n * 1.15); vec4 w = cells(vec2(a * m + lay * 0.5, k), vS.x + 4.0, m, 0.5);
+    vec3 cy = vec3(0.40, 0.50, 0.23) * (0.88 + 0.24 * h2(w.zw + 3.0));
+    cy = mix(cy, vec3(0.13, 0.30, 0.07), (1.0 - smoothstep(0.11, 0.17, w.y)) * step(0.4, h2(w.zw + 6.0)));
+    return mix(vec3(0.66, 0.70, 0.47), cy, smoothstep(0.07, 0.20, w.x));
+  }
+  float k = (d - SH) / CW, lay = floor(k); vec4 w = cells(vec2(a * n + lay * 0.5, k), vS.x, n, 0.55);
+  vec3 cy = mix(vec3(0.52, 0.53, 0.25), vec3(0.74, 0.70, 0.38), clamp(lay / 2.0, 0.0, 1.0)) * (0.9 + 0.2 * h2(w.zw + 2.0));
+  cy = mix(cy, vec3(0.40, 0.35, 0.40), (1.0 - smoothstep(0.10, 0.16, w.y)) * step(0.35, h2(w.zw + 9.0)));       // nucleus
+  cy = mix(cy, vec3(0.90, 0.72, 0.22), step(0.80, vn(vU * 1.7)) * 0.7);                                         // oil bodies
+  return mix(vec3(0.30, 0.34, 0.14), cy, smoothstep(0.015, 0.09, w.x));
+}
+`;
 
 const PAINT = {
   // a whole cell of the mesophyll from outside: the wall is colourless, the plastids pressed against it
@@ -221,40 +243,20 @@ void paint(inout vec4 c){
   vec3 col = mix(vec3(0.47, 0.54, 0.31), plastidLayer(vU, vS.x, vS.y, vec3(0.47, 0.54, 0.31)), step(0.55, h2(floor(vU) + vS.x)) * 0.5);
   c.rgb = col * mix(0.4, 1.0, exp(-dep / 30.0));
 }`,
-  // oil cavity cut open: epithelium of several layers of flattened cells around the oil;
-  // aU = µm from the centre, aS = (seed, radius of the section)
-  gland: `
+  // oil cavity cut open: its wall (above) around the oil
+  gland: GLAND_WALL + `
 void paint(inout vec4 c){
-  float r = length(vU), a = atan(vU.y, vU.x) / 6.2831853 + 0.5, d = vS.y - r;
-  float n = floor(6.2831853 * vS.y / 13.0);
-  vec4 w = cells(vec2(a * n, d / 3.4), vS.x, n, 0.5);
-  vec3 ep = mix(vec3(0.62, 0.62, 0.36), vec3(0.50, 0.55, 0.28), h2(w.zw + 2.0)) * (0.65 + 0.35 * smoothstep(0.02, 0.10, w.x));
+  float d = vS.y - length(vU), ed; vec3 ep = glandWall(d, ed);
   vec3 oil = mix(vec3(0.74, 0.60, 0.14), vec3(0.86, 0.75, 0.28), smoothstep(0.0, 1.0, length(vU / vS.y - vec2(-0.25, 0.2))));
-  float ed = 13.0 + 1.4 * sin(a * 6.2831853 * floor(n * 0.5)) ;
   c.rgb = mix(ep, oil, smoothstep(ed - 0.7, ed + 0.7, d));
   c.rgb *= 1.0 - 0.45 * (1.0 - smoothstep(0.0, 1.0, abs(d - ed)));
 }`,
-  // the rim of an opened gland: a sheath of tabular thick-walled cells, five layers of flattened
-  // secretory cells with more vacuole (paler) towards the cavity, whose edge is uneven
-  glandopen: `
+  // the rim of an opened gland: the wall alone, the cavity is a bowl (gland.js)
+  glandopen: GLAND_WALL + `
 void paint(inout vec4 c){
-  float r = length(vU), a = atan(vU.y, vU.x) / 6.2831853 + 0.5, d = vS.y - r, n = floor(6.2831853 * vS.y / 17.0);
-  float ed = ${LINING.toFixed(1)} + 0.9 * sin(a * 6.2831853 * n) + 0.8 * vn(vec2(a * 60.0, 3.0));
+  float d = vS.y - length(vU), ed; vec3 w = glandWall(d, ed);
   if (d > ed) discard;
-  const float SH = ${SHEATH.toFixed(1)};
-  if (d < SH) {                                               // sheath: thick walls, a few small chloroplasts
-    float k = d / (SH / 4.0), lay = floor(k), m = floor(n * 1.15); vec4 w = cells(vec2(a * m + lay * 0.5, k), vS.x + 4.0, m, 0.5);
-    vec3 cy = vec3(0.40, 0.50, 0.23) * (0.88 + 0.24 * h2(w.zw + 3.0));
-    cy = mix(cy, vec3(0.13, 0.30, 0.07), (1.0 - smoothstep(0.11, 0.17, w.y)) * step(0.4, h2(w.zw + 6.0)));
-    c.rgb = mix(vec3(0.66, 0.70, 0.47), cy, smoothstep(0.07, 0.20, w.x));
-  } else {
-    float k = (d - SH) / ((${LINING.toFixed(1)} - SH) / 4.0), lay = floor(k); vec4 w = cells(vec2(a * n + lay * 0.5, k), vS.x, n, 0.55);
-    vec3 cy = mix(vec3(0.52, 0.53, 0.25), vec3(0.74, 0.70, 0.38), clamp(lay / 3.0, 0.0, 1.0)) * (0.9 + 0.2 * h2(w.zw + 2.0));
-    cy = mix(cy, vec3(0.40, 0.35, 0.40), (1.0 - smoothstep(0.10, 0.16, w.y)) * step(0.35, h2(w.zw + 9.0)));       // nucleus
-    cy = mix(cy, vec3(0.90, 0.72, 0.22), step(0.80, vn(vU * 1.7)) * 0.7);                                         // oil bodies
-    c.rgb = mix(vec3(0.30, 0.34, 0.14), cy, smoothstep(0.015, 0.09, w.x));
-  }
-  c.rgb *= 1.0 - 0.4 * smoothstep(ed - 1.0, ed, d);
+  c.rgb = w * (1.0 - 0.4 * smoothstep(ed - 1.0, ed, d));
 }`,
 };
 

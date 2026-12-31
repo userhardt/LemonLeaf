@@ -2,11 +2,9 @@
 // secretory cells that bulge into it, with the oil that stays in it. The rim (sheath and layers of
 // epithelium) is painted on the cut plane (cellshaders.js, 'glandopen').
 import * as THREE from 'three';
-import { leafModel, minorVein, halfWidth, midribHalf, LB, MINOR_R } from './leafmodel.js';
+import { leafModel, minorVein, halfWidth, midribHalf, LB, MINOR_R, LINING } from './leafmodel.js';
 
 const { hypot, abs, min, max, sin, cos, sqrt, acos, PI } = Math;
-// 3 to 5 layers of epithelium and as many of sheath (Citrus; Turner and Lange 2015): four and four, µm
-export const LINING = 17, SHEATH = 8.4;
 
 // the gland to open: the nearest to x, y with no vein across it
 export function glandSite(x, y) {

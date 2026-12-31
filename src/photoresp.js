@@ -7,7 +7,7 @@ export const PHOTORESP = trAll([
   { at: 0, title: '1. Cloroplasto: O₂ no lugar do CO₂', text: 'A RuBisCO também aceita oxigênio. Cada RuBP (5 carbonos) dá então só um 3-fosfoglicerato (3 carbonos), que segue no ciclo de Calvin, e um 2-fosfoglicolato (2 carbonos), que ali não serve para nada.' },
   { at: 0.28, title: '2. Peroxissomo: glicolato vira glicina', text: 'Sem o fosfato, o glicolato passa ao peroxissomo. Lá é oxidado a glioxilato; a água oxigenada que sobra é destruída pela catalase. Com um grupo amino, o glioxilato vira glicina.' },
   { at: 0.52, title: '3. Mitocôndria: aqui se perde o CO₂', text: 'Duas glicinas (2 + 2 carbonos) formam uma serina (3 carbonos). O quarto carbono sai como CO₂. Sai também amônia, que o cloroplasto recupera gastando energia.' },
-  { at: 0.76, title: '4. A volta', text: 'No peroxissomo a serina vira glicerato, que entra no cloroplasto e, com um ATP, se torna 3-fosfoglicerato. Três em cada quatro carbonos desviados foram salvos.' },
+  { at: 0.76, title: '4. A volta', text: 'No peroxissomo a serina vira hidroxipiruvato e este, com um NADH, glicerato, que entra no cloroplasto e, com um ATP, se torna 3-fosfoglicerato. Três em cada quatro carbonos desviados foram salvos.' },
 ]);
 
 // the diverted carbons: [turn, x, y]

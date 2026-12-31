@@ -7,8 +7,8 @@ inteira (~9 cm) até os complexos de proteína da membrana do tilacoide (~10 nm)
 grandeza. A visita começa na folha presa ao ramo, com o pecíolo alado, as nervuras e as glândulas de
 óleo (os pontos translúcidos que se veem contra a luz). Sempre olhando a folha de cima, o zoom
 desce pela epiderme, abre uma janela redonda na lâmina, mostra os tecidos cortados em degraus (corte
-paradérmico), entra numa célula aberta do parênquima paliçádico com suas organelas, mergulha num
-cloroplasto e termina na membrana de um tilacoide, onde a fase luminosa da fotossíntese é animada
+paradérmico), entra na célula que estiver sob o cursor, com suas organelas (uma coluna do paliçádico ou
+uma célula do lacunoso), mergulha num cloroplasto e termina na membrana de um tilacoide, onde a fase luminosa da fotossíntese é animada
 passo a passo, como o disparo do potencial de ação no Brain Zoom. A hora do dia pode ser mudada em qualquer
 nível, e uma nervura aberta mostra a água chegando pelo xilema e o açúcar saindo pelo floema. Também dá para virar a folha
 e descer pela face de baixo até um estômato, e abrir uma glândula de óleo.
@@ -64,8 +64,8 @@ continua até o fim; arrastando, ainda dá para girar.
 | Folha inteira | ~10 cm | Folha no ramo jovem (afinando, com lenticelas e pontas cortadas), com espinho axilar curvo, gema axilar com escamas, pecíolo alado com pulvino na base e articulação contínua com a lâmina |
 | Lâmina — nervuras e glândulas | 0,6–3 cm | Nervura central, ~11 pares de secundárias com alças junto à margem, terciárias, rede de nervuras menores, glândulas de óleo, margem quase inteira, estômatos e células da epiderme |
 | Superfície — epiderme | 1–6 mm | A face superior vista de cima: células poligonais da epiderme (sem estômatos: a folha é hipoestomática), glândulas logo abaixo, nervuras menores quase invisíveis |
-| Mesofilo — tecidos | 0,1–1 mm | Uma janela redonda se abre na lâmina sobre um bloco de 0,42 × 0,42 mm de tecido em 3D, cortado paralelamente à superfície em quatro degraus cada vez mais fundos: epiderme adaxial (e, através dela, os cristais de oxalato de cálcio dos idioblastos logo abaixo), paliçádico, lacunoso com os espaços de ar e epiderme abaxial vista por dentro, com os estômatos. Nervuras e glândulas aparecem onde a folha as tem |
-| Célula do paliçádico | 20–180 µm | Células abertas pelo corte, vistas por dentro: parede com lamela média, camada fina de citoplasma, cloroplastos em placa curva colados à parede (no corte: grana, amido, plastoglóbulos), núcleo com nucléolo, vacúolo com gotas de fenólicos. Na célula em foco, também mitocôndrias, peroxissomos, pilhas de Golgi e retículo endoplasmático, em movimento, e o CO₂ e o O₂ trocados com o espaço de ar |
+| Mesofilo — tecidos | 0,1–1 mm | Uma janela redonda se abre na lâmina sobre um bloco de 0,42 × 0,42 mm de tecido em 3D, cortado paralelamente à superfície em quatro degraus cada vez mais fundos: epiderme adaxial (e, através dela, os cristais de oxalato de cálcio dos idioblastos logo abaixo), paliçádico, lacunoso com os espaços de ar e epiderme abaxial vista por dentro, com os estômatos e os idioblastos menores. Nervuras e glândulas aparecem onde a folha as tem |
+| Célula do paliçádico (ou do lacunoso, ou as células-guarda) | 20–180 µm | Células abertas pelo corte, vistas por dentro: parede com lamela média, camada fina de citoplasma, cloroplastos em placa curva colados à parede (no corte: grana, amido, plastoglóbulos), núcleo com nucléolo, vacúolo com gotas de fenólicos. Na célula em foco, também mitocôndrias, peroxissomos, pilhas de Golgi e retículo endoplasmático, em movimento, e o CO₂ e o O₂ trocados com o espaço de ar. Num estômato, as duas células-guarda abertas a meia altura, com os cloroplastos pequenos, o núcleo e a parede mais grossa do lado do poro |
 | Cloroplasto | 1–20 µm | Envelope duplo, grana irregulares de 4 a 27 tilacoides, lamelas do estroma em hélice em volta deles e em lençóis perfurados entre eles, grãos de amido, plastoglóbulos presos às bordas dos tilacoides, RuBisCO, ribossomos e DNA. Em volta, o citoplasma com retículo endoplasmático e mitocôndrias (posição e forma ilustrativas) e os outros cloroplastos da mesma célula, no lugar em que estão nela |
 | Tilacoide — fotossíntese | 35 nm–1 µm | O tilacoide do topo de um granum, visto de cima: por uma janela aberta na membrana de cima aparecem o lúmen e a membrana de baixo com o PSII, as antenas LHCII, a plastoquinona e o citocromo b₆f; em volta, na membrana de cima, o PSI com a ferredoxina e a FNR, a ATP sintase girando e a RuBisCO no estroma |
 
@@ -105,8 +105,8 @@ fica forte e voltam ao fundo com luz fraca e à noite.
 
 **Ver a face de baixo** (controles da folha, ou a busca) vira a folha. Dali o zoom desce pela epiderme abaxial, com
 células alongadas e os estômatos entre elas, até um estômato visto de fora: as duas células-guarda, o rebordo de
-cutina e o poro, que abre e fecha com a hora do dia. Por esse lado o zoom termina na superfície; **Ver por dentro
-da folha** leva ao mesmo tipo de estômato visto do mesofilo.
+cutina e o poro, que abre e fecha com a hora do dia. Por esse lado o zoom termina na superfície. **Ver por dentro
+da folha** leva, no mesmo ponto da lâmina, a um estômato visto do mesofilo, e **Abrir as células-guarda** entra nele.
 
 ### A glândula aberta
 
@@ -152,7 +152,10 @@ ciclo começa a cada 16 s, mas só de dia. Com a preferência "reduzir movimento
 
 ## Controles
 
-- **Roda do mouse / pinça**: zoom em direção ao cursor. **Arrastar**: girar. **Botão direito ou
+- **Roda do mouse / pinça**: zoom em direção ao cursor, da folha até a célula. No bloco de tecido ele entra na célula que
+  estiver sob o cursor: uma coluna do paliçádico, uma célula do lacunoso ou as duas células-guarda de um estômato. Sobre a
+  epiderme, que não tem cloroplastos, ou fora da janela, entra na célula aberta mais próxima, ou na do meio do bloco. Do
+  paliçádico e do lacunoso o mergulho segue até um cloroplasto; nas células-guarda ele termina. **Arrastar**: girar. **Botão direito ou
   Shift + arrastar**: mover. **Duplo clique**: aproximar. **Setas, + e −**: girar e aproximar.
 - **Clique** numa parte da folha ou numa célula do bloco 3D para ver o que é. Na lâmina, o botão
   **Mergulhar neste ponto** desce até o tecido naquele lugar.
@@ -166,13 +169,15 @@ ciclo começa a cada 16 s, mas só de dia. Com a preferência "reduzir movimento
 - **Corte**: plano transversal ou longitudinal que atravessa a folha inteira, com os tecidos na face.
   Com o cursor na face cortada, o zoom entra nela, de frente, até um campo de ~50 µm, com as células; arrastar com o botão
   direito anda ao longo do corte, e o controle deslizante leva a vista junto. Fora da face, o zoom entra pela superfície.
-  Ligado de perto, o corte leva a vista até ele. Os botões de nível continuam indo ao tecido em 3D.
+  Ligado de perto, o corte leva a vista até ele. Os botões de nível continuam indo ao tecido em 3D, e o botão do painel abre
+  em 3D uma célula do tecido que está no centro da vista, no mesmo ponto da folha.
 - **Busca**: partes da folha, tecidos e moléculas, sem precisar de acento.
 - **Viagem guiada**, **⌂** (voltar à folha) e **Copiar link** (link que reabre a mesma vista, até o
   mesmo cloroplasto).
 
 - **English / Português**: troca o idioma da página sem perder a vista. `?lang=en` no endereço abre direto em inglês;
   a escolha fica guardada no navegador.
+- **Privacidade**: a página publicada conta as visitas com o Cloudflare Web Analytics, sem cookies.
 
 ## Testes
 
@@ -181,7 +186,7 @@ por software. Eles conferem o carregamento da folha, a viagem guiada até o tila
 contínuo pela roda (também com a roda girada rápido: a vista tem de chegar à membrana olhando de
 cima, sem ficar parada no estroma vazio), os botões de nível, a busca sem acento, o link da vista (volta ao mesmo
 cloroplasto), a preferência "reduzir movimento", a versão em inglês (nenhum texto sem tradução), o foco da janela "Dados e fontes", o ciclo do dia (com os cloroplastos que mudam de lugar), a
-nervura aberta, a folha com greening (também no corte), o zoom até as células nas faces dos cortes transversal e longitudinal, o contorno redondo da nervura central, a face de baixo, a glândula aberta, a conta dos carbonos dos dois esquemas, o toque duplo, a pinça e o layout de celular, em pé e deitado. Qualquer erro de script ou mensagem de erro no console reprova o teste. A viagem e os voos
+nervura aberta, a folha com greening (também no corte), o zoom até as células nas faces dos cortes transversal e longitudinal, a vista parada que não escorrega no corte, o contorno redondo da nervura central, a face de baixo, a glândula aberta, a conta dos carbonos dos dois esquemas, os nomes das nervuras, as medidas que têm de ser iguais no corte e no bloco 3D, a conta de prótons da animação, as etapas do tilacoide dentro da tela, o ponto que fica sob o cursor durante o zoom, a célula em que ele entra (paliçádico, lacunoso, estômato), a passagem do corte e da face de baixo para o bloco em 3D, o toque duplo, a pinça e o layout de celular, em pé e deitado. Qualquer erro de script ou mensagem de erro no console reprova o teste. A viagem e os voos
 usam o modo de simulação do aplicativo (`?debug&sim=tour`, `?debug&sim=level&to=6`,
 `?debug&sim=zoom`): a lógica real de cada quadro roda a 60 passos por segundo sem desenhar.
 
@@ -208,303 +213,130 @@ português. Ao mudar um texto, mude também a chave e a tradução lá.
 
 ## Precisão
 
-O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que é aproximação:
+O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que é aproximação. O caminho até cada valor, com
+as correções feitas, está em [HISTORICO.md](HISTORICO.md).
 
-- **Forma e tamanho da folha.** Lâmina elíptica-lanceolada de 8,85 × 4,25 cm, com a maior largura um
-  pouco abaixo do meio, base cuneada, ápice atenuado, margem inteira a levemente crenulada e um pouco
-  enrolada para baixo, lâmina dobrada em V raso ao longo da nervura central e pecíolo de 13 mm estreitamente
-  alado. Agora isso vem de **medida com régua, em limão-cravo**: duas folhas do pé que o projeto acompanha —
-  um pé **identificado como limão-cravo pelo fruto** — deram lâminas de **95 × 45 mm e 82 × 40 mm**
-  (razões 2,11 e 2,05). O modelo usa a média das duas, 88,5 × 42,5 mm (razão 2,08). É a primeira vez que o
-  tamanho da lâmina vem de uma medida na própria espécie do projeto, e não de literatura sobre outra planta.
-  São só duas folhas de um pé, medidas pelo dono do projeto; folhas de citros variam muito. Antes o modelo usava
-  8,6 × 4,5 cm (razão 1,91), largo demais.
-  Uma foto das mesmas duas folhas, medida contando os pixels verdes, concorda: razões de 2,00 e 2,05 cortando a
-  lâmina a 20% da largura máxima, e 2,08 e 2,16 cortando a 10%. A foto também mostra que os 95 e 82 mm são só da
-  lâmina: pela escala das larguras medidas, a lâmina dá 93,7 e 86,5 mm na foto, e com o pecíolo daria 112 e 99 mm.
-  O ponto mais largo ficou a 0,53 e 0,47 do comprimento a partir da base; o modelo usa 0,476.
-  **Correção de fonte:** as versões anteriores diziam que a lâmina de 89,6 × 53,3 mm fora medida em limão-cravo
-  num estudo de Punjab. Está errado. Esses valores são de genótipos de **lima ácida** (*Citrus aurantifolia*) do
-  noroeste da Índia (Kumari et al. 2021), onde a maior média de comprimento, 89,60 mm, é da JMU-Chet46 e a maior
-  média de largura, 53,26 mm, é da JMU-Godd55 — ou seja, de plantas diferentes, e de outra espécie. Naquele estudo a
-  razão comprimento/largura vai de 1,33 a 2,83 entre genótipos. Existe um estudo separado de cepas de limão-cravo,
-  mas não foi possível abri-lo (o site recusa o acesso) e a tabela de folha dele é qualitativa.
-  Folhas reais variam muito com a idade, a posição no ramo e o clone.
+- **Forma e tamanho da folha.** Lâmina elíptica-lanceolada de 8,85 × 4,25 cm, com a maior largura um pouco abaixo do
+  meio, base cuneada, ápice atenuado, margem inteira a levemente crenulada e um pouco enrolada para baixo, lâmina
+  dobrada em V raso ao longo da nervura central e pecíolo de 13 mm estreitamente alado. O tamanho vem de **medida
+  com régua, em limão-cravo**: duas folhas do pé que o projeto acompanha — um pé **identificado como limão-cravo
+  pelo fruto** — deram lâminas de **95 × 45 mm e 82 × 40 mm** (razões 2,11 e 2,05). O modelo usa a média das duas,
+  88,5 × 42,5 mm (razão 2,08). São só duas folhas de um pé, medidas pelo dono do projeto; folhas de citros variam
+  muito. Uma foto das mesmas duas folhas, medida contando os pixels verdes, concorda: razões de 2,00 e 2,05 cortando
+  a lâmina a 20% da largura máxima, e 2,08 e 2,16 cortando a 10%. A foto também mostra que os 95 e 82 mm são só da
+  lâmina: pela escala das larguras medidas, a lâmina dá 93,7 e 86,5 mm na foto, e com o pecíolo daria 112 e 99 mm. O
+  ponto mais largo ficou a 0,53 e 0,47 do comprimento a partir da base; o modelo usa 0,476. Para comparação, em
+  genótipos de lima ácida (*Citrus aurantifolia*) a razão comprimento/largura vai de 1,33 a 2,83 (Kumari et al.
+  2021). Folhas reais variam muito com a idade, a posição no ramo e o clone.
 - **Nervação.** Padrão broquidódromo, típico de *Citrus*: secundárias que se ligam em alças perto da
-  margem, intersecundárias, terciárias e aréolas de ~0,25 mm com terminações livres. O número de
-  pares (~11) e o desenho de cada nervura são gerados por regras, não copiados de uma folha.
-- **Tamanho das aréolas: agora vem de medida em folha de limoeiro.** O tamanho das aréolas deixou de ser uma
-  descrição ("~0,4 mm") e passou a sair do **número de aréolas** (*vein-islet number*), uma medida clássica de
-  farmacognosia: quantas malhas fechadas de nervura cabem em 1 mm² de lâmina, contadas entre a nervura central e a
-  margem. Em *Citrus limon* foram contadas **16,0 no ápice, 17,3 no meio e 17,0 na base** (Gupta e Singh 2019).
-  Em outras espécies de *Citrus* os valores são da mesma ordem: laranjeira 'Jaffa' 10,0–**13,5**–16,5 e toranjeira
-  'Redblush' 8,0–**9,5**–14,0 (Sohi e Shri 2018, tabela lida no PDF), e pomelo ~9,5–10,3 (visto só em resumo de busca). O modelo usava
-  aréolas de 0,42 mm, isto é **5,7 por mm² — abaixo de todas as espécies medidas**. Passou a 0,25 mm, ou seja
-  **16 por mm²**, o valor do limoeiro. **Cuidado com a fonte do limoeiro:** o mesmo artigo traz uma tabela de
-  estômatos que não se sustenta — dá 606–711 por mm² na face de **cima** e ~290 na de baixo, contra o próprio texto
-  dele ("upper epidermis devoid of stomata") e contra o fato, bem estabelecido, de a folha de *Citrus* ser
-  hipoestomática; também diz estômatos paracíticos, onde as outras fontes dizem anomocíticos. Nada de estômatos foi
-  tirado dele. **Confirmado depois (rodada 26) em folha de limão:** um estudo anatômico feito em folhas frescas de
-  *Citrus limon* descreve a folha como dorsiventral, a lâmina como hipoestomática e o aparelho estomático como
-  **anomocítico** (Cheryatova e Makhova 2021; só o resumo pôde ser lido). **Essa conclusão foi desfeita na rodada 29,
-  e deixo a história à vista:** eu havia escrito que o paracítico do Gupta e Singh era o ponto fora da curva. Não é.
-  Ogundare e Saheed (2012), em folhas **frescas** de *Citrus limon*, descrevem os estômatos da face de baixo como
-  *"abundant, largely paracytic, circular or elliptic in shape"*. Ficam então **duas fontes em limão dizendo
-  paracítico contra uma dizendo anomocítico** — e a que diz anomocítico é justamente a única que não pude ler além
-  do resumo. O ponto está **em aberto**, não resolvido, e o texto do painel do estômato foi corrigido para dizer
-  isso em vez de afirmar o anomocítico. O desenho das células-guarda não foi mexido: mudar a anatomia desenhada por
-  causa de um ponto em disputa seria trocar um palpite por outro. O número de aréolas é outra medida, e cai dentro do que as outras espécies mostram, por isso foi usado.
-- **Densidade de nervuras.** Medida no próprio modelo (somando as poligonais das nervuras e a rede de
-  veinlets, sobre os 2.482 mm² de lâmina): **7,9 mm de nervura por mm² de folha**, sem contar a nervura
-  central — ao todo uns 20 m de nervura numa folha. Desse total, **91% vem das nervuras miúdas que fecham as
-  aréolas**, o que bate com a regra geral de que as nervuras menores respondem por mais de 80% do comprimento
-  total em angiospermas (Sack e Scoffoni 2013). A distância média de um ponto da lâmina à nervura mais próxima
-  é de 0,04 mm, e 98,5% da lâmina fica a menos de 0,2 mm de alguma nervura. As exceções são duas faixas finas
-  onde o modelo não desenha veinlets: sobre a nervura central e os 0,12 mm mais externos da margem; na base
-  estreita da folha, essa faixa da margem chega a ficar a 4 mm de qualquer nervura. Numa folha real haveria
-  nervuras ali.
-  **Como esse número foi parar aqui.** Ele não foi escolhido: é consequência do tamanho das aréolas, que veio da
-  contagem em folha de limoeiro (item acima). Antes de essa contagem ser achada, o modelo dava 5,0 mm/mm², e isso
-  já parecia baixo: é exatamente o limiar que a revisão de Sack e Scoffoni usa para separar as angiospermas de
-  densidade alta (> 5 mm/mm²), e Sack et al. (2014) situam a angiosperma típica entre 7 e 10. Com as aréolas
-  corrigidas, o modelo caiu dentro dessa faixa sem que ninguém mirasse nela — duas medidas independentes
-  (número de aréolas e densidade de nervura) passaram a concordar.
-  **O que continua faltando:** nenhum valor de densidade de nervuras medido em *Citrus* foi encontrado com o
-  número publicado. Hernandez-Santana et al. (2023) mediram limoeiro, laranjeira e toranjeira, mas os valores por
-  espécie aparecem só num gráfico de caixas; o texto dá apenas o da amendoeira (11,51 mm/mm²), maior que o das
-  demais. Então os 7,9 mm/mm² descrevem o desenho, e o que os sustenta é a contagem de aréolas, não uma medida
-  direta de densidade.
+  margem, intersecundárias, terciárias e aréolas de ~0,25 mm com terminações livres: ~16,5 por mm², cerca de
+  uma por aréola (em folha de limoeiro foram contadas 16 a 19; Gupta e Singh 2019). O comprimento delas, ~0,11 mm em
+  média, é estimativa. O número de pares (~11) e o desenho de cada nervura são gerados por regras, não copiados de uma folha.
+- **Tamanho das aréolas.** Sai do **número de aréolas** (*vein-islet number*), medida clássica de farmacognosia:
+  quantas malhas fechadas de nervura cabem em 1 mm² de lâmina, contadas entre a nervura central e a margem. Em
+  *Citrus limon* foram contadas 16,0 no ápice, 17,3 no meio e 17,0 na base (Gupta e Singh 2019); em laranjeira
+  'Jaffa', 10,0–13,5–16,5, e em toranjeira 'Redblush', 8,0–9,5–14,0 (Sohi e Shri 2018, tabela lida no PDF). O modelo
+  usa aréolas de 0,25 mm, ou 16 por mm². A tabela de estômatos de Gupta e Singh não se sustenta (mais estômatos na
+  face de cima que na de baixo, contra o próprio texto deles), e nada de estômatos foi tirado dela.
+- **Tipo de estômato: em aberto.** Em folhas frescas de *Citrus limon*, Ogundare e Saheed (2012) descrevem os
+  estômatos da face de baixo como *"abundant, largely paracytic, circular or elliptic in shape"*, e Gupta e Singh
+  (2019) também os dizem paracíticos; Cheryatova e Makhova (2021, só o resumo) os dizem anomocíticos. O desenho não
+  mostra células anexas distintas, e o painel do estômato conta que as fontes não concordam.
+- **Densidade de nervuras.** Medida no próprio modelo (somando as poligonais das nervuras e a rede de veinlets,
+  sobre os 2.482 mm² de lâmina): **9,8 mm de nervura por mm² de folha**, sem contar a nervura central — ao todo uns
+  24,5 m de nervura numa folha (sem as terminações livres seriam 8,0 mm/mm² e uns 20 m). Desse total, **93% vem das
+  nervuras miúdas que fecham as aréolas ou terminam dentro delas**, o que bate com a regra geral de que as nervuras
+  menores respondem por mais de 80% do comprimento total em angiospermas (Sack e Scoffoni 2013). A distância média
+  de um ponto da lâmina à nervura mais próxima é de 0,04 mm, e 98,4% da lâmina fica a menos de 0,2 mm de alguma
+  nervura. As exceções são duas faixas finas onde o modelo não desenha veinlets: sobre a nervura central e os 0,12
+  mm mais externos da margem; na base estreita da folha, essa faixa da margem chega a ficar a 4 mm de qualquer
+  nervura. Numa folha real haveria nervuras ali. O número não foi escolhido: resulta do tamanho das aréolas e das
+  terminações livres. A angiosperma típica fica entre 7 e 10 mm/mm² (Sack et al. 2014). Nenhum valor medido em
+  *Citrus* foi encontrado com o número publicado: Hernandez-Santana et al. (2023) mediram limoeiro, laranjeira e
+  toranjeira, mas mostram os valores por espécie só num gráfico de caixas.
 - **Nervura central e pecíolo.** A nervura central tem ~1 mm de largura no meio da lâmina e o pecíolo ~1,45 mm, como
   medido em limão-cravo diploide (1,02 e 1,47 mm; Allario et al. 2011). O afinamento da base à ponta é estimado.
-- **As células da epiderme de baixo eram pequenas demais, e quem mostrou isso foi o índice estomático (rodada 29).**
-  Ogundare e Saheed (2012) mediram, em folhas **frescas** de *Citrus limon*, um **índice estomático de 11,2 % a 23,7 %**
-  — a proporção entre estômatos e o total de estômatos mais células epidérmicas, que é uma razão, e por isso não
-  depende de ampliação nem de calibração. O modelo dava **7,0 %**: com a grade de 12,5 µm, 6.400 células por mm²,
-  menos os ~16,5 % descartados junto aos estômatos, dão 5.343 células contra 400,6 estômatos. Fora da faixa.
-  **O que estava errado era o tamanho das células, não o número de estômatos:** os 400 por mm² são medida em
-  limão-cravo, a própria espécie modelada, e puxá-los para 674 só para fechar a conta seria contrariar a medida
-  mais direta que o projeto tem. A grade passou de 12,5 para **16,5 µm**, a menor correção que põe o modelo dentro
-  da faixa: 3.066 células por mm² e **índice de 11,6 %**. A mudança bate, de forma independente, com as células que
-  o mesmo artigo mediu na face de baixo (13,8–44,9 × 6,9–13,8 µm): 272 µm² por célula. **De quebra, a face de cima
-  foi conferida e não precisou de nada:** a grade dela já era de 16 µm, ou 256 µm², e as células medidas em cima
-  dão 17,3–31,1 × 6,9–13,8 µm. O texto do painel da epiderme abaxial dizia "células menores": foi corrigido, porque
-  a medida mostra que elas não são menores que as de cima, são mais variáveis.
-- **A cor das duas faces, conferida contra descrições de cultivar de limoeiro (rodada 29).** As descrições de
-  cultivar registram a cor da folha em códigos da carta RHS, que são lascas de cor padronizadas. Duas patentes de
-  limoeiro, independentes, dão quase a mesma coisa. A do 'Glueck' (*Citrus limon*): *"Dark green blades (RHS 137A) are
-  found on the upper surface and light green blades (RHS 146C) are found on the underside"*. A da PP36742:
-  *"Color: Upper surface (adaxial): RHS N 137B (Green Group). Lower surface (abaxial): RHS 143C (Green Group)"*.
-  **O modelo não foi ajustado por elas — foi conferido contra elas, e passou.** Lendo os pixels renderizados da
-  lâmina (não o albedo do shader, porque a lasca RHS descreve a folha *como aparece*): a face de cima vai de
-   na ponta, menos iluminada, a  no meio, e as duas lascas de cima são  (137A) e
-   (137B) — a ponta cai entre as duas. A face de baixo dá  no meio, contra  da lasca 143C:
-  o vermelho é idêntico e o verde fica a três pontos de 255. Nada foi mudado. **Ressalva:** os valores em RGB das
-  lascas vêm de uma tabela de aproximação de domínio público, não de uma conversão oficial da RHS, e a lasca é uma
-  cor de superfície sob luz padrão, enquanto o pixel é o resultado da iluminação da cena; a comparação vale como
-  ordem de grandeza e tendência, não como colorimetria.
+- **Células da epiderme.** Em folhas frescas de *Citrus limon*, o índice estomático (a proporção de estômatos no
+  total de estômatos e células da epiderme) vai de 11,2 % a 23,7 %, e as células da face de baixo medem 13,8–44,9 ×
+  6,9–13,8 µm (Ogundare e Saheed 2012). O modelo usa células de ~271 µm² nessa face (grade hexagonal de 17,7 µm), o
+  que dá um índice de ~11,5 %. Na face de cima as células medidas têm 17,3–31,1 × 6,9–13,8 µm; a grade é de 17 µm
+  (~250 µm² por célula), a mesma no bloco 3D e no corte. No bloco, as células em volta de um estômato se encostam
+  nas células-guarda.
+- **A cor das duas faces, comparada com descrições de cultivares de limoeiro.** Duas patentes registram a cor da
+  folha em códigos da carta RHS: a 'Glueck' (*Citrus limon*), 137A em cima e 146C embaixo; a PP36742, N137B em cima
+  e 143C embaixo. O modelo não foi ajustado a esses códigos. Na página, com a vista de abertura e a cor natural, a
+  mediana dos pixels da lâmina é, da base para a ponta, RGB 52,82,46, 57,88,48 e 75,101,65 na face de cima (a ponta
+  recebe um brilho), e 89,119,54, 87,117,52 e 88,116,53 na de baixo. Não foi achada uma conversão oficial da RHS
+  para RGB, e as duas tabelas públicas encontradas discordam muito entre si: a do azaleas.org dá 37,54,29 para 137A, 84,116,36 para 143C
+  e 91,99,39 para 146C; a do mikawanoyasou.org dá 82,98,68, 136,152,69 e 138,135,74. A face de baixo do modelo fica
+  junto da 143C da primeira tabela, e a de cima, entre os dois valores da 137A. A comparação vale como ordem de
+  grandeza: uma ficha é cor de superfície sob luz padrão, e um pixel depende da iluminação da cena.
 - **Glândulas de óleo: densidade e tamanho vêm de folha de limoeiro.** Cavidades secretoras típicas de Rutaceae,
   distribuídas na lâmina a ~0,67 mm umas das outras, com **114–165 µm de diâmetro (média 139,6 µm)** — ao todo
-  **~5.000 na folha**, ou **2,0 por mm²** dos ~2.500 mm² de lâmina. Os dois números saem da descrição de uma cultivar
-  de limoeiro, 'Glueck' (*Citrus limon*), feita em **folhas diafanizadas e clarificadas** e coradas com violeta de
-  cresila: *"density 1-2/mm², diameter 139.40±25.72 μm, with larger dimensions in the recesses of the margin of the
-  blade (diameter 275.22±45.69 μm)"*. O modelo usa 2,0 por mm², **o topo da faixa**: como a fonte é a descrição de uma
-  única cultivar e o "1–2" vem sem desvio (ao contrário do diâmetro), foi escolhida a menor correção que põe o modelo
-  dentro da medida. **Antes o modelo tinha 2,94 por mm² e ~7.300 glândulas**, acima de tudo que se mediu, e o README já
-  registrava que ele estava "no lado denso"; aquele valor não tinha fonte, era escolha de desenho. O diâmetro, que
-  antes ia de 100 a 170 µm, foi centrado na média medida. Nenhuma contagem por mm² em folha de *Citrus* foi encontrada
-  em artigo revisado por pares — nem em limão-cravo. A formação das glândulas de *Citrus* depende
-  do gene LMI1, que também regula o recorte da margem da folha (Wang et al. 2024, visto em resumo);
-  o painel da glândula menciona isso.
+  **~5.000 na folha**, ou **2,0 por mm²** dos ~2.500 mm² de lâmina. Os dois números saem da descrição de uma
+  cultivar de limoeiro, 'Glueck' (*Citrus limon*), feita em **folhas diafanizadas e clarificadas** e coradas com
+  violeta de cresila: *"density 1-2/mm², diameter 139.40±25.72 μm, with larger dimensions in the recesses of the
+  margin of the blade (diameter 275.22±45.69 μm)"*. O modelo usa 2,0 por mm², **o topo da faixa**: como a fonte é a
+  descrição de uma única cultivar e o "1–2" vem sem desvio (ao contrário do diâmetro), foi escolhida a menor
+  correção que põe o modelo dentro da medida. Nenhuma contagem por mm² em folha de *Citrus* foi encontrada em artigo
+  revisado por pares — nem em limão-cravo. A formação das glândulas de *Citrus* depende do gene LMI1, que também
+  regula o recorte da margem da folha (Wang et al. 2024, visto em resumo); o painel da glândula menciona isso.
 - **Estômatos.** A folha de *Citrus* é hipoestomática (estômatos só na face inferior). A densidade
   usada (400/mm²) e o tamanho do estômato (comprimento × largura de ~290 µm²) foram medidos em limão-cravo diploide
   (400 ± 27/mm² e 290 ± 25 µm², plantas de 6 meses; Allario et al. 2011). Em outras espécies de *Citrus* a densidade vai de
   420 a 686/mm². As células
   comuns da face de baixo (~21 × 12 µm) estão na faixa medida em *C. limon* (13,8–44,9 × 6,9–13,8 µm). A abertura do poro
   (até ~4,4 µm de largura) e a disposição regular dos estômatos são aproximações.
-- **Quantos estômatos a folha tem, afinal: ~615 mil, e não 1 milhão.** Até a rodada 25 o projeto dizia "cerca de 1
-  milhão", número que saía de multiplicar 400/mm² pelos 2.482 mm² de lâmina. Está errado, porque **não há estômatos
-  sobre as nervuras**: o modelo não põe nenhum a menos de 21 µm da borda de um veinlet, nem sobre a nervura central,
-  nem na faixa da margem. Contando de verdade, sobram **1.537 mm² livres de nervura (62% da lâmina)** e **~615 mil
-  estômatos**, ou seja uma média de **~250 por mm² de folha inteira**, embora a densidade *entre* as nervuras continue
-  sendo os 400/mm² medidos. É assim que se deve ler o valor medido: contagens de densidade estomática são feitas em
-  campos de epiderme entre nervuras, não na folha toda. O erro ficou maior depois que as aréolas foram corrigidas na
-  rodada 24 (de 5,7 para 16 por mm²): as nervuras miúdas passaram a ocupar mais superfície, e o total caiu de
-  ~720 mil para ~615 mil. **Incerteza:** quanto a nervura ocupa depende da largura dos veinlets, que o modelo põe em
-  25 µm por descrição, sem medida em folha de limoeiro; se eles forem mais finos, sobra mais espaço e o total sobe.
+- **Quantos estômatos a folha tem: ~615 mil.** Não há estômatos sobre as nervuras: o modelo não põe nenhum a menos
+  de 21 µm da borda de um veinlet, nem sobre a nervura central, nem na faixa da margem. Sobram 1.537 mm² livres de
+  nervura (62% dos 2.482 mm² de lâmina), com ~615 mil estômatos: uma média de ~250 por mm² de folha inteira, embora
+  *entre* as nervuras a densidade seja a medida, 400 por mm². É assim que se lê o valor medido, porque as contagens
+  são feitas em campos de epiderme entre nervuras. No bloco 3D os estômatos ficam numa grade hexagonal de 50,9 µm,
+  que dá 401 por mm² (cada um ocupa 0,866 × o quadrado do espaçamento). **Incerteza:** quanto a nervura ocupa
+  depende da largura dos veinlets, 25 µm no modelo, tirada de descrição e não de medida em folha de limoeiro.
 - **Glândula aberta.** Em *Citrus* a cavidade tem 3 a 5 camadas de células epiteliais e mais 3 a 5 de bainha, de parede
   grossa (Turner e Lange 2015, sobre toranja, que descreve assim as glândulas de toda a parte aérea); o desenho usa
-  quatro e quatro. O número exato em folhas de limão-cravo não foi medido. Como a cavidade se forma é discutido: só por
+  três e três, iguais na cavidade aberta e no corte. O número exato em folhas de limão-cravo não foi medido. Como a cavidade se forma é discutido: só por
   afastamento das células (esquizogenia) ou também por ruptura das de dentro (lisigenia). Estudos com fixação melhor
   acharam o epitélio inteiro e atribuem a ruptura ao preparo. Em folha de limão, um estudo farmacognóstico descreve
   as cavidades como **lisígenas**, redondas, formadas tanto no paliçádico quanto no lacunoso (e no pecíolo), com as
-  células secretoras sofrendo autólise (Cheryatova e Makhova 2021, resumo). Vale como voz da própria espécie, mas não
+  células secretoras sofrendo autólise (Cheryatova e Makhova 2021, resumo). É um estudo em limoeiro, mas não
   encerra a discussão: é justamente o tipo de preparo de rotina que o outro lado aponta como causa do artefato. No desenho só ficou parte do óleo, para que se vejam as células.
-- **As células do lacunoso estavam erradas, e foram precisas duas rodadas para acertá-las (31 e 32).**
-  **O tamanho (rodada 31).** Allario et al. (2011) mediram, em **limão-cravo diploide** — a própria planta que
-  este projeto desenha —, **518 ± 32 µm²** de área no corte para as células do parênquima lacunoso, contra
-  **263 ± 10 µm²** para as do paliçádico: no lacunoso as células são as **maiores**, por quase dois para um. O
-  modelo tinha a razão **invertida**, em 0,62. O que se confia aqui é a razão, e não cada número sozinho: ela dá
-  **1,97** num conjunto de plantas e **2,12** no outro, e, por ser razão, **vale qualquer que seja a coluna do
-  diploide** naquele artigo (veja a nota da bibliografia sobre as colunas trocadas). O viés de corte não explica
-  uma inversão, porque age igual nos dois tipos de célula — um plano qualquer erra o equador e lê menos —, e por
-  isso os 518 µm² são **piso, não teto**. **O paliçádico foi deixado como estava**, justamente por isso: 357 µm²
-  no modelo contra um piso de 263 µm² é o que esse viés prevê, e não há ali o que corrigir.
-  **A forma (rodada 32), e o que a rodada 31 quebrou.** A rodada 31 escalou a célula redonda antiga por 1,587 em
-  todas as direções. Isso acertou a área e **quebrou outra coisa**: as fileiras passaram a 19,8 µm e sobraram só
-  **7 camadas** de lacunoso na faixa de 132 µm. Mas em *Citrus × limon* o lacunoso tem **"de oito a dez camadas"**
-  e o paliçádico **"duas, raramente três"** (Coutinho et al. 2026). Oito a dez camadas de uma célula redonda de
-  26 µm simplesmente **não cabem** numa folha de 250 µm: as duas medidas só se conciliam se a célula for
-  **achatada**. Ela ficou **larga e chata, de ~35 × 19 µm** — o que dá os mesmos 518 µm² de área e deixa
-  **9 camadas** na faixa, dentro das 8–10 medidas. É também a forma que a literatura descreve para o lacunoso,
-  lobada e anisotrópica, e não esférica (Borsuk et al. 2022). Uma **contagem de camadas** sobrevive ao
-  encolhimento de material herborizado do mesmo jeito que uma razão sobrevive à calibração: por isso é ela que se
-  usa daquele artigo, e não os tamanhos.
-  **O resto.** O **limiar de ar não foi tocado** em nenhuma das duas rodadas, porque o próprio Allario mostra que
-  é assim que esta espécie faz: entre as duas ploidias a área das células mudou ~1,7× enquanto a "% of lacunar
-  area" ficou estatisticamente igual (28,0 contra 29,2). O tamanho da célula escala; a fração de ar, não. Os
-  cloroplastos por célula do lacunoso foram de 26 para **83**, porque eles forram a parede e a superfície da
-  elipsoide subiu de 856 para 2.724 µm² — fator 3,18, mais do que os 2,51 de um escalonamento simples, porque
-  **célula achatada carrega mais parede por volume**, que é justamente por que o lacunoso é construído assim.
-- **Quatro coisas do modelo confirmadas numa fonte nova, e na própria espécie (rodada 32).** Coutinho et al.
-  (2026) descrevem o corte da folha de *Citrus × limon* e confirmam, de forma independente, quatro coisas que o
-  projeto já desenhava a partir de fontes mais fracas ou de parentes: (1) **duas camadas de paliçádico**,
-  "raramente três"; (2) **idioblastos com cristais de oxalato de cálcio sob as duas epidermes, e os de baixo
-  menores que os de cima** — o projeto desenhava isso a partir de limão-rugoso (Storey e Leigh 2004), e agora há
-  a confirmação em *C. limon*; (3) folha **hipoestomática**, com estômatos restritos à face de baixo; (4) na
-  nervura central, um sistema vascular **em anel, parecido com um eustelo**, com medula parenquimática no centro,
-  xilema em volta e floema por fora, **delimitado por fibras** — o projeto desenha exatamente esse anel com o
-  anel de fibras, até aqui apoiado num resumo em russo (Cheryatova e Makhova 2021) e em Ogundare e Saheed (2012).
-  Eles acrescentam que as **cavidades de óleo ficam predominantemente voltadas para a face de cima, mas também
-  ocorrem na de baixo**; Ogundare e Saheed as davam como ausentes embaixo. **Cuidado com esta fonte:** o material
-  é **herborizado e reidratado**, e o artigo é de técnica de preparo, não de anatomia. Por isso dela só se usam
-  **contagens e feições qualitativas**, nunca medidas de tamanho.
-- **Translucidez em luz natural: descartada por medida, não por gosto (rodada 32).** Folha de verdade deixa
-  passar luz, e a lâmina deste projeto é **totalmente opaca** em luz natural — só o modo **Contraluz** mostra a
-  luz atravessando. Antes de acrescentar translucidez, fui medir. Em **folhas maduras de laranjeira**
-  (*Citrus sinensis*), média de 10 folhas, medidas na face de cima com espectrofotômetro DK-2A e corrigidas
-  contra padrão de MgO, a reflectância, a transmitância e a absortância no pico verde de **550 nm** são
-  **10 %, 2 % e 90 %** (Gausman, Cardenas e Hart 1972). **Dois por cento.** Folha de citros é grossa e coriácea:
-  no visível, em luz natural, ela é opaca para efeito prático. Acrescentar um brilho de translucidez deixaria a
-  folha **menos** fiel, não mais — por isso nada mudou. E o modo Contraluz, que precisa de luz forte por trás, é
-  exatamente como se enxergam esses 2 % na vida real. No infravermelho próximo a história é outra — ~55 % de
-  reflectância e ~40 % de transmitância entre 750 e 1350 nm —, mas isso o olho não vê e a tela não mostra.
-  O mesmo relatório ainda apoia, de lado, duas coisas que o modelo desenha: o espalhamento dentro da folha
-  acontece nas interfaces entre **parede hidratada e ar** (índices de refração 1,4 e 1,0), e folha **madura**,
-  mais lacunosa, reflete ~5 % mais no visível que folha **jovem** compacta, justamente por ter mais espaços de ar.
-- **Oclusão de contato entre as organelas e a parede (rodada 33).** Era a última lacuna de realismo
-  registrada: dentro da célula aberta, cada organela parecia **colada** numa parede lisa, porque nada
-  escurecia o encontro entre as duas. Luz que chega a um ponto de parede vem do alto aberto da célula; um
-  ponto logo ao lado de um plastídio ou do núcleo enxerga menos desse alto, e por isso é mais escuro. Esse
-  termo não existia. A oclusão em espaço de tela (SSAO) foi **descartada** na rodada 30 com um motivo que
-  continua válido: este tecido é translúcido e desenhado em camadas, e a biblioteca usada aqui não traz
-  passes de pós-processamento. A saída foi assar a oclusão **por vértice, em espaço de objeto**, na hora de
-  construir: para cada vértice da parede somam-se as contribuições dos corpos próximos, com a mesma métrica
-  de pegada que o tonoplasto já usava para drapejar sobre eles, só que com um núcleo mais estreito — o que
-  aparece é a **auréola logo em volta** de cada corpo, porque atrás dele a parede está escondida de todo
-  jeito. O valor vai num atributo novo (`aA`) e o shader da parede o aplica.
-  **Custo medido, não estimado:** a função roda 5,3 ms sobre os 11.529 vértices de parede reais, contra os
-  ~40 s que a construção do bloco já leva — 0,013 %. Por quadro o custo é **zero chamada de desenho nova**:
-  um atributo float a mais numa malha e uma multiplicação no shader. A distribuição do resultado tem a forma
-  certa para uma oclusão: média 0,896, com 41 % da parede em penumbra e 9,5 % em fresta funda, em vez de um
-  escurecimento geral. A primeira versão errou justamente nisso — com núcleo largo, 90 % da parede escurecia
-  e o efeito virava um filtro cinza, perdendo o contraste em vez de ganhar; o núcleo foi apertado até a
-  distribuição ficar correta.
-- **O ritmo da viagem guiada, medido e acertado (rodada 34).** Cada voo da viagem carregava uma duração
-  escrita à mão, qualquer que fosse a distância em escala que tivesse de vencer. Instrumentei o simulador
-  para registrar a escala a cada passo de 1/60 s e medi os catorze trechos em que a viagem muda de zoom:
-  a velocidade ia de **0,074 a 0,808 décadas de escala por segundo**, uma diferença de **onze vezes**. Os
-  mergulhos longos disparavam e os pulos curtos se arrastavam. Entrou um **teto de velocidade de zoom** de
-  0,42 décadas/s, logo acima da mediana medida (0,332), de modo que a maior parte dos trechos não muda e só
-  os que corriam demais são contidos. O teto **só pode alongar** um voo, nunca encurtar: encurtar
-  estragaria os trechos que são sobretudo uma volta em torno da folha, onde a pouca mudança de escala não é
-  o assunto do voo. Resultado: entre os trechos dominados por zoom a diferença caiu de **3,9× para 2,3×**, e
-  o trecho mais veloz de 0,808 para 0,48 décadas/s. A viagem ficou 1,8 s mais longa, de 63,6 s para 65,4 s.
-  Há ainda uma trava: o teto não pode esticar um voo além de 2,5 vezes o que ele pediu. Sem ela, um recuo
-  como "ver um estômato" a partir de dentro de um tilacoide, que atravessa ~4,6 décadas, passaria de 1,8 s
-  para 11 s — deixaria de ser um voo e viraria uma espera. Nenhum trecho da viagem guiada chega a essa
-  trava; o mais esticado precisa de 1,9×. **Isto não altera o zoom manual da roda do mouse**, que não passa
-  por esses voos.
-  Vale dizer o que **não** foi feito: eu pretendia calibrar isso pelo artigo clássico de navegação suave em
-  escala (van Wijk e Nuij, 2003), mas não consegui ler o texto — o PDF redireciona para uma página vazia.
-  Como não li, não citei: a constante aqui vem da mediana medida **neste projeto**, não de um número que eu
-  não pude conferir.
-- **O alvo do zoom: um valor que tinha dois papéis, e a trava que isso causava (rodadas 35 e 36).** Medindo
-  o zoom manual em décadas de escala por segundo, uma roda **comum** anda a 0,788 de mediana com pico de
-  1,435, mas uma roda **girada com força** chegava a 3,54 de mediana e **pico de 8,05** — a folha inteira
-  até a membrana do tilacoide em cerca de dois segundos, cinco níveis passando sem que nada se leia. Pôr um
-  limite de velocidade parecia simples. Não era: o limite **travava o zoom para dentro do corte**, que é o
-  travamento que já tinha sido relatado aqui. Ele foi revertido, e a investigação achou duas causas, uma
-  dentro da outra.
-  **A primeira: decisões tomadas sobre a animação, não sobre o pedido.** Três pontos perguntavam "estamos
-  fundo no corte?" lendo `view.L`, que é apenas onde a animação chegou. Como uma rajada de cliques cai toda
-  num único quadro, `view.L` ainda nem se moveu quando a pergunta é feita. O ponto decisivo rodava a cada
-  quadro: com o limiar em −1,45 e a vista partindo de −1,4, o zoom sem limite chegava a ≈−1,80 antes da
-  checagem e passava; com limite andava 0,04, parava em −1,44 e o modo corte caía — o piso saltava para
-  −2,85 e a vista ficava presa **para sempre**. Os três pontos passaram a ler a profundidade **pedida**.
-  **A segunda, mais funda: `Lgoal` carregava o pedido E a permissão no mesmo valor.** A permissão se move
-  enquanto a cena carrega (o piso é −2,85 até o bloco de tecido ficar pronto e −7,45 depois), então recortar
-  o pedido contra ela **destruía o pedido**, e nada o trazia de volta. Uma roda comum escondia isso, porque
-  os cliques seguintes reempurravam o alvo para baixo; uma roda em rajada gasta tudo num quadro e não tem
-  com que empurrar. Por isso a vista parava em −6,00. Agora são três valores com papéis separados: o
-  **pedido** (sem recorte, limitado só pelas pontas absolutas da escala), o **permitido** (derivado a cada
-  quadro a partir do pedido e do piso, nunca guardado) e **onde a animação chegou**. Quando o bloco termina
-  de construir e o piso cai, a vista **retoma a descida sozinha**, porque o pedido continuava intacto.
-  **Resultado medido:** a roda forçada vai de pico 8,05 para **2,40 décadas/s**, uma queda de 70 %, e a roda
-  comum fica intacta. O caso que parava em −6,00 agora alcança **−7,45**, o piso da escala. O caminho deixou
-  de depender de velocidade **por construção**, e não por sorte de cronometragem — e por isso o orçamento de
-  quadros do teste da roda rápida, que eu esperava ter de alargar, **não precisou ser tocado**.
-- **A grade hexagonal lida como quadrada: 27 % de estômatos a mais do que o projeto dizia desenhar
-  (rodada 36).** Na revisão geral, o painel do nível do mesofilo entregou o defeito sozinho: ele anuncia
-  "neste bloco de 0,42 × 0,42 mm: ... 90 estômatos", e 90 em 0,1764 mm² são **510 por mm²**, enquanto o
-  texto da face de baixo afirma ao usuário **~400 por mm², valor medido em limão-cravo**. Os dois números
-  estão na mesma página e não fechavam.
-  A causa é uma só, e vale para o arquivo inteiro: `jitterGrid` monta uma grade **hexagonal** — as fileiras
-  ficam a `sp × 0,866` uma da outra —, mas toda conversão entre espaçamento e densidade tinha sido feita
-  como se a grade fosse **quadrada**. Numa grade hexagonal cada célula ocupa `0,866 × sp²`, e não `sp²`:
-  a densidade real é **1,1547 vez maior** que a conta. Daí o espaçamento de 47,4 µm, escolhido por
-  `0,9 / 47,4² = 400,6 por mm²`, desenhar na verdade 462 por mm². O mesmo erro estava na epiderme de baixo,
-  onde 16,5 µm tinha sido tirado de `16,5² = 272 µm²` por célula (a área medida em folha fresca de
-  limoeiro), mas desenhava células de 236 µm², 13 % pequenas.
-  Corrigido onde o erro de fato estava: as duas grades que vieram de uma **área ou densidade medida**
-  passaram a 50,9 µm (estômatos) e 17,7 µm (epiderme abaxial). As outras três grades do arquivo — epiderme
-  de cima, paliçádico e lacunoso — **não foram tocadas**, porque nelas o espaçamento é a *largura da
-  célula*, que numa grade hexagonal é o próprio `sp`: ali não há conversão e não havia erro.
-  **Medido no modelo rodando, antes e depois: 510 → 431 por mm² no bloco**, com o interior da grade agora em
-  `0,9 / (0,866 × 50,9²)` = **401 por mm²**, que é a medida. Os ~8 % que sobram são efeito de borda de um
-  bloco de só 420 µm, que conta as fileiras das duas pontas — artefato de contagem, não de densidade. O
-  índice estomático **não se mexe** com a correção (11,5 %, dentro dos 11,2–23,7 % medidos), porque é uma
-  razão e os dois termos escalavam pelo mesmo fator: foi por isso que o erro passou despercebido tanto
-  tempo. Os comentários do código foram reescritos com a fórmula do 0,866, para o erro não voltar.
-- **Uma tag de HTML aparecendo como texto no painel (rodada 37).** O usuário viu na tela, no verbete
-  "Parede celular", um `<i>Citrus</i>` escrito por extenso, com as tags à vista. A causa não é um descuido
-  isolado: **o projeto tem duas convenções de texto, e elas se parecem.** Os painéis montados em
-  `src/main.js` passam por um template literal `tr` e são HTML de verdade, então ali o `<i>` funciona — há quatro
-  usos legítimos dele, que devem ficar. Já os verbetes de célula, em `src/tissue.js` e `src/info.js`, são
-  desenhados com `esc()`, que **escapa HTML de propósito**, para que texto de dado nunca vire marcação. Uma
-  frase copiada de um lado para o outro levou a tag junto, e no destino ela virou texto visível.
-  Corrigido tirando as tags: *Citrus* em texto puro, que já era a convenção do resto do arquivo — o verbete
-  do cristal de oxalato, logo acima, escreve "A folha de Citrus" sem itálico. Os quatro usos de `main.js`
-  não foram tocados. A correção exigiu cuidado num ponto: **cada chave do `src/en.js` é a frase portuguesa
-  inteira**, então mudar só o `tissue.js` quebraria o pareamento e jogaria a frase na lista de não
-  traduzidas; foram três lugares em sincronia (a frase, a chave e a tradução). Conferido na página rodando,
-  nos dois idiomas: nenhuma tag literal no documento e `__untranslated` em zero. O `src/` inteiro foi
-  varrido atrás de outros casos — havia exatamente este.
-- **Anatomia do corte.** Espessura de ~250 µm (em limão-cravo foram medidos 231 e 242 µm), epiderme com idioblastos de
-  cristais de oxalato de cálcio logo abaixo, duas camadas de paliçádico, lacunoso com ~35 % de espaços de ar e feixes com
-  bainha e extensões. Fora a espessura e a cutícula, são valores típicos de folhas de *Citrus*, não medidas desta espécie. As
-  duas camadas de paliçádico batem com o que se descreve em *Citrus*, inclusive em limoeiro (duas camadas de
-  paliçádico; Gupta e Singh 2019) e em pomelo (Tutushkina et al. 2025).
-  **Correção de fonte (rodada 24), e a correção dela (rodada 26):** este README dizia que "as duas camadas de
-  paliçádico e as ~8–10 de lacunoso batem com o descrito numa laranjeira (Tutushkina et al. 2025)". Na rodada 24 isso
-  foi dado como errado em três pontos; **dois dos três estavam errados, e a frase original estava certa no essencial**.
-  O que o artigo diz, literalmente, sobre a **laranjeira 'Uzbekistan'**: *"the palisade layer consisting of 2 rows and
-  the spongy layer being multi-layered (8–10 layers)"*. É exatamente o que o modelo desenha, e a frase original
-  procede. O erro da rodada 24 foi ter lido só a primeira contagem do artigo: ele traz **duas**, em trechos
-  diferentes, e a outra é a do **pomelo**, com 2 de paliçádico e **14 a 18 de lacunoso**. O único ponto da correção
-  que continua valendo: **o artigo não estudou limoeiro nenhum** (as espécies são pomelo, laranjeira 'Uzbekistan' e
-  tangerina 'Medovka'), então as ~8–10 camadas do modelo têm fonte numa **laranjeira**, não em folha de limão.
-  A distância entre 8–10 e 14–18 dentro do mesmo artigo mostra que o número varia bastante entre espécies de *Citrus*,
-  e não foi achada contagem em *C. limon* nem em limão-cravo.
+- **Células do lacunoso.** Em limão-cravo diploide foram medidos 518 ± 32 µm² de área em corte para as células do
+  lacunoso e 263 ± 10 µm² para as do paliçádico (Allario et al. 2011): as do lacunoso são as maiores, quase duas
+  para um, e essa razão vale qualquer que seja a coluna do diploide (veja a nota da bibliografia). Em *Citrus ×
+  limon* o lacunoso tem de oito a dez camadas (Coutinho et al. 2026). As duas medidas só cabem numa folha de 250 µm
+  se a célula for achatada, como a literatura também a descreve (Borsuk et al. 2022): no modelo ela tem ~35 × 19 µm,
+  em 9 camadas. A área do paliçádico (357 µm² no modelo) fica acima da medida, que é um piso: um corte ao acaso
+  raramente passa pelo meio da célula. Os ~83 cloroplastos por célula do lacunoso são uma conta, não uma contagem:
+  os que cabem na parede com o espaçamento que têm no paliçádico.
+- **O que Coutinho et al. (2026) confirmam em *Citrus × limon*:** duas camadas de paliçádico, raramente três;
+  idioblastos com cristais de oxalato de cálcio sob as duas epidermes, os de baixo menores; folha hipoestomática; e,
+  na nervura central, um sistema vascular em anel, com medula no centro e delimitado por fibras. Segundo eles, as
+  cavidades de óleo ficam sobretudo voltadas para a face de cima, mas também ocorrem na de baixo; Ogundare e Saheed
+  (2012) as davam como ausentes embaixo. O material é herborizado e reidratado: dele se usam contagens e feições,
+  nunca tamanhos.
+- **Lâmina opaca em luz natural.** Em folhas maduras de laranjeira (*Citrus sinensis*), a reflectância em 550 nm é
+  de ~10 % e a transmitância, de ~2 % (Gausman, Cardenas e Hart 1972). Com 2 % de luz atravessando, a folha é opaca
+  para efeito prático, e por isso a lâmina é desenhada assim. O modo **Contraluz** mostra o que se vê com luz forte
+  por trás.
+- **Sombra de contato na célula aberta.** A parede escurece em volta de cada cloroplasto e do núcleo, que tapam
+  parte da luz que vem de cima. O valor é calculado por vértice quando a célula é montada (`src/focus.js`) e não
+  custa nada por quadro.
+- **Velocidade do zoom.** Os voos não passam de 0,42 década de escala por segundo, com o limite de esticar um voo no
+  máximo 2,5 vezes; a roda não passa de 2,4 décadas por segundo, e o que ela pediu a mais não se perde: a vista
+  chega depois. Os dois limites vêm de medidas feitas neste projeto.
+- **Anatomia do corte.** Espessura de ~250 µm (em limão-cravo foram medidos 231 e 242 µm), epiderme com idioblastos
+  de cristais de oxalato de cálcio logo abaixo e outros menores sobre a de baixo, duas camadas de paliçádico,
+  lacunoso com ~29 % de espaços de ar (em limão-cravo foram medidos 28 a 29 %; Allario et al. 2011) e células de
+  ~500 µm² em corte, e feixes com bainha. As extensões da bainha até as duas epidermes, nas nervuras maiores do
+  corte, são estimativa: nenhuma das fontes lidas as descreve em *Citrus*, e o bloco 3D não as desenha. Junto à
+  nervura central, o paliçádico e o lacunoso afinam aos poucos sobre a lateral dela; a forma dessa passagem também é
+  estimativa. Fora a espessura e a cutícula, são valores típicos de folhas de *Citrus*, não medidas desta espécie.
+  As duas camadas de paliçádico batem com o que se descreve em *Citrus*, inclusive em limoeiro (duas camadas de
+  paliçádico; Gupta e Singh 2019) e em pomelo (Tutushkina et al. 2025). As ~8–10 camadas de lacunoso são as
+  descritas numa laranjeira, a 'Uzbekistan' (Tutushkina et al. 2025), e em *Citrus × limon* (Coutinho et al. 2026).
+  O número varia entre as espécies (no pomelo do mesmo artigo, 14 a 18), e em limão-cravo não foi achada contagem.
 - **Feixes cortados ao comprido.** No corte longitudinal os vasos aparecem deitados, com perfurações simples, como descrito no
   lenho de laranjeira (Hassanpoor Tichi et al. 2020). Na nervura central os elementos de vaso têm ~200 µm e as fibras ~700 µm: em
   laranjeira foram medidos ~213 µm (Eromosele 2016, citado no mesmo artigo) e 0,65–0,76 mm, mas no **tronco**; na nervura de
@@ -512,33 +344,34 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
   arbustos há placas simples e compostas, e a simples acompanha tubos de elementos mais curtos (Liesche et al. 2017); qual é a
   de *Citrus* não foi conferido. O comprimento dos elementos crivados, das companheiras e do parênquima, a largura das fibras
   e o passo dos anéis são estimativas.
-- **Cutícula.** Versões anteriores a desenhavam com 3,5 µm. Em laranja-azeda de estufa, a de cima mede ~1 µm, a mais fina de
-  oito espécies; sem as ceras, a água atravessa a cutícula isolada ~140 vezes mais depressa (conta feita com a tabela 2 de
-  Jetter e Riederer 2016). Em laranjeira 'Valência' a pleno sol ela é 1,7 a 1,9 vez mais grossa que em folhas protegidas
-  (Bernardi et al. 2026). O desenho usa 1,5 µm em cima e 1 µm embaixo (estimativa). Outros autores a chamam de espessa, sem
-  dar medida (Etxeberria et al. 2016). Para limão-cravo não foi achada medida.
+- **Cutícula.** Em laranja-azeda de estufa, a de cima mede ~1 µm, a mais fina de oito espécies; sem as ceras, a água
+  atravessa a cutícula isolada ~140 vezes mais depressa (conta feita com a tabela 2 de Jetter e Riederer 2016). Em
+  laranjeira 'Valência' a pleno sol ela é 1,7 a 1,9 vez mais grossa que em folhas protegidas (Bernardi et al. 2026).
+  O desenho usa 1,5 µm em cima e 1 µm embaixo (estimativa). Outros autores a chamam de espessa, sem dar medida
+  (Etxeberria et al. 2016). Para limão-cravo não foi achada medida.
 - **Células e organelas.** De células da folha de *C. × limonia* só foram encontradas áreas médias em corte
-  (paliçádico 263 µm², lacunoso 518 µm²). A forma e a disposição seguem micrografias publicadas de laranja-doce 'Valencia' (células estreitas e
-  apertadas no paliçádico, células lisas e arredondadas em cadeias no lacunoso, idioblastos com
-  cristais sob a epiderme, cavidade de óleo com várias camadas de epitélio, cloroplastos finos e
-  curvos colados à parede) e de outras plantas. Os tamanhos lidos nas figuras são estimativas:
-  cloroplasto de ~5 × 3,5 × 1,5 µm, mitocôndrias de ~0,7–1 µm. **A parede do mesofilo deixou de ser estimativa
-  (rodada 27):** o código usava 0,32 µm (0,34 na célula em foco), e passou a usar **0,5 µm**, o valor medido abaixo. Em tangerina (*C. reticulata*, um
-  dos pais do limão-cravo) foram medidos, em microscopia eletrônica, parede de 0,51 ± 0,07 µm, citoplasma de
-  0,173 ± 0,002 µm e cloroplastos de 3,86 ± 0,17 µm de comprimento por 1,41 ± 0,10 µm de espessura (Tomás et al. 2013).
-  A espessura do cloroplasto bate com o modelo, e **a parede agora é essa medida**, não mais uma leitura de figura — vale
-  notar que 0,51 µm é das paredes mais grossas das quinze espécies, e é justamente o que o projeto conta sobre a
-  difusão do CO₂ em *Citrus*, agora também no desenho; o comprimento medido é menor que os 5 µm do desenho, mas é
-  medida feita em corte, e um corte ao acaso atravessa a placa fora do meio, dando um comprimento menor que o real.
-  A mesma folha tem 200,7 ± 7,9 µm de espessura, **duas** camadas de paliçádico (55,7 µm) e lacunoso de 128,7 µm: as duas
-  camadas e a proporção entre paliçádico e lacunoso do modelo batem com essa folha, embora a espessura seja a do limão-cravo. A célula em
-  foco tem ~11 × 35 µm e dezenas de cloroplastos; o número vem da geometria (quantos cabem junto à
-  parede). O vacúolo é ~70–80 % do volume em folhas de cevada e espinafre. Somando as células do bloco de tecido
-  (paliçádico em duas camadas, com ~50–60 cloroplastos por célula, e lacunoso com ~26), o modelo tem ~1,5 a 2 milhões de
-  cloroplastos por mm² de folha; numa lâmina de ~2.500 mm² são alguns bilhões. É uma conta do modelo, não uma contagem
-  em limão-cravo. **Procurado na rodada 28 e não encontrado:** nenhuma contagem de cloroplastos por célula em folha
-  de *Citrus* em artigo revisado por pares. As ~50–60 por célula de paliçádico que a geometria do modelo produz caem
-  em cima do valor que se cita como típico de paliçádico em geral, mas isso é coincidência confortável, não fonte.
+  (paliçádico 263 µm², lacunoso 518 µm²). A forma e a disposição seguem micrografias publicadas de laranja-doce
+  'Valencia' (células estreitas e apertadas no paliçádico, células lisas e arredondadas em cadeias no lacunoso,
+  idioblastos com cristais sob a epiderme, cavidade de óleo com várias camadas de epitélio, cloroplastos finos e
+  curvos colados à parede) e de outras plantas. Os tamanhos lidos nas figuras são estimativas: cloroplasto de ~5 ×
+  3,5 × 1,5 µm, mitocôndrias de ~0,7–1 µm. A parede do mesofilo tem 0,5 µm, valor medido. Em tangerina (*C.
+  reticulata*, um dos pais do limão-cravo) foram medidos, em microscopia eletrônica, parede de 0,51 ± 0,07 µm,
+  citoplasma de 0,173 ± 0,002 µm e cloroplastos de 3,86 ± 0,17 µm de comprimento por 1,41 ± 0,10 µm de espessura
+  (Tomás et al. 2013). A espessura do cloroplasto bate com o modelo, e a parede é uma das mais grossas das quinze
+  espécies medidas; o comprimento medido é menor que os 5 µm do desenho, mas é medida feita em corte, e um corte ao
+  acaso atravessa a placa fora do meio, dando um comprimento menor que o real. A mesma folha tem 200,7 ± 7,9 µm de
+  espessura, **duas** camadas de paliçádico (55,7 µm) e lacunoso de 128,7 µm: as duas camadas e a proporção entre
+  paliçádico e lacunoso do modelo batem com essa folha, embora a espessura seja a do limão-cravo. A célula em foco
+  tem ~11 × 35 µm e dezenas de cloroplastos; o número vem da geometria (quantos cabem junto à parede). O vacúolo é
+  ~70–80 % do volume em folhas de cevada e espinafre. Somando as células do bloco de tecido (paliçádico em duas
+  camadas, com ~50–60 cloroplastos por célula, e lacunoso com ~83), o modelo tem ~1,5 a 2 milhões de cloroplastos
+  por mm² de folha; numa lâmina de ~2.500 mm² são alguns bilhões. É uma conta do modelo, não uma contagem em
+  limão-cravo. Não foi encontrada nenhuma contagem de cloroplastos por célula em folha de *Citrus* em artigo
+  revisado por pares. As ~50–60 por célula de paliçádico que a geometria do modelo produz caem em cima do valor que
+  se cita como típico de paliçádico em geral, mas isso é coincidência confortável, não fonte. No desenho os
+  cloroplastos cobrem ~60 % da parede no paliçádico e cerca de metade no lacunoso. Em tangerina os cloroplastos
+  cobrem 0,32 da superfície voltada para o ar (Tomás et al. 2013): as duas medidas não são a mesma, mas o desenho
+  pode ter cloroplastos demais, e o painel diz isso.
 - **Caminho do CO₂ no mesofilo.** Folhas de *Citrus* são grossas, hipoestomáticas e compactas, e a condutância do
   mesofilo ao CO₂ (da câmara de ar até o cloroplasto) é baixa: em laranja-azeda (*C. aurantium*) baixa a ponto de limitar a
   fotossíntese no CO₂ do ar (Loreto et al. 1992). Mesmo nessas folhas, a resistência maior está na parede molhada e no
@@ -553,22 +386,25 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
   paliçádico e do lacunoso, e é baixo na epiderme e na bainha (Storey e Leigh 2004, por microanálise de raios X). No bloco
   3D os cristais ficam em idioblastos arredondados e incolores logo abaixo da epiderme, no alto da 1ª camada do
   paliçádico (~19 a 38 µm de profundidade), e são vistos através da epiderme no primeiro degrau; no corte transversal o
-  idioblasto aparece no mesmo lugar, com uma coluna de paliçádico mais curta embaixo. Os idioblastos menores sob a
-  epiderme abaxial e as células vizinhas ricas em potássio não estão desenhados.
+  idioblasto aparece no mesmo lugar, com uma coluna de paliçádico mais curta embaixo. Os menores ficam encostados na
+  epiderme abaxial, no último degrau e no corte; têm ~11 µm de largura, uma estimativa, porque a fonte só diz que são
+  menores. As células vizinhas ricas em potássio não estão desenhadas.
 - **Fotossíntese e seca do limão-cravo.** Em mudas de limão-cravo bem regadas foram medidos ~8,3 µmol de CO₂ m⁻² s⁻¹ e
   condutância estomática de ~0,17 mol m⁻² s⁻¹ (Santana-Vieira et al. 2016, tabela 1; o cabeçalho da tabela traz outra
   unidade para a condutância, a legenda traz esta). Na seca, o limão-cravo evita a desidratação e mantém o crescimento,
   mas chega antes ao ponto de murcha que a tangerina Sunki Maravilha, que tolera a desidratação. O painel da manhã usa o
   valor de fotossíntese; as curvas do dia continuam qualitativas.
 - **Porta-enxerto, tristeza e morte súbita.** A tristeza chegou ao Brasil no fim dos anos 1930 e matou milhões de
-  laranjeiras enxertadas em laranja-azeda; trocar a laranja-azeda pelo limão-cravo, tolerante, resolveu o problema, e
-  em 2005 mais de 85% dos ~200 milhões de árvores do país estavam sobre ele. A morte súbita dos citros, vista em 1999 em
-  Minas Gerais, matou ~1 milhão de laranjeiras até 2003. Atinge copas sobre limão-cravo e limão-volkameriano; as
-  tangerinas Cleópatra e Sunki e o trifoliata parecem tolerantes. No porta-enxerto aparece uma mancha amarela forte no
-  floema e o floema degenera na região da enxertia. O vírus CSDaV foi achado em 350 de 351 árvores doentes e em nenhuma
-  de 161 de áreas sem a doença (Maccheroni et al. 2005); é o agente provável, sem prova completa. A proporção de 85% é de
-  2005; depois da morte súbita o citrumelo Swingle avançou, e em 2022 já era o principal porta-enxerto de São Paulo
-  (Abrafrutas 2022).
+  laranjeiras enxertadas em laranja-azeda; trocar a laranja-azeda pelo limão-cravo, tolerante, resolveu o problema,
+  e em 2005 mais de 85% dos ~200 milhões de árvores do país estavam sobre ele. A morte súbita dos citros, vista em
+  1999 em Minas Gerais, matou ~1 milhão de laranjeiras até 2003. Atinge copas sobre limão-cravo e
+  limão-volkameriano; as tangerinas Cleópatra e Sunki e o trifoliata parecem tolerantes. No porta-enxerto aparece
+  uma mancha amarela forte no floema e o floema degenera na região da enxertia. O vírus CSDaV foi achado em 350 de
+  351 árvores doentes e em nenhuma de 161 de áreas sem a doença (Maccheroni et al. 2005); é o agente provável, sem
+  prova completa. A proporção de 85% é de 2005; depois da morte súbita o citrumelo Swingle avançou. Nas **mudas
+  novas** de São Paulo ele é o principal porta-enxerto desde 2015, e em 2024 respondeu por 57,2% delas, contra 18,7%
+  do limão-cravo (Rossi et al. 2026); em 2023 eram 56,9% e 17,9% (Devite et al. 2025). Nos pomares em produção o
+  limão-cravo provavelmente ainda é o mais comum (Rossi et al. 2026).
 - **O corte em degraus** é um recurso didático: num corte real, cada profundidade é uma lâmina
   separada. As cores também são ilustrativas (o núcleo, por exemplo, é transparente sem corante), e o
   movimento das organelas e os marcadores de CO₂ e O₂ não estão em escala.
@@ -614,7 +450,7 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
 - **Corte da nervura central.** Xilema e floema ficam em camadas em volta de uma medula, dentro de um anel incompleto de
   fibras (Deng et al. 2019, vários *Citrus*); o feixe também é concêntrico em tangerina e pomelo (Tutushkina et al. 2025). **Em folha de limão** (*C. limon*), a
   nervura central e o pecíolo trazem um feixe colateral de **secção em anel** (Cheryatova e Makhova 2021, resumo):
-  é a forma que o modelo desenha, agora com fonte na própria espécie e não só em parentes.
+  é a forma que o modelo desenha. Em limão-cravo ela não foi vista.
   Em híbridos de *Poncirus* com *Citrus*, o anel é mais marcado embaixo e tem
   vãos largos nos dois lados; o floema de baixo mede ~52–75 µm num feixe de ~370–400 µm (Ammar et al. 2014). O desenho
   segue essas proporções; o do limão-cravo não foi visto. A posição dos vãos estreitos é ilustrativa.
@@ -654,7 +490,8 @@ O que segue dados publicados para *Citrus × limonia* ou para o gênero, e o que
   1999). Com o estroma em pH ~8, a diferença é de ~2 unidades, ou seja, ~100 vezes mais H⁺, e não 1.000 vezes. Parte da
   força próton-motriz é elétrica (diferença de carga através da membrana). O anel c₁₄ da ATP sintase foi visto em
   cloroplasto de espinafre (Seelert et al. 2000): 14 H⁺ para cada 3 ATP. O fluxo linear leva 12 H⁺ ao lúmen por O₂
-  liberado (4 da água e 8 do ciclo Q, com 2 H⁺ por elétron no citocromo b₆f), o que dá ~2,6 ATP para 2 NADPH. O ciclo de
+  liberado (4 da água e 8 do ciclo Q, com 2 H⁺ por elétron no citocromo b₆f), o que dá ~2,6 ATP para 2 NADPH. A
+  animação segue essa conta: quatro fótons em cada fotossistema, 12 H⁺ que entram e 12 que saem. O ciclo de
   Calvin pede 3 para 2, e o fluxo cíclico em volta do PSI cobre a diferença (Yamori, Makino e Shikanai 2016). Essa conta é
   feita a partir da estequiometria, e não foi medida em *Citrus*.
 - **Ciclo de Calvin.** A conta de carbonos, ATP e NADPH é a de livro-texto, sem a fotorrespiração, que tem um esquema próprio. O círculo é um
@@ -676,7 +513,8 @@ src/main.js        vista única, zoom, voos, painéis, busca, link da vista, sim
 src/leafmodel.js   forma da folha, nervuras, glândulas (geometria em mm, também usada no corte)
 src/leaf.js        cena da folha: lâmina, pecíolo alado, ramo, shader de nervuras e epiderme
 src/section.js     face dos cortes do painel: camadas e células de um corte fresco, num shader
-src/tissue.js      bloco de tecido em 3D (µm), cortado em degraus, e a célula do paliçádico em foco
+src/tissue.js      bloco de tecido em 3D (µm), cortado em degraus
+src/focus.js       a célula em que o zoom entra (paliçádico, lacunoso ou células-guarda), com as organelas
 src/vein.js        nervura secundária aberta: xilema, floema e o que corre neles
 src/cytosol.js     o que há em volta do cloroplasto: citoplasma, mitocôndrias e os cloroplastos vizinhos
 src/gland.js       glândula de óleo aberta: epitélio, bainha e óleo
@@ -698,33 +536,33 @@ src/rng.js         números pseudoaleatórios com sementes fixas (a mesma folha 
 tools/build-sources.ps1   gera a janela "Dados e fontes" a partir dos dois README
 tools/og-card.html cartão de pré-visualização do link (fotografado num navegador sem janela)
 tests/             testes de navegador (Playwright)
+HISTORICO.md       como cada valor chegou ao que é, com os erros achados no caminho (HISTORY.en.md, em inglês)
 ```
 
 ## Origem dos dados
 
 | Dado | Origem | Onde é usado |
 |---|---|---|
-| Espécie, origem híbrida (*C. reticulata* × *C. medica*), nomes populares e uso como porta-enxerto | Páginas citadas na Bibliografia (Wikipedia, Citrus ID) | Painel inicial |
+| Espécie, origem híbrida (*C. reticulata* × *C. medica*), nomes populares e uso como porta-enxerto | Origem híbrida: Curk et al. 2016; nomes e uso: Citrus ID e Wikipedia | Painel inicial |
 | Tamanho e proporção da lâmina | Régua em duas folhas de um limão-cravo identificado pelo fruto (95 × 45 e 82 × 40 mm); conferidas em foto pela contagem de pixels | `src/leafmodel.js`, `src/leaf.js` |
 | Forma da lâmina e pecíolo alado | Descrições botânicas de *Citrus* (Citrus ID); o desenho é um **modelo procedural** | `src/leafmodel.js`, `src/leaf.js` |
 | Nervação broquidódroma e margem inteira a levemente crenulada | Anatomia descrita para *Citrus* e Rutaceae; **modelo procedural** com sementes fixas | `src/leafmodel.js` |
 | Células do lacunoso: ~35 × 19 µm (518 µm² de área no corte; 9 camadas) | Área medida em limão-cravo diploide, 518 ± 32 µm² contra 263 ± 10 µm² no paliçádico (Allario et al. 2011); número de camadas, 8–10, em *Citrus × limon* (Coutinho et al. 2026) | `src/tissue.js` |
-| Células da epiderme de baixo: grade de 16,5 µm (índice estomático de 11,6 %) | Índice estomático de 11,2–23,7 % e células de 13,8–44,9 × 6,9–13,8 µm, em folha fresca de *C. limon* (Ogundare e Saheed 2012) | `src/tissue.js` |
-| Limite de velocidade da roda: 2,4 décadas/s | Medido: roda comum 0,788 (pico 1,435), roda forçada 3,54 (pico 8,05 → 2,40) décadas/s | `src/main.js` |
-| Alvo do zoom separado do permitido (`Lwant` / derivado) | O pedido deixa de ser recortado contra um piso que se move enquanto a cena carrega | `src/main.js` |
-| Teto de velocidade do zoom nos voos: 0,42 décadas/s | Medido na própria viagem guiada: 14 trechos, de 0,074 a 0,808 décadas/s antes do ajuste | `src/main.js` |
-| Oclusão de contato na parede, por vértice (atributo `aA`) | Assada em espaço de objeto: 5,3 ms na construção, nenhuma chamada de desenho nova | `src/cellgeo.js`, `src/tissue.js`, `src/cellshaders.js` |
+| Células da epiderme de baixo: 271 µm² cada uma, grade hexagonal de 17,7 µm (índice estomático de 11,6 %) | Índice estomático de 11,2–23,7 % e células de 13,8–44,9 × 6,9–13,8 µm, em folha fresca de *C. limon* (Ogundare e Saheed 2012) | `src/tissue.js` |
+| Limites de velocidade do zoom: 2,4 décadas/s na roda e 0,42 nos voos | Medidas do próprio projeto (HISTORICO.md) | `src/main.js` |
+| Sombra de contato na parede da célula aberta (atributo `aA`) | Calculada por vértice na montagem da célula | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
+| Células-guarda: 12 cloroplastos por célula, pequenos e com menos grana | Em geral 10 a 15 por célula-guarda, contra 30 a 70 no paliçádico (revisão de Santelia e Lawson 2016); sem contagem em *Citrus*. Forma, parede e lugar das organelas: conhecimento geral | `src/focus.js`, `src/main.js` |
 | Lâmina opaca em luz natural (translucidez não desenhada) | Transmitância de apenas 2 % no verde (550 nm) em folha madura de laranjeira (Gausman et al. 1972) | `src/leaf.js` |
-| Cor das duas faces da lâmina (conferida, não ajustada) | Códigos RHS de duas descrições de cultivar de limoeiro: PP31769 (137A / 146C) e PP36742 (N137B / 143C) | `src/leaf.js` |
+| Cor das duas faces da lâmina (comparada, não ajustada) | Códigos RHS de duas descrições de cultivar de limoeiro: PP31769 (137A / 146C) e PP36742 (N137B / 143C) | `src/leaf.js` |
 | Glândulas de óleo: 2 por mm² e 114–165 µm | Contagem e medida em folhas clarificadas de limoeiro 'Glueck' (patente PP31769, texto lido) | `src/leafmodel.js`, `src/leaf.js`, `src/info.js` |
-| Grade hexagonal: estômatos a 50,9 µm (401/mm²) e epiderme abaxial a 17,7 µm (271 µm²/célula) | Conversão com `0,866 × sp²`; antes lida como grade quadrada, desenhava 462/mm² | `src/tissue.js` |
+| Grade hexagonal dos estômatos: 50,9 µm (401/mm²) | Conversão do valor medido com `0,866 × sp²` | `src/tissue.js` |
 | Densidade e tamanho dos estômatos, largura da nervura central e do pecíolo, espessura da lâmina | Medidas em limão-cravo diploide (Allario et al. 2011) | `src/under.js`, `src/leaf.js`, `src/leafmodel.js`, `src/section.js`, `src/tissue.js` |
 | Folha hipoestomática e células da epiderme | Estudos em espécies de *Citrus* (Sofiyanti et al. 2022) e medidas em *C. limon* (Ogundare e Saheed 2012) | `src/under.js` |
 | Cavidade de óleo: camadas de epitélio e de bainha | Descrição de *Citrus* (Turner e Lange 2015); aspecto das células, micrografias de *Metrodorea nigra* (Machado et al. 2017) | `src/gland.js` |
 | Temperatura ótima da fotossíntese e ponto de compensação de CO₂ | Medidas em três *Citrus* (Machado et al. 2005) | `src/day.js`, `README.md` |
 | Carbonos da fotorrespiração | Valores de livro-texto | `src/photoresp.js` |
 | Camadas do corte e espessuras | Valores típicos de anatomia de folhas de *Citrus*, escritos a partir de conhecimento geral; não são medidas desta espécie. Cutícula: Jetter e Riederer 2016; Bernardi et al. 2026 | `src/section.js`, `src/tissue.js` |
-| Forma e arranjo das células e organelas | Micrografias de laranja-doce 'Valencia' (Bernardi et al.), reconstruções 3D de arroz (Oi et al.) e cortes paradérmicos de videira (UC Davis); tamanhos estimados a partir das figuras; **modelo procedural** | `src/tissue.js`, `src/cellgeo.js`, `src/cellshaders.js`, `src/plastid.js` |
+| Forma e arranjo das células e organelas | Micrografias de laranja-doce 'Valencia' (Bernardi et al.), reconstruções 3D de arroz (Oi et al.) e cortes paradérmicos por microtomografia (Borsuk et al. 2022; em videira, Théroux-Rancourt et al. 2023, resumo); tamanhos estimados a partir das figuras; **modelo procedural** | `src/tissue.js`, `src/focus.js`, `src/cellgeo.js`, `src/cellshaders.js`, `src/plastid.js` |
 | Tilacoides: espessuras, tamanho dos grana, hélices, densidade e lugar dos complexos | Tomografia crioeletrônica de espinafre (Wietrzynski et al. 2025) | `src/chloro.js` |
 | Etapas, estequiometria e forma dos complexos da fotossíntese | Valores de livro-texto; formas simplificadas, não estruturas atômicas | `src/chloro.js` |
 | pH do lúmen, anel c₁₄, ATP por O₂ e fluxo cíclico | Kramer et al. 1999, Seelert et al. 2000 e Yamori et al. 2016 (resumos); ATP por O₂ calculado pela estequiometria | `src/chloro.js`, `src/main.js` |
@@ -732,16 +570,16 @@ tests/             testes de navegador (Playwright)
 | Condutância do mesofilo baixa em *Citrus*; parede, citoplasma e cloroplasto medidos em tangerina | Tomás et al. 2013 (lido, com as tabelas suplementares); Loreto et al. 1992 e Jifon e Syvertsen 2003 (resumos) | `src/main.js`, `src/tissue.js` |
 | Idioblastos com cristais e distribuição do cálcio na folha | Storey e Leigh 2004 (limão-rugoso) | `src/tissue.js`, `src/info.js` |
 | Fotossíntese e estratégia na seca do limão-cravo | Santana-Vieira et al. 2016 | `src/day.js`, `src/info.js` |
-| Tristeza, morte súbita dos citros e domínio do limão-cravo como porta-enxerto | Maccheroni et al. 2005 (lido em parte); Abrafrutas 2022 | `src/info.js` |
+| Tristeza, morte súbita dos citros e domínio do limão-cravo como porta-enxerto | Maccheroni et al. 2005 (lido em parte); mudas novas em São Paulo: Devite et al. 2025 e Rossi et al. 2026 (lidos em parte) | `src/info.js` |
 | Número de cloroplastos da folha | Conta do próprio modelo (células do bloco × área da lâmina) | `src/main.js`, `src/tissue.js` |
 | Ciclo do dia: estômatos, depressão do meio-dia, amido | Ribeiro e Machado 2007; Ribeiro et al. 2012 (resumo); resumos de busca sobre trocas gasosas em *Citrus* e amido em *Arabidopsis*; curvas qualitativas | `src/day.js` |
 | Fechamento dos estômatos ao meio-dia: hidráulica, não ABA; sensibilidade ao ar seco | Romero-Trigueros et al. 2021 (toranjeira e tangerina); Hernandez-Santana et al. 2023 (limoeiro entre cinco fruteiras) | `src/day.js` |
 | Tamanho das aréolas (0,25 mm = 16 por mm²) | Número de aréolas contado em folha de *Citrus limon* (Gupta e Singh 2019); conferido contra laranjeira e toranjeira (Sohi e Shri 2018) | `src/leafmodel.js`, `src/info.js`, `src/main.js` |
-| Densidade de nervuras e distância à nervura mais próxima | **Medidas no próprio modelo**, e resultantes do tamanho das aréolas; a regra dos > 80% vindos das nervuras miúdas é de Sack e Scoffoni 2013; nenhum valor publicado em *Citrus* foi encontrado | `src/leafmodel.js`, `src/info.js` |
+| Densidade de nervuras e distância à nervura mais próxima | **Medidas no próprio modelo**, e resultantes do tamanho das aréolas e do número de terminações livres (Gupta e Singh 2019); a regra dos > 80% vindos das nervuras miúdas é de Sack e Scoffoni 2013; nenhum valor publicado em *Citrus* foi encontrado | `src/leafmodel.js`, `src/info.js` |
 | Nervura aberta: arranjo dos tecidos, larguras, velocidades | Conhecimento geral de anatomia vegetal; vasos interpolados a partir do pecíolo do limão-cravo (Allario et al. 2011); tubos crivados estimados; velocidade do floema em laranjeira: Etxeberria et al. 2016; do xilema, de resumos de busca | `src/vein.js` |
 | Greening (HLB): calose nas placas crivadas, amido, morte e regeneração do floema | Achor et al. 2020; Ma et al. 2022; Deng et al. 2019 (lidos em parte) | `src/main.js`, `src/vein.js` |
 | Corte da nervura central: camadas, anel de fibras, floema; amido no corte da folha doente | Deng et al. 2019; Ammar et al. 2014 (lidos em parte) | `src/section.js`, `src/info.js` |
-| Feixe da nervura central em anel; estômatos anomocíticos; cavidades de óleo no paliçádico e no lacunoso | Descrição anatômica de folha fresca de *Citrus limon* (Cheryatova e Makhova 2021, resumo) | `src/section.js`, `src/gland.js`, `src/info.js` |
+| Feixe da nervura central em anel; tipo de estômato (em aberto: esta fonte diz anomocítico, duas dizem paracítico); cavidades de óleo no paliçádico e no lacunoso | Descrição anatômica de folha fresca de *Citrus limon* (Cheryatova e Makhova 2021, resumo) | `src/section.js`, `src/gland.js`, `src/info.js` |
 | Feixes cortados ao comprido: perfurações, comprimento de vasos e fibras | Hassanpoor Tichi et al. 2020 (lenho de laranjeira) e Liesche et al. 2017 (lidos em parte); o resto, estimado | `src/section.js` |
 | Greening: quanto é comum, limoeiros e limão-cravo | Fundecitrus 2026, Cifuentes-Arenas et al. 2022 e Darolt et al. 2026 (lidos em parte); Kapourchali et al. 2026 e Folimonova et al. 2009 (resumos) | `src/main.js` |
 | Folha com greening: amido (3,1×) e manchas da lâmina | Fan et al. 2010 (resumo); Jackson, ficha 230 (lida inteira) | `src/day.js`, `src/leaf.js` |
@@ -761,13 +599,10 @@ tamanho da folha", em "Precisão"). Serve de aviso sobre usar resumo de busca co
 hoje vem de régua, não daqui.
 
 - Kumari, S. et al. Morphological studies of acid lime (*Citrus aurantifolia* Swingle) genotypes of North Western
-  regions of India. *Biological Forum — An International Journal*, 13(4), 2021 (lido em parte: é a origem real dos
-  valores de 89,60 e 53,26 mm, que antes este projeto atribuía ao limão-cravo).
+  regions of India. *Biological Forum — An International Journal*, 13(4), 2021 (lido em parte).
   <https://www.researchtrend.net/bfij/pdf/169%20Morphological%20Studies%20of%20Acid%20Lime%20_Citrus%20aurantifolia%20Swingle_%20Genotypes%20of%20North%20Western%20Regions%20of%20India%20Shilpy%20Kumari.pdf>
 - Rangpur lime. *Wikipedia*. <https://en.wikipedia.org/wiki/Rangpur_lime>
 - Limes (Common). *Citrus ID*, USDA APHIS / ITP. <https://idtools.org/citrus_id/index.cfm?packageID=1179&entityID=8645>
-- Qualitative tree and leaf characters of Rangpur lime strains (tabela). ResearchGate.
-  <https://www.researchgate.net/figure/Qualitative-tree-and-leaf-characters-of-Rangpur-lime-strains_tbl1_320676089>
 - Traband, R. C. et al. Exploring the phylogenetic relationship among *Citrus* through leaf shape traits: a
   morphological study on *Citrus* leaves. *Horticulturae*, 9(7), 793, 2023.
   <https://doi.org/10.3390/horticulturae9070793>
@@ -778,9 +613,6 @@ Lidos por completo:
 
 - Sofiyanti, N.; Wahyuni, P. I.; Iriani, D. Stomatal characteristics of 5 *Citrus* L. species (Rutaceae) from
   Pekanbaru, Riau Province. *Jurnal Biologi Tropis*, 22(1), 173–178, 2022. <https://doi.org/10.29303/jbt.v22i1.3100>
-- Ogundare, C. S.; Saheed, S. A. Foliar epidermal characters and petiole anatomy of four species of *Citrus* L.
-  (Rutaceae) in South-western Nigeria. *Bangladesh Journal of Plant Taxonomy*, 19(1), 25–31, 2012.
-  <https://doi.org/10.3329/bjpt.v19i1.10938>
 - Machado, E. C. et al. Respostas da fotossíntese de três espécies de citros a fatores ambientais. *Pesquisa
   Agropecuária Brasileira*, 40(12), 1161–1170, 2005. <https://doi.org/10.1590/S0100-204X2005001200002>
 - Machado, S. R.; Canaveze, Y.; Rodrigues, T. M. Structure and functioning of oil cavities in the shoot apex of
@@ -795,7 +627,7 @@ Lidos em parte:
 - Allario, T. et al. Large changes in anatomy and physiology between diploid Rangpur lime (*Citrus limonia*) and its
   autotetraploid are not associated with large changes in leaf gene expression. *Journal of Experimental Botany*,
   62(8), 2507–2519, 2011 (resumo, métodos, resultados e tabelas). Nas tabelas, os títulos das colunas 2x e 4x estão
-  trocados em relação ao texto do próprio artigo; aqui vale o texto. **Conferido de novo na rodada 31:** a troca explica
+  trocados em relação ao texto do próprio artigo; aqui vale o texto. A troca explica
   de uma vez cinco reversões independentes (espessura da lâmina, tamanho e densidade dos estômatos, diâmetro da nervura
   central e verdor em SPAD), concorda com a legenda da Figura 1 ("Mature leaves of 4x ... are greener than 2x") e com o
   resumo, e segue o padrão conhecido da poliploidia: tetraploides têm células e estômatos maiores e menos estômatos por
@@ -854,6 +686,8 @@ Lidos em parte:
   estômatos de 47,6–285,7 µm², **índice estomático de 11,2 % a 23,7 %**, estômatos "largely paracytic", ausência de
   tricomas, cristais prismáticos nas duas faces e cavidades secretoras visíveis na face de cima e ausentes na de baixo.
   <https://www.banglajol.info/index.php/BJPT/article/view/10938>
+- Valores RGB aproximados das fichas RHS, em duas tabelas que não são da RHS: <https://azaleas.org/rhs-fan-3/> e
+  <https://mikawanoyasou.org/yougo/rhscolor.htm>
 - Patente de planta dos EUA PP36742, limoeiro: cor da folha em códigos RHS, "Upper surface (adaxial): RHS N 137B
   (Green Group). Lower surface (abaxial): RHS 143C (Green Group)"; pecíolo alado RHS 137B, espinho RHS N199A.
   Texto lido no Google Patents (US PP36742 P3); o PDF da USPTO é digitalização sem texto.
@@ -888,9 +722,12 @@ Lidos em parte:
 - Maccheroni, W. et al. Identification and genomic characterization of a new virus (Tymoviridae family) associated
   with citrus sudden death disease. *Journal of Virology*, 79(5), 3028–3037, 2005 (resumo, introdução, métodos e início dos resultados).
   <https://doi.org/10.1128/JVI.79.5.3028-3037.2005>
-- Novas variedades de citros ganham espaço nos pomares paulistas. Abrafrutas, fev. 2022 (o citrumelo 'Swingle' como
-  principal porta-enxerto paulista).
-  <https://abrafrutas.org/2022/02/novas-variedades-de-citros-ganham-espaco-nos-pomares-paulistas/>
+- Rossi, M. F. de M. et al. Production systems for 'Ponkan' mandarin nursery plants grafted onto different rootstocks.
+  *Bragantia*, 85, e20250106, 2026 (lido o trecho sobre os porta-enxertos das mudas novas de São Paulo).
+  <https://doi.org/10.1590/1678-4499.20250106>
+- Devite, F. T. et al. Performance of Valencia sweet orange grafted onto dwarfing citrandarins. *Frontiers in Plant
+  Science*, 16, 1530396, 2025 (lido o trecho sobre os porta-enxertos das mudas vendidas em São Paulo em 2023, com
+  dados da Defesa Agropecuária do estado). <https://doi.org/10.3389/fpls.2025.1530396>
 - Hernandez-Santana, V. et al. Role of hydraulic traits in stomatal regulation of transpiration under different
   vapour pressure deficits across five Mediterranean tree crops. *Journal of Experimental Botany*, 74(15),
   4597–4612, 2023 (métodos, resultados e legendas; os valores de densidade de nervuras por espécie estão só num
@@ -901,6 +738,10 @@ Lidos em parte:
 - Sack, L.; Scoffoni, C. Leaf venation: structure, function, development, evolution, ecology and applications in the
   past, present and future (Tansley review). *New Phytologist*, 198(4), 983–1000, 2013 (lidos os trechos sobre
   densidade de nervuras e aréolas). <https://doi.org/10.1111/nph.12253>
+- Sack, L. et al. Leaf vein length per unit area is not intrinsically dependent on image magnification: avoiding
+  measurement artifacts for accuracy and precision. *Plant Physiology*, 166(2), 829–838, 2014 (lidos os trechos sobre
+  densidade; os 7–10 mm/mm² das angiospermas são citados ali a partir de trabalhos anteriores).
+  <https://doi.org/10.1104/pp.114.237503>
 - Gupta, V.; Singh, V. Pharmacognostic studies of the leaves of *Citrus limon* Linn. *Journal of Pharmacognosy and
   Phytochemistry*, 8(4), 1758–1763, 2019 (PDF lido: microscopia da folha e a tabela de constantes foliares). Dele veio o
   número de aréolas do limoeiro. **A tabela de estômatos do mesmo artigo não se sustenta** (mais estômatos na face de
@@ -924,11 +765,11 @@ copiada para o projeto:
 - Lehmeier, C. et al. Cell density and airspace patterning in the leaf can be manipulated to increase leaf
   photosynthetic capacity. *The Plant Journal*, 92(6), 981–994, 2017 (*Arabidopsis*; só a figura 2).
   <https://doi.org/10.1111/tpj.13727>
-- Cortes paradérmicos de folha de videira. UC Davis. **Link morto:** em dezembro de 2026 o host
-  `labs.plb.ucdavis.edu` deixou de existir (falha de DNS, não é página fora do ar), e não foi encontrada cópia
-  arquivada desta URL no Internet Archive. Fica registrado porque chegou a ser consultado para o desenho do
-  corte paradérmico, mas hoje não é verificável.
-  <https://labs.plb.ucdavis.edu/rost/virtual%20grape%20dreamweaver/Leaves%20Tissues-More%20Pictures.htm>
+- Théroux-Rancourt, G. et al. Analyzing anatomy over three dimensions unpacks the differences in mesophyll diffusive area
+  between sun and shade *Vitis vinifera* leaves. *AoB PLANTS*, 15(2), plad001, 2023 (só o resumo).
+  <https://doi.org/10.1093/aobpla/plad001>
+- Santelia, D.; Lawson, T. Rethinking guard cell metabolism. *Plant Physiology*, 172(3), 1371–1392, 2016 (só o trecho sobre
+  os cloroplastos das células-guarda). <https://doi.org/10.1104/pp.16.00767>
 - Wada, M. Chloroplast and nuclear photorelocation movements. *Proceedings of the Japan Academy, Series B*, 92(9),
   387–411, 2016 (primeira metade). <https://doi.org/10.2183/pjab.92.387>
 - Kong, S.-G. et al. Rapid severing and motility of chloroplast-actin filaments are required for the chloroplast avoidance
@@ -937,14 +778,15 @@ copiada para o projeto:
 
 Vistos só em resumos de busca, sem ler o texto completo:
 
+- van Wijk, J. J.; Nuij, W. A. A. Smooth and efficient zooming and panning. *IEEE Symposium on Information
+  Visualization 2003*, 15–23, 2003 (não lido, e nada dele foi usado: a velocidade do zoom vem de medida neste projeto).
+  <https://doi.org/10.1109/INFVIS.2003.1249004>
 - Turner, G. W.; Berry, A. M.; Gifford, E. M. Schizogenous secretory cavities of *Citrus limon* (L.) Burm. f.
   and a reevaluation of the lysigenous gland concept. *International Journal of Plant Sciences*, 159(1), 75–88,
-  1998. **Não foi possível ler nada além do título e da ficha bibliográfica.** O texto é pago (a University of
-  Chicago Press recusa acesso automático) e **nem o resumo está disponível**: o Scilit registra "No abstract
-  available" e a API do Semantic Scholar devolve o registro sem resumo. A citação foi conferida de forma
-  independente no Crossref e no Semantic Scholar. Fica aqui porque é a fonte **da própria espécie** sobre a
-  disputa esquizógeno × lisígeno das cavidades de óleo, e porque o título já declara a conclusão dos autores —
-  mas **o projeto não usa nada do conteúdo dela**, e o painel da glândula não foi alterado por causa dela.
+  1998. O texto é pago; o resumo foi visto numa busca em dezembro de 2026. Segundo ele, em limoeiro o aspecto lisígeno das
+  cavidades é um artefato: as células do epitélio incham de forma destrutiva nos fixadores comuns, o que dá a falsa impressão de
+  autólise, e com fixação por vapor de ósmio incham menos e mantêm as organelas. É a fonte **em limoeiro** sobre
+  a disputa esquizógeno × lisígeno, e apoia o que o painel da glândula diz.
   <https://doi.org/10.1086/297523>
 
 - Patente de planta dos EUA PP31769, limoeiro 'Glueck' (*Citrus limon*): glândulas de óleo da folha com 1–2 por mm² e

@@ -6,8 +6,8 @@ A 3D viewer with continuous zoom of a Rangpur lime leaf (*Citrus × limonia* Osb
 whole leaf (~9 cm) to the protein complexes of the thylakoid membrane (~10 nm): about 7 orders of magnitude. The visit
 starts with the leaf on its twig, with the winged petiole, the veins and the oil glands (the translucent dots seen
 against the light). Always looking at the leaf from above, the zoom goes down through the epidermis, opens a round window in
-the blade, shows the tissues cut in steps (a paradermal section), enters an opened cell of the palisade parenchyma
-with its organelles, dives into a chloroplast and ends at the membrane of a thylakoid, where the light reactions of
+the blade, shows the tissues cut in steps (a paradermal section), enters the cell under the cursor, with its
+organelles (a palisade column or a spongy cell), dives into a chloroplast and ends at the membrane of a thylakoid, where the light reactions of
 photosynthesis are animated step by step, like the firing of the action potential in Brain Zoom. The time of day can be
 changed at any level, and an opened vein shows water arriving through the xylem and sugar leaving through the phloem.
 You can also turn the leaf over and go down through its lower face to a stoma, and open an oil gland.
@@ -62,8 +62,8 @@ get closer, the view straightens to look at the blade from above and stays so to
 | Whole leaf | ~10 cm | Leaf on the young twig (tapering, with lenticels and cut ends), with a curved axillary thorn, an axillary bud with scales, a winged petiole with a pulvinus at its base and a joint continuous with the blade |
 | Blade — veins and glands | 0.6–3 cm | Midrib, ~11 pairs of secondaries looping near the margin, tertiaries, the network of minor veins, oil glands, an almost entire margin, stomata and epidermal cells |
 | Surface — epidermis | 1–6 mm | The upper face seen from above: polygonal epidermal cells (no stomata: the leaf is hypostomatous), glands just beneath, minor veins almost invisible |
-| Mesophyll — tissues | 0.1–1 mm | A round window opens in the blade onto a 0.42 × 0.42 mm block of 3D tissue, cut parallel to the surface in four ever deeper steps: adaxial epidermis (and, through it, the calcium oxalate crystals of the idioblasts just beneath), palisade, spongy layer with its air spaces, and abaxial epidermis seen from inside, with the stomata. Veins and glands appear where the leaf has them |
-| Palisade cell | 20–180 µm | Cells opened by the cut, seen from inside: wall with middle lamella, thin layer of cytoplasm, chloroplasts as curved plates against the wall (in section: grana, starch, plastoglobules), nucleus with nucleolus, vacuole with drops of phenolics. In the cell in focus, also mitochondria, peroxisomes, Golgi stacks and endoplasmic reticulum, in motion, and the CO₂ and O₂ exchanged with the air space |
+| Mesophyll — tissues | 0.1–1 mm | A round window opens in the blade onto a 0.42 × 0.42 mm block of 3D tissue, cut parallel to the surface in four ever deeper steps: adaxial epidermis (and, through it, the calcium oxalate crystals of the idioblasts just beneath), palisade, spongy layer with its air spaces, and abaxial epidermis seen from inside, with the stomata and the smaller idioblasts. Veins and glands appear where the leaf has them |
+| Palisade cell (or spongy cell, or the guard cells) | 20–180 µm | Cells opened by the cut, seen from inside: wall with middle lamella, thin layer of cytoplasm, chloroplasts as curved plates against the wall (in section: grana, starch, plastoglobules), nucleus with nucleolus, vacuole with drops of phenolics. In the cell in focus, also mitochondria, peroxisomes, Golgi stacks and endoplasmic reticulum, in motion, and the CO₂ and O₂ exchanged with the air space. At a stoma, the two guard cells opened at mid-height, with their small chloroplasts, the nucleus and the thicker wall on the pore side |
 | Chloroplast | 1–20 µm | Double envelope, irregular grana of 4 to 27 thylakoids, stroma lamellae in helices around them and in perforated sheets between them, starch grains, plastoglobules attached to thylakoid edges, RuBisCO, ribosomes and DNA. Around it, the cytoplasm with endoplasmic reticulum and mitochondria (illustrative position and shape) and the other chloroplasts of the same cell, where they are in it |
 | Thylakoid — photosynthesis | 35 nm–1 µm | The top thylakoid of a granum, seen from above: through a window in the upper membrane you see the lumen and the lower membrane with PSII, the LHCII antennae, plastoquinone and cytochrome b₆f; around it, in the upper membrane, PSI with ferredoxin and FNR, the spinning ATP synthase, and RuBisCO in the stroma |
 
@@ -104,7 +104,8 @@ strong and return to the floor in weak light and at night.
 **See the underside** (leaf controls, or the search) turns the leaf over. From there the zoom goes down to the abaxial
 epidermis, with its elongated cells and the stomata between them, and to a stoma seen from outside: the two guard
 cells, the cutin ledge and the pore, which opens and closes with the time of day. On this side the zoom ends at the
-surface; **See it from inside the leaf** leads to the same kind of stoma seen from the mesophyll.
+surface. **See it from inside the leaf** leads, at the same point of the blade, to a stoma seen from the mesophyll, and
+**Open the guard cells** goes into it.
 
 ### The opened gland
 
@@ -150,7 +151,10 @@ only by day. With the system's "reduce motion" preference, nothing starts by its
 
 ## Controls
 
-- **Mouse wheel / pinch**: zoom toward the cursor. **Drag**: rotate. **Right button or Shift + drag**: move.
+- **Mouse wheel / pinch**: zoom toward the cursor, from the leaf to the cell. In the tissue block it enters the cell under
+  the cursor: a palisade column, a spongy cell or the two guard cells of a stoma. Over the epidermis, which has no
+  chloroplasts, or outside the window, it enters the nearest opened cell, or the one in the middle of the block. From the
+  palisade and the spongy cells the dive goes on to a chloroplast; in the guard cells it ends. **Drag**: rotate. **Right button or Shift + drag**: move.
   **Double click**: zoom in. **Arrow keys, + and −**: rotate and zoom.
 - **Click** a part of the leaf or a cell of the 3D block to find out what it is. On the blade, the **Dive in at this
   point** button goes down to the tissue at that place.
@@ -164,11 +168,13 @@ only by day. With the system's "reduce motion" preference, nothing starts by its
 - **Section**: a transverse or longitudinal plane across the whole leaf, with the tissues on its face. With the cursor on
   the cut face, the zoom goes into it, face on, down to a field of ~50 µm, with the cells; dragging with the right button
   moves along the section, and the slider takes the view with it. Off the face, the zoom goes in through the surface. Turned on
-  from close up, the section takes the view to it. The level buttons still go to the 3D tissue.
+  from close up, the section takes the view to it. The level buttons still go to the 3D tissue, and the button in the
+  panel opens in 3D a cell of the tissue at the centre of the view, at the same point of the leaf.
 - **Search**: parts of the leaf, tissues and molecules. In the English version it also finds the Portuguese names.
 - **Guided tour**, **⌂** (back to the leaf) and **Copy link** (a link that reopens the same view, down to the same
   chloroplast).
 - **English / Português**: changes the language of the page without losing the view. The choice is kept in the browser.
+- **Privacy**: the published page counts visits with Cloudflare Web Analytics, without cookies.
 
 ## Tests
 
@@ -176,8 +182,8 @@ The `tests/` folder has tests that open the application in a windowless Chromium
 They check that the leaf loads, the guided tour to the thylakoid, the continuous wheel zoom (also with the wheel spun
 fast: the view has to reach the membrane looking from above, without stopping in the empty stroma), the level buttons,
 the search, the view link (back to the same chloroplast), the "reduce motion" preference, the English version (no text
-without a translation), the focus of the "Data and sources" window, the cycle of the day (with the chloroplasts that move), the opened vein, the leaf with greening (in section too), the zoom down to the cells on the faces of the transverse and longitudinal sections, the round outline of the midrib, the underside,
-the opened gland, the carbon count of the two diagrams, the double tap, the pinch and the phone layout, upright and on
+without a translation), the focus of the "Data and sources" window, the cycle of the day (with the chloroplasts that move), the opened vein, the leaf with greening (in section too), the zoom down to the cells on the faces of the transverse and longitudinal sections, the view at rest that does not creep along the section, the round outline of the midrib, the underside,
+the opened gland, the carbon count of the two diagrams, the names of the veins, the sizes that have to be the same in the section and in the 3D block, the proton count of the animation, the thylakoid steps being on screen, the point that stays under the cursor during the zoom, the cell it enters (palisade, spongy, stoma), the way from the section and from the underside to the 3D block, the double tap, the pinch and the phone layout, upright and on
 its side. Any script error or error message in the console fails the test. The tour and the flights use the
 application's simulation mode (`?debug&sim=tour`, `?debug&sim=level&to=6`, `?debug&sim=zoom`): the real logic of each
 frame runs at 60 steps per second without drawing.
@@ -203,302 +209,134 @@ Portuguese sentence. When you change a text, change its key and translation ther
 
 ## Accuracy
 
-What follows data published for *Citrus × limonia* or for the genus, and what is an approximation:
+What follows data published for *Citrus × limonia* or for the genus, and what is an approximation. The way to each value,
+with the corrections made, is in [HISTORY.en.md](HISTORY.en.md).
 
-- **Shape and size of the leaf.** Elliptic-lanceolate blade of 8.85 × 4.25 cm, widest slightly below the middle, with a
-  cuneate base, attenuate tip, entire to slightly crenulate margin, rolled down a little, blade folded in a shallow V
-  along the midrib and a narrowly winged petiole of 13 mm. This now comes from a **ruler, on Rangpur lime**: two leaves of
-  the tree this project follows — a tree **identified as Rangpur lime by its fruit** — gave blades of **95 × 45 mm and
-  82 × 40 mm** (ratios 2.11 and 2.05). The model uses the mean of the two, 88.5 × 42.5 mm (ratio 2.08). It is the first
-  time the size of the blade comes from a measurement on the project's own species, rather than from literature on another
-  plant. That is two leaves of one tree, measured by the owner of the project; citrus leaves vary a lot. The model used to be 8.6 × 4.5 cm (ratio 1.91), too broad.
-  A photograph of those same two leaves, measured by counting the green pixels, agrees: ratios of 2.00 and 2.05 cutting the
-  blade at 20% of the maximum width, and 2.08 and 2.16 cutting at 10%. The photograph also shows that the 95 and 82 mm are
-  the blade alone: on the scale of the measured widths, the blade comes to 93.7 and 86.5 mm in the photograph, while with
-  the petiole it would be 112 and 99 mm. The widest point fell at 0.53 and 0.47 of the length from the base; the model
-  uses 0.476.
-  **Source correction:** earlier versions said the blade of 89.6 × 53.3 mm had been measured in Rangpur lime in a study
-  from Punjab. That is wrong. Those values belong to **acid lime** (*Citrus aurantifolia*) genotypes of North Western
-  India (Kumari et al. 2021), where the largest mean length, 89.60 mm, is from JMU-Chet46 and the largest mean width,
-  53.26 mm, from JMU-Godd55 — different plants, and another species. In that study the length-to-width ratio runs from
-  1.33 to 2.83 between genotypes. A separate study of Rangpur lime strains exists, but it could not be opened (the site
-  refuses access) and its leaf table is qualitative. Real leaves vary a lot with age, position on the twig and clone.
+- **Shape and size of the leaf.** Elliptic-lanceolate blade of 8.85 × 4.25 cm, widest slightly below the middle,
+  with a cuneate base, attenuate tip, entire to slightly crenulate margin, rolled down a little, blade folded in a
+  shallow V along the midrib and a narrowly winged petiole of 13 mm. The size comes from a **ruler, on Rangpur
+  lime**: two leaves of the tree this project follows — a tree **identified as Rangpur lime by its fruit** — gave
+  blades of **95 × 45 mm and 82 × 40 mm** (ratios 2.11 and 2.05). The model uses the mean of the two, 88.5 × 42.5 mm
+  (ratio 2.08). That is two leaves of one tree, measured by the owner of the project; citrus leaves vary a lot. A
+  photograph of those same two leaves, measured by counting the green pixels, agrees: ratios of 2.00 and 2.05
+  cutting the blade at 20% of the maximum width, and 2.08 and 2.16 cutting at 10%. The photograph also shows that
+  the 95 and 82 mm are the blade alone: on the scale of the measured widths, the blade comes to 93.7 and 86.5 mm in
+  the photograph, while with the petiole it would be 112 and 99 mm. The widest point fell at 0.53 and 0.47 of the
+  length from the base; the model uses 0.476. For comparison, in acid lime (*Citrus aurantifolia*) genotypes the
+  length-to-width ratio runs from 1.33 to 2.83 (Kumari et al. 2021). Real leaves vary a lot with age, position on
+  the twig and clone.
 - **Venation.** Brochidodromous pattern, typical of *Citrus*: secondaries joined in loops near the margin,
-  intersecondaries, tertiaries and areoles of ~0.25 mm with free endings. The number of pairs (~11) and the course of each
-  vein are generated by rules, not copied from a leaf.
-- **Areole size: now from a measurement on a lemon leaf.** The size of the areoles is no longer a description
-  ("~0.4 mm"); it now comes from the **vein-islet number**, a classic pharmacognostic measurement: how many closed
-  vein meshes fit into 1 mm² of blade, counted midway between the midrib and the margin. In *Citrus limon* the counts
-  were **16.0 at the apex, 17.3 at the middle and 17.0 at the base** (Gupta and Singh 2019). In other *Citrus* species
-  the values are of the same order: 'Jaffa' orange 10.0–**13.5**–16.5 and 'Redblush' grapefruit 8.0–**9.5**–14.0
-  (Sohi and Shri 2018, table read in the PDF), and pummelo ~9.5–10.3 (seen only in a search summary). The model used
-  areoles of 0.42 mm, that is **5.7 per mm² — below every species measured**. It now uses 0.25 mm, that is **16 per
-  mm²**, the lemon value. **A warning about the lemon source:** the same paper carries a stomata table that does not
-  hold up — it gives 606–711 per mm² on the **upper** face and ~290 on the lower, against its own text ("upper
-  epidermis devoid of stomata") and against the well-established fact that the *Citrus* leaf is hypostomatic; it also
-  calls the stomata paracytic where the other sources say anomocytic. Nothing about stomata was taken from it.
-  **Later confirmed (round 26) on a lemon leaf:** an anatomical study made on fresh leaves of *Citrus limon*
-  describes the leaf as dorsoventral, the blade as hypostomatic and the stomatal apparatus as **anomocytic**
-  (Cheryatova and Makhova 2021; only the abstract could be read). **That conclusion was undone in round 29, and
-  the history is left visible:** I had written that Gupta and Singh's paracytic was the outlier. It is not. Ogundare
-  and Saheed (2012), on **fresh** leaves of *Citrus limon*, describe the stomata of the lower face as *"abundant,
-  largely paracytic, circular or elliptic in shape"*. That leaves **two lemon sources saying paracytic against one
-  saying anomocytic** — and the one saying anomocytic is precisely the only one I could not read beyond the
-  abstract. The point is **open**, not settled, and the stoma panel text was corrected to say so instead of
-  asserting anomocytic. The drawing of the guard cells was not touched: changing the anatomy drawn because of a
-  disputed point would be swapping one guess for another. The
-  vein-islet number is a different measurement, and it falls inside what the other species show, so it was used.
-- **Vein density.** Measured on the model itself (summing the vein polylines and the veinlet network over the
-  2,482 mm² of blade): **7.9 mm of vein per mm² of leaf**, excluding the midrib — some 20 m of vein in one leaf. Of
-  that total, **91% comes from the small veins that close the areoles**, which matches the general rule that minor
-  veins account for more than 80% of the total vein length in angiosperms (Sack and Scoffoni 2013). The mean distance
-  from a point of the blade to the nearest vein is 0.04 mm, and 98.5% of the blade lies within 0.2 mm of a vein. The exceptions are two thin strips where
-  the model draws no veinlets: over the midrib and the outermost 0.12 mm of the margin; at the narrow base of the leaf
-  that margin strip gets as far as 4 mm from any vein. A real leaf would have veins there.
-  **How that number got here.** It was not chosen: it follows from the size of the areoles, which came from the count
-  on a lemon leaf (item above). Before that count was found, the model gave 5.0 mm/mm², and that already looked low: it
-  is exactly the threshold the Sack and Scoffoni review uses to separate the high-density angiosperms (> 5 mm/mm²), and
-  Sack et al. (2014) place the typical angiosperm between 7 and 10. With the areoles corrected, the model landed inside
-  that range without anyone aiming at it — two independent measurements (vein-islet number and vein density) came to
-  agree.
-  **What is still missing:** no measured vein-density value was found for any *Citrus* with the number published.
-  Hernandez-Santana et al. (2023) measured lemon, orange and grapefruit, but the per-species values appear only in a
-  boxplot; the text gives only the almond figure (11.51 mm/mm²), higher than all the others. So the 7.9 mm/mm²
-  describes the drawing, and what supports it is the areole count, not a direct measurement of density.
+  intersecondaries, tertiaries and areoles of ~0.25 mm with free endings: ~16.5 per mm², about one per areole (16 to 19
+  were counted on a lemon leaf; Gupta and Singh 2019). Their length, ~0.11 mm on average, is an estimate. The number of
+  pairs (~11) and the course of each vein are generated by rules, not copied from a leaf.
+- **Areole size.** It comes from the **vein-islet number**, a classic pharmacognostic measurement: how many closed
+  vein meshes fit into 1 mm² of blade, counted between the midrib and the margin. In *Citrus limon* the counts were
+  16.0 at the apex, 17.3 at the middle and 17.0 at the base (Gupta and Singh 2019); in 'Jaffa' orange,
+  10.0–13.5–16.5, and in 'Redblush' grapefruit, 8.0–9.5–14.0 (Sohi and Shri 2018, table read in the PDF). The model
+  uses areoles of 0.25 mm, or 16 per mm². The stomata table of Gupta and Singh does not hold up (more stomata on the
+  upper face than on the lower, against their own text), and nothing about stomata was taken from it.
+- **Type of stoma: open.** On fresh leaves of *Citrus limon*, Ogundare and Saheed (2012) describe the stomata of the
+  lower face as *"abundant, largely paracytic, circular or elliptic in shape"*, and Gupta and Singh (2019) also call
+  them paracytic; Cheryatova and Makhova (2021, abstract only) call them anomocytic. The drawing shows no distinct
+  subsidiary cells, and the stoma panel says that the sources do not agree.
+- **Vein density.** Measured on the model itself (summing the vein polylines and the veinlet network over the 2,482
+  mm² of blade): **9.8 mm of vein per mm² of leaf**, excluding the midrib — some 24.5 m of vein in one leaf (without
+  the free endings it would be 8.0 mm/mm² and some 20 m). Of that total, **93% comes from the small veins that close
+  the areoles or end inside them**, which matches the general rule that minor veins account for more than 80% of the
+  total vein length in angiosperms (Sack and Scoffoni 2013). The mean distance from a point of the blade to the
+  nearest vein is 0.04 mm, and 98.4% of the blade lies within 0.2 mm of a vein. The exceptions are two thin strips
+  where the model draws no veinlets: over the midrib and the outermost 0.12 mm of the margin; at the narrow base of
+  the leaf that margin strip gets as far as 4 mm from any vein. A real leaf would have veins there. The number was
+  not chosen: it follows from the size of the areoles and from the free endings. The typical angiosperm lies between
+  7 and 10 mm/mm² (Sack et al. 2014). No measured value was found for any *Citrus* with the number published:
+  Hernandez-Santana et al. (2023) measured lemon, orange and grapefruit, but show the per-species values only in a
+  boxplot.
 - **Midrib and petiole.** The midrib is ~1 mm wide halfway along the blade and the petiole ~1.45 mm, as measured in
   diploid Rangpur lime (1.02 and 1.47 mm; Allario et al. 2011). The taper from base to tip is estimated.
-- **The cells of the lower epidermis were too small, and what showed it was the stomatal index (round 29).**
-  Ogundare and Saheed (2012) measured, on **fresh** leaves of *Citrus limon*, a **stomatal index of 11.2 % to 23.7 %**
-  — the proportion of stomata to stomata plus epidermal cells, which is a ratio and so depends on neither
-  magnification nor calibration. The model gave **7.0 %**: with the 12.5 µm grid, 6,400 cells per mm², less the
-  ~16.5 % dropped around the stomata, give 5,343 cells against 400.6 stomata. Outside the band. **What was wrong
-  was the size of the cells, not the number of stomata:** the 400 per mm² is a measurement on Rangpur lime, the very
-  species modelled, and pushing it to 674 just to close the sum would contradict the most direct measurement the
-  project has. The grid went from 12.5 to **16.5 µm**, the smallest correction that puts the model inside the band:
-  3,066 cells per mm² and an **index of 11.6 %**. The change agrees, independently, with the cells the same paper
-  measured on the lower face (13.8–44.9 × 6.9–13.8 µm): 272 µm² a cell. **As a bonus the upper face was checked and
-  needed nothing:** its grid was already 16 µm, or 256 µm², and the cells measured there are 17.3–31.1 × 6.9–13.8 µm.
-  The abaxial epidermis panel used to say "smaller cells": that was corrected, because the measurement shows they
-  are not smaller than those above, they are more variable.
-- **The colour of the two faces, checked against lemon cultivar descriptions (round 29).** Cultivar descriptions
-  record leaf colour as RHS chart codes, which are standardised colour chips. Two independent lemon patents give
-  nearly the same thing. The 'Glueck' one (*Citrus limon*): *"Dark green blades (RHS 137A) are found on the upper
-  surface and light green blades (RHS 146C) are found on the underside"*. PP36742: *"Color: Upper surface (adaxial):
-  RHS N 137B (Green Group). Lower surface (abaxial): RHS 143C (Green Group)"*. **The model was not tuned to them —
-  it was checked against them, and it passed.** Reading the rendered pixels of the blade (not the shader albedo,
-  because an RHS chip describes the leaf *as it looks*): the upper face runs from  at the less lit tip to
-   in the middle, and the two upper chips are  (137A) and  (137B) — the tip falls between
-  them. The lower face reads  in the middle against  for chip 143C: the red is identical and the
-  green is three points of 255 away. Nothing was changed. **Caveat:** the RGB values of the chips come from a
-  public-domain approximation table, not from an official RHS conversion, and a chip is a surface colour under
-  standard light while a pixel is the result of the scene lighting; the comparison holds as an order of magnitude
-  and a tendency, not as colorimetry.
-- **Oil glands: density and size come from a lemon leaf.** Secretory cavities typical of the Rutaceae, spread over the
-  blade ~0.67 mm apart, **114–165 µm in diameter (mean 139.6 µm)** — **~5,000 in the leaf**, or **2.0 per mm²** of the
-  ~2,500 mm² of blade. Both numbers come from the description of a lemon cultivar, 'Glueck' (*Citrus limon*), made on
-  **cleared and stained leaves** (diaphanization, cresyl violet): *"density 1-2/mm², diameter 139.40±25.72 μm, with
-  larger dimensions in the recesses of the margin of the blade (diameter 275.22±45.69 μm)"*. The model uses 2.0 per mm²,
-  **the top of the range**: since the source is the description of a single cultivar and the "1–2" comes without a
-  standard deviation (unlike the diameter), the smallest correction that brings the model inside the measurement was
-  chosen. **The model used to have 2.94 per mm² and ~7,300 glands**, above everything measured, and this README already
-  recorded that it was "on the dense side"; that value had no source, it was a drawing choice. The diameter, which used
-  to run from 100 to 170 µm, was centred on the measured mean. No count per mm² on a *Citrus* leaf was found in a
-  peer-reviewed paper — nor any for Rangpur lime. The formation of *Citrus* glands depends on the LMI1 gene, which also regulates how the leaf margin is toothed (Wang et
-  al. 2024, seen in summary); the gland panel mentions this.
+- **Cells of the epidermis.** On fresh leaves of *Citrus limon*, the stomatal index (the share of stomata in the
+  total of stomata and epidermal cells) runs from 11.2% to 23.7%, and the cells of the lower face measure 13.8–44.9
+  × 6.9–13.8 µm (Ogundare and Saheed 2012). The model uses cells of ~271 µm² on that face (hexagonal grid of 17.7
+  µm), which gives an index of ~11.5%. On the upper face the measured cells are 17.3–31.1 × 6.9–13.8 µm; the grid is
+  17 µm (~250 µm² per cell), the same in the 3D block and in the section. In the block, the cells around a stoma lie
+  against the guard cells.
+- **The colour of the two faces, compared with descriptions of lemon cultivars.** Two patents record the leaf colour
+  as codes of the RHS chart: 'Glueck' (*Citrus limon*), 137A above and 146C below; PP36742, N137B above and 143C
+  below. The model was not tuned to those codes. On the page, with the opening view and the natural colour, the
+  median of the pixels of the blade is, from base to tip, RGB 52,82,46, 57,88,48 and 75,101,65 on the upper face
+  (the tip catches a highlight), and 89,119,54, 87,117,52 and 88,116,53 on the lower one. No official conversion
+  from RHS to RGB was found, and the two public tables found disagree a lot: azaleas.org gives 37,54,29 for 137A, 84,116,36 for
+  143C and 91,99,39 for 146C; mikawanoyasou.org gives 82,98,68, 136,152,69 and 138,135,74. The lower face of the
+  model lies close to the 143C of the first table, and the upper one between the two values of 137A. The comparison
+  holds as an order of magnitude: a chip is a surface colour under standard light, and a pixel depends on the
+  lighting of the scene.
+- **Oil glands: density and size come from a lemon leaf.** Secretory cavities typical of the Rutaceae, spread over
+  the blade ~0.67 mm apart, **114–165 µm in diameter (mean 139.6 µm)** — **~5,000 in the leaf**, or **2.0 per mm²**
+  of the ~2,500 mm² of blade. Both numbers come from the description of a lemon cultivar, 'Glueck' (*Citrus limon*),
+  made on **cleared and stained leaves** (diaphanization, cresyl violet): *"density 1-2/mm², diameter 139.40±25.72
+  μm, with larger dimensions in the recesses of the margin of the blade (diameter 275.22±45.69 μm)"*. The model uses
+  2.0 per mm², **the top of the range**: since the source is the description of a single cultivar and the "1–2"
+  comes without a standard deviation (unlike the diameter), the smallest correction that brings the model inside the
+  measurement was chosen. No count per mm² on a *Citrus* leaf was found in a peer-reviewed paper — nor any for
+  Rangpur lime. The formation of *Citrus* glands depends on the LMI1 gene, which also regulates how the leaf margin
+  is toothed (Wang et al. 2024, seen in summary); the gland panel mentions this.
 - **Stomata.** The *Citrus* leaf is hypostomatous (stomata on the lower face only). The density used (400/mm²) and the
   size of the stoma (length × width of ~290 µm²) were measured in diploid Rangpur lime (400 ± 27/mm² and 290 ± 25 µm²,
   6-month-old plants; Allario et al. 2011). In other *Citrus* species the density ranges from 420 to 686/mm². The
   ordinary cells of the lower face (~21 × 12 µm) are within the range measured in *C. limon* (13.8–44.9 × 6.9–13.8 µm).
   The opening of the pore (up to ~4.4 µm wide) and the regular arrangement of the stomata are approximations.
-- **How many stomata the leaf really has: ~615,000, not 1 million.** Until round 25 the project said "about 1
-  million", a figure that came from multiplying 400/mm² by the 2,482 mm² of blade. That is wrong, because **there are
-  no stomata over the veins**: the model places none within 21 µm of the edge of a veinlet, nor over the midrib, nor
-  in the margin strip. Counted properly, **1,537 mm² are free of veins (62% of the blade)** and hold **~615,000
-  stomata**, an average of **~250 per mm² of whole leaf**, even though the density *between* the veins is still the
-  measured 400/mm². That is how the measured value should be read: stomatal density counts are made on fields of
-  epidermis between veins, not over the whole leaf. The error grew after the areoles were corrected in round 24 (from
-  5.7 to 16 per mm²): the minor veins took up more surface, and the total fell from ~720,000 to ~615,000.
-  **Uncertainty:** how much the veins take up depends on the width of the veinlets, which the model puts at 25 µm from
-  a description, with no measurement on a lemon leaf; if they are thinner, more room is left and the total rises.
+- **How many stomata the leaf has: ~615,000.** There are no stomata over the veins: the model places none within 21
+  µm of the edge of a veinlet, nor over the midrib, nor in the margin strip. That leaves 1,537 mm² free of veins
+  (62% of the 2,482 mm² of blade), with ~615,000 stomata: an average of ~250 per mm² of whole leaf, although
+  *between* the veins the density is the measured one, 400 per mm². That is how the measured value should be read,
+  because the counts are made on fields of epidermis between veins. In the 3D block the stomata lie on a hexagonal
+  grid of 50.9 µm, which gives 401 per mm² (each one takes 0.866 × the square of the spacing). **Uncertainty:** how
+  much the veins take up depends on the width of the veinlets, 25 µm in the model, taken from a description and not
+  measured on a lemon leaf.
 - **Opened gland.** In *Citrus* the cavity has 3 to 5 layers of epithelial cells and another 3 to 5 of sheath, with thick
   walls (Turner and Lange 2015, on grapefruit, who describe the glands of the whole shoot this way); the drawing uses
-  four and four. The exact number in Rangpur lime leaves has not been measured. How the cavity forms is debated: only by
+  three and three, the same in the opened cavity and in the section. The exact number in Rangpur lime leaves has not been measured. How the cavity forms is debated: only by
   cells moving apart (schizogeny), or also by the breakdown of the inner ones (lysigeny). Studies with better fixation
   found the epithelium intact and attribute the breakdown to sample preparation. On a lemon leaf, a pharmacognostic
   study describes the cavities as **lysigenous**, round, formed in both the palisade and the spongy mesophyll (and in
-  the petiole), with the secretory cells undergoing autolysis (Cheryatova and Makhova 2021, abstract). It counts as a
-  voice from the species itself, but does not settle the argument: it is exactly the kind of routine preparation that
+  the petiole), with the secretory cells undergoing autolysis (Cheryatova and Makhova 2021, abstract). It is a
+  study on lemon, but does not settle the argument: it is exactly the kind of routine preparation that
   the other side points to as the cause of the artefact. Only part of the oil is left in the
   drawing, so that the cells can be seen.
-- **The spongy cells were wrong, and it took two rounds to get them right (31 and 32).**
-  **The size (round 31).** Allario et al. (2011) measured, on **diploid Rangpur lime** — the very plant this
-  project draws — **518 ± 32 µm²** of cross-section area for the lacunar parenchyma cells against
-  **263 ± 10 µm²** for the palisade ones: in the spongy tissue the cells are the **larger** ones, by nearly two
-  to one. The model had the ratio **upside down**, at 0.62. What is trusted here is the ratio, not either number
-  alone: it comes out at **1.97** in one set of plants and **2.12** in the other, and being a ratio it **holds
-  whichever column is the diploid** in that paper (see the bibliography note about the swapped columns).
-  Sectioning bias cannot explain a reversal, because it cuts the same way for both cell types — a random plane
-  misses the equator and reads small — and so the 518 µm² are a **floor, not a ceiling**. **The palisade was left
-  alone** for that very reason: 357 µm² in the model against a floor of 263 µm² is what that bias predicts, so
-  there is nothing there to correct.
-  **The shape (round 32), and what round 31 broke.** Round 31 scaled the old round cell by 1.587 in every
-  direction. That fixed the area and **broke something else**: the rows went to 19.8 µm and only **7 layers** of
-  spongy tissue were left in the 132 µm band. But in *Citrus × limon* the spongy parenchyma has **"eight to ten
-  layers"** and the palisade **"two, rarely three"** (Coutinho et al. 2026). Eight to ten layers of a 26 µm round
-  cell simply **do not fit** inside a 250 µm leaf: the two measurements only agree if the cell is **flattened**.
-  It is now **wide and flat, ~35 × 19 µm** — which gives the same 518 µm² of area and leaves **9 layers** in the
-  band, inside the measured 8–10. It is also the shape the literature describes for spongy cells, lobed and
-  anisotropic rather than spherical (Borsuk et al. 2022). A **layer count** survives the shrinkage of herbarium
-  material the way a ratio survives calibration: that is why it is the count that is taken from that paper, and
-  not the sizes.
-  **The rest.** The **air threshold was not touched** in either round, because Allario himself shows that is how
-  this species does it: between the two ploidies the cell area changed ~1.7× while the "% of lacunar area" stayed
-  statistically equal (28.0 against 29.2). Cell size scales; the air fraction does not. The chloroplasts per
-  spongy cell went from 26 to **83**, because they line the wall and the ellipsoid's surface rose from 856 to
-  2,724 µm² — a factor of 3.18, more than the 2.51 of a plain scaling, because **a flattened cell carries more
-  wall per volume**, which is precisely why spongy tissue is built this way.
-- **Four things in the model confirmed by a new source, and in the species itself (round 32).** Coutinho et al.
-  (2026) describe the cross-section of a *Citrus × limon* leaf and independently confirm four things the project
-  already drew from weaker sources or from relatives: (1) **two palisade layers**, "rarely three"; (2)
-  **idioblasts with calcium oxalate crystals beneath both epidermes, those below smaller than those above** —
-  the project drew this from rough lemon (Storey and Leigh 2004), and now there is confirmation in *C. limon*;
-  (3) a **hypostomatic** leaf, with stomata restricted to the lower face; (4) in the midrib, a vascular system
-  **in a ring, similar to a eustele**, with a parenchymatic pith at the centre, xylem around it and phloem
-  outside, **delimited by fibres** — the project draws exactly that ring with its fibre ring, until now resting
-  on a Russian abstract (Cheryatova and Makhova 2021) and on Ogundare and Saheed (2012). They add that the **oil
-  cavities lie predominantly towards the upper face but also occur on the lower one**; Ogundare and Saheed gave
-  them as absent below. **Care with this source:** the material is **herbarium-dried and rehydrated**, and the
-  paper is about preparation technique, not anatomy. Only **counts and qualitative features** are taken from it,
-  never size measurements.
-- **Translucency in natural light: ruled out by measurement, not by taste (round 32).** A real leaf lets light
-  through, and this project's blade is **wholly opaque** in natural light — only the **backlit** mode shows light
-  coming through it. Before adding translucency, I went and checked. On **mature orange leaves**
-  (*Citrus sinensis*), averaged over 10 leaves, measured on the upper surface with a DK-2A spectrophotometer and
-  corrected against an MgO standard, the reflectance, transmittance and absorptance at the **550 nm** green peak
-  are **10%, 2% and 90%** (Gausman, Cardenas and Hart 1972). **Two per cent.** A citrus leaf is thick and
-  leathery: in the visible, under natural light, it is opaque for practical purposes. Adding a translucent glow
-  would make the leaf **less** faithful, not more — so nothing changed. And the backlit mode, which needs strong
-  light from behind, is exactly how those 2% are seen in real life. In the near infrared the story is different —
-  ~55% reflectance and ~40% transmittance between 750 and 1350 nm — but the eye does not see that and the screen
-  does not show it. The same report also supports, in passing, two things the model draws: scattering inside the
-  leaf happens at the interfaces between **hydrated wall and air** (refractive indices 1.4 and 1.0), and a
-  **mature** leaf, with more spongy tissue, reflects ~5% more in the visible than a **young** compact one,
-  precisely because it has more air spaces.
-- **Contact occlusion between the organelles and the wall (round 33).** This was the last realism gap on
-  record: inside the opened cell every organelle looked **pasted** onto a smooth wall, because nothing
-  darkened where the two met. The light reaching a patch of wall comes from the open top of the cell; a
-  patch right beside a plastid or the nucleus sees less of that opening, and is therefore darker. That term
-  was missing. Screen-space occlusion (SSAO) was **ruled out** in round 30 for a reason that still holds:
-  this tissue is translucent and drawn in layers, and the library used here ships no postprocessing passes.
-  The way through was to bake the occlusion **per vertex, in object space**, at build time: for each wall
-  vertex the nearby bodies are summed with the same footprint metric the tonoplast already used to drape
-  over them, only with a narrower kernel — what shows is the **halo just around** each body, since directly
-  behind it the wall is hidden anyway. The value goes into a new attribute (`aA`) and the wall shader
-  applies it.
-  **Cost measured, not guessed:** the function runs in 5.3 ms over the real 11,529 wall vertices, against
-  the ~40 s the block build already takes — 0.013%. Per frame the cost is **no new draw call**: one extra
-  float attribute on one mesh and a multiply in the shader. The resulting distribution has the right shape
-  for an occlusion: mean 0.896, with 41% of the wall in half-shade and 9.5% in a deep crevice, rather than
-  an overall dimming. The first version got exactly that wrong — with a wide kernel 90% of the wall darkened
-  and the effect became a grey filter, losing contrast instead of gaining it; the kernel was tightened until
-  the distribution came out right.
-- **The pace of the guided tour, measured and evened out (round 34).** Every flight of the tour carried a
-  duration written by hand, whatever distance in scale it had to cover. I instrumented the simulator to
-  record the scale at every 1/60 s step and measured the fourteen legs on which the tour changes zoom: the
-  speed ranged from **0.074 to 0.808 decades of scale per second**, an **elevenfold** spread. The long
-  dives raced and the short hops crawled. A **ceiling on zoom speed** of 0.42 decades/s went in, just above
-  the measured median (0.332), so most legs are untouched and only the handful that were racing get reined
-  in. The ceiling can **only lengthen** a flight, never shorten it: shortening would wreck the legs that
-  are mostly a turn around the leaf, where the small change in scale is not what the flight is about. The
-  result: among the zoom-dominated legs the spread fell from **3.9x to 2.3x**, and the fastest leg from
-  0.808 to 0.48 decades/s. The tour grew 1.8 s longer, from 63.6 s to 65.4 s.
-  There is also a cap: the ceiling may not stretch a flight beyond 2.5 times what it asked for. Without it,
-  a pull-back such as "see a stoma" from inside a thylakoid, which crosses ~4.6 decades, would go from
-  1.8 s to 11 s — no longer a flight but a wait. No leg of the guided tour reaches that cap; the most
-  stretched one needs 1.9x. **This does not change the manual mouse-wheel zoom**, which does not go through
-  these flights.
-  It is worth saying what was **not** done: I meant to calibrate this from the classic paper on smooth
-  zooming and panning (van Wijk and Nuij, 2003), but I could not read the text — the PDF redirects to an
-  empty page. Since I did not read it, I did not cite it: the constant here comes from the median measured
-  **in this project**, not from a number I could not check.
-- **The zoom's goal: one value doing two jobs, and the sticking that caused (rounds 35 and 36).** Measuring
-  the manual zoom in decades of scale per second, an **ordinary** wheel runs at a median of 0.788 with a
-  peak of 1.435, but a wheel **spun hard** reached a median of 3.54 and a **peak of 8.05** — whole leaf to
-  thylakoid membrane in about two seconds, five levels going by unread. Putting a speed limit on it looked
-  simple. It was not: the limit **trapped the zoom into the cut face**, which is the sticking that had
-  already been reported here. It was reverted, and the investigation found two causes, one inside the other.
-  **The first: decisions made on the animation rather than on the request.** Three places asked "are we
-  deep inside the cut?" by reading `view.L`, which is only where the animation has got to. A burst of
-  notches lands in a single frame, so `view.L` has not moved at all when the question is asked. The
-  deciding one ran every frame: with the threshold at -1.45 and the view starting at -1.4, the unlimited
-  zoom reached ~-1.80 before the check and passed; limited, it moved 0.04, stopped at -1.44, and the cut
-  mode dropped — the floor jumped to -2.85 and the view was stuck **for good**. All three now read the
-  **asked-for** depth.
-  **The second, deeper: `Lgoal` carried the request AND the permission in one value.** The permission moves
-  while the scene streams in (the floor is -2.85 until the tissue block is built and -7.45 afterwards), so
-  clipping the request against it **destroyed the request**, and nothing brought it back. An ordinary wheel
-  hid this, because the next notches kept pushing the goal back down; a wheel in a burst spends everything
-  in one frame and has nothing left to push with. That is why the view stopped at -6.00. There are now
-  three values with separate jobs: the **request** (unclipped, bounded only by the absolute ends of the
-  scale), what is **allowed** (derived every frame from the request and the floor, never stored), and where
-  the **animation** has got to. When the block finishes building and the floor drops, the view **resumes on
-  its own**, because the request was still there.
-  **Measured result:** the hurried wheel goes from a peak of 8.05 to **2.40 decades/s**, a fall of 70%, and
-  the ordinary wheel is untouched. The case that stopped at -6.00 now reaches **-7.45**, the floor of the
-  scale. The path no longer depends on speed **by construction** rather than by lucky timing — which is why
-  the frame budget of the fast-wheel test, which I expected to have to widen, **needed no change at all**.
-- **A hexagonal grid read as a square one: 27% more stomata than the project said it drew (round 36).**
-  During the general review the mesophyll panel gave the defect away by itself: it announces "in this block
-  of 0.42 × 0.42 mm: ... 90 stomata", and 90 in 0.1764 mm² is **510 per mm²**, while the text of the lower
-  face tells the user **~400 per mm², the value measured in Rangpur lime**. Both numbers are on the same
-  page and they did not agree.
-  There is a single cause, and it holds for the whole file: `jitterGrid` builds a **hexagonal** grid — its
-  rows are `sp × 0.866` apart — but every conversion between spacing and density had been done as if the
-  grid were **square**. On a hexagonal grid one cell takes `0.866 × sp²`, not `sp²`: the real density is
-  **1.1547 times** the arithmetic. So the spacing of 47.4 µm, chosen from `0.9 / 47.4² = 400.6 per mm²`,
-  actually drew 462 per mm². The same error was in the lower epidermis, where 16.5 µm came from
-  `16.5² = 272 µm²` a cell (the area measured on fresh lemon leaves) but drew cells of 236 µm², 13% small.
-  Fixed where the error actually was: the two grids derived from a **measured area or density** became
-  50.9 µm (stomata) and 17.7 µm (abaxial epidermis). The file's other three grids — upper epidermis,
-  palisade and spongy — were **left alone**, because there the spacing is the *cell width*, which on a
-  hexagonal grid is `sp` itself: no conversion happens there, so there was no error.
-  **Measured in the running model, before and after: 510 → 431 per mm² in the block**, with the interior of
-  the grid now at `0.9 / (0.866 × 50.9²)` = **401 per mm²**, which is the measurement. The ~8% left over is
-  an edge effect of a block only 420 µm across, which counts the rows at both ends — an artefact of
-  counting, not of density. The stomatal index **does not move** under the correction (11.5%, inside the
-  11.2-23.7% measured), because it is a ratio and both terms scaled by the same factor: that is why the
-  error went unnoticed for so long. The code comments were rewritten with the 0.866 in them, so it does not
-  come back.
-- **An HTML tag showing up as text in the panel (round 37).** The user saw it on screen: in the "Cell wall"
-  entry, an `<i>Citrus</i>` written out, tags and all. The cause is not an isolated slip: **the project has
-  two text conventions, and they look alike.** The panels built in `src/main.js` go through a `tr` template literal
-  and are real HTML, so `<i>` works there — four legitimate uses of it must stay. The cell entries, in
-  `src/tissue.js` and `src/info.js`, are drawn with `esc()`, which **escapes HTML on purpose**, so that data
-  text never becomes markup. A sentence copied from one side to the other carried the tag with it, and at
-  the destination the tag became visible text.
-  Fixed by dropping the tags: *Citrus* in plain text, which was already the convention in the rest of the
-  file — the calcium oxalate crystal entry, just above, writes "the Citrus leaf" without italics. The four
-  uses in `main.js` were left alone. One point needed care: **each key in `src/en.js` is the whole
-  Portuguese sentence**, so changing only `tissue.js` would break the pairing and throw the sentence into
-  the untranslated list; three places had to move together (the sentence, the key and the translation).
-  Checked on the running page in both languages: no literal tag anywhere in the document and
-  `__untranslated` at zero. The whole of `src/` was swept for other cases — there was exactly this one.
-- **Anatomy of the section.** Thickness of ~250 µm (231 and 242 µm were measured in Rangpur lime),
-  epidermis with idioblasts of calcium oxalate crystals just beneath it, two palisade layers, spongy layer with ~35% of air spaces and bundles with
-  sheath and extensions. Apart from the thickness and the cuticle, these are typical values for *Citrus* leaves, not
-  measurements of this species. The two palisade layers match what is described for *Citrus*, lemon included (two
-  palisade layers; Gupta and Singh 2019) and pummelo (Tutushkina et al. 2025).
-  **Source correction (round 24), and the correction of that (round 26):** this README said that "the two palisade
-  layers and the ~8–10 spongy ones match those described in an orange tree (Tutushkina et al. 2025)". Round 24 called
-  that wrong on three counts; **two of the three were themselves wrong, and the original sentence was right in
-  substance**. What the paper says, verbatim, about the **'Uzbekistan' orange**: *"the palisade layer consisting of 2
-  rows and the spongy layer being multi-layered (8–10 layers)"*. That is exactly what the model draws, and the
-  original sentence holds. The round-24 mistake was reading only the first count in the paper: it gives **two**, in
-  different passages, and the other is the **pummelo's**, with 2 palisade and **14 to 18 spongy layers**. The one part
-  of the correction that still stands: **the paper studied no lemon at all** (the species are pummelo, 'Uzbekistan'
-  orange and 'Medovka' mandarin), so the model's ~8–10 layers rest on an **orange tree**, not on a lemon leaf. The gap
-  between 8–10 and 14–18 inside one paper shows how much the count varies between *Citrus* species, and no count was
-  found for *C. limon* or for Rangpur lime.
+- **Spongy cells.** In diploid Rangpur lime, 518 ± 32 µm² of area in section were measured for the spongy cells and
+  263 ± 10 µm² for the palisade ones (Allario et al. 2011): the spongy cells are the larger ones, almost two to one,
+  and that ratio holds whichever column is the diploid one (see the note in the bibliography). In *Citrus × limon*
+  the spongy layer has eight to ten layers (Coutinho et al. 2026). The two measurements only fit into a leaf of 250
+  µm if the cell is flattened, which is also how the literature describes it (Borsuk et al. 2022): in the model it
+  is ~35 × 19 µm, in 9 layers. The palisade area (357 µm² in the model) is above the measured one, which is a floor:
+  a random section seldom goes through the middle of the cell. The ~83 chloroplasts per spongy cell are worked out,
+  not counted: those that fit along the wall with the spacing they have in the palisade.
+- **What Coutinho et al. (2026) confirm in *Citrus × limon*:** two palisade layers, rarely three; idioblasts with
+  calcium oxalate crystals under both epidermises, the lower ones smaller; a hypostomatic leaf; and, in the midrib,
+  a vascular system in a ring, with a pith in the centre and bounded by fibres. According to them the oil cavities
+  mostly face the upper side but also occur on the lower one; Ogundare and Saheed (2012) gave them as absent below.
+  The material is dried and rehydrated: counts and features are used from it, never sizes.
+- **Opaque blade in natural light.** In mature orange leaves (*Citrus sinensis*), reflectance at 550 nm is ~10% and
+  transmittance ~2% (Gausman, Cardenas and Hart 1972). With 2% of the light going through, the leaf is opaque for
+  practical purposes, and that is how the blade is drawn. The **Backlight** mode shows what is seen with strong
+  light behind.
+- **Contact shadow in the opened cell.** The wall darkens around each chloroplast and the nucleus, which block part
+  of the light from above. The value is worked out per vertex when the cell is built (`src/focus.js`) and costs
+  nothing per frame.
+- **Speed of the zoom.** The flights do not exceed 0.42 decades of scale per second, and no flight is stretched more
+  than 2.5 times; the wheel does not exceed 2.4 decades per second, and what it asked for beyond that is not lost:
+  the view arrives later. Both limits come from measurements made in this project.
+- **Anatomy of the section.** Thickness of ~250 µm (231 and 242 µm were measured in Rangpur lime), epidermis with
+  idioblasts of calcium oxalate crystals just beneath it and smaller ones on the lower one, two palisade layers,
+  spongy layer with ~29% of air spaces (28 to 29% were measured in Rangpur lime; Allario et al. 2011) and cells of
+  ~500 µm² in section, and bundles with a sheath. The extensions of the sheath up to both epidermises, in the larger
+  veins of the section, are an estimate: none of the sources read describes them in *Citrus*, and the 3D block does
+  not draw them. Beside the midrib, the palisade and the spongy layer thin out over its side; the shape of that
+  passage is an estimate too. Apart from the thickness and the cuticle, these are typical values for *Citrus*
+  leaves, not measurements of this species. The two palisade layers match what is described for *Citrus*, lemon
+  included (two palisade layers; Gupta and Singh 2019) and pummelo (Tutushkina et al. 2025). The ~8–10 spongy layers
+  are those described in an orange tree, 'Uzbekistan' (Tutushkina et al. 2025), and in *Citrus × limon* (Coutinho et
+  al. 2026). The number varies between species (14 to 18 in the pummelo of the same paper), and no count was found
+  for Rangpur lime.
 - **Bundles cut lengthwise.** In the longitudinal section the vessels lie on their side, with simple perforations, as described
   in orange wood (Hassanpoor Tichi et al. 2020). In the midrib the vessel elements are ~200 µm long and the fibres ~700 µm:
   ~213 µm (Eromosele 2016, cited in the same paper) and 0.65–0.76 mm were measured in orange trees, but in the **trunk**; in the
@@ -506,32 +344,33 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
   and compound plates, and the simple ones go with shorter sieve elements (Liesche et al. 2017); which kind *Citrus* has was not
   checked. The lengths of the sieve elements, companion cells and parenchyma, the width of the fibres and the
   pitch of the rings are estimates.
-- **Cuticle.** Earlier versions drew it 3.5 µm thick. In greenhouse sour orange the upper one is ~1 µm, the thinnest of
-  eight species; without its waxes, water crosses the isolated cuticle ~140 times faster (worked out from table 2 of Jetter
-  and Riederer 2016). In 'Valencia' orange in full sun it is 1.7 to 1.9 times thicker than in protected leaves (Bernardi et
-  al. 2026). The drawing uses 1.5 µm above and 1 µm below (an estimate). Other authors call it thick, without a measurement
+- **Cuticle.** In greenhouse sour orange the upper one is ~1 µm, the thinnest of eight species; without its waxes,
+  water crosses the isolated cuticle ~140 times faster (worked out from table 2 of Jetter and Riederer 2016). In
+  'Valencia' orange in full sun it is 1.7 to 1.9 times thicker than in protected leaves (Bernardi et al. 2026). The
+  drawing uses 1.5 µm above and 1 µm below (an estimate). Other authors call it thick, without a measurement
   (Etxeberria et al. 2016). No measurement was found for Rangpur lime.
-- **Cells and organelles.** For the leaf cells of *C. × limonia* only mean areas in section were found (palisade
-  263 µm², spongy 518 µm²). Shape and arrangement follow published micrographs of 'Valencia' sweet orange (narrow, tightly
-  packed palisade cells, smooth rounded cells in chains in the spongy layer, crystal idioblasts under the epidermis, oil
-  cavity with several layers of epithelium, thin curved chloroplasts held against the wall) and of other plants. Sizes
-  read from the figures are estimates: chloroplast ~5 × 3.5 × 1.5 µm, mitochondria ~0.7–1 µm. **The mesophyll wall is
-  no longer an estimate (round 27):** the code used 0.32 µm (0.34 in the focal cell), and now uses **0.5 µm**, the
-  value measured below. In mandarin
-  (*C. reticulata*, one of the parents of Rangpur lime) electron microscopy measured a wall of 0.51 ± 0.07 µm, cytoplasm of
-  0.173 ± 0.002 µm and chloroplasts 3.86 ± 0.17 µm long by 1.41 ± 0.10 µm thick (Tomás et al. 2013). The thickness of the chloroplast matches the model, and **the wall is now that measurement**, no longer a reading off
-  a figure — worth noting that 0.51 µm is among the thickest walls of the fifteen species, which is exactly what the
-  project says about CO₂ diffusion in *Citrus*, now in the drawing too; the measured length is shorter than the 5 µm of the drawing, but it was
-  measured in section, and a random section crosses the plate off its middle, giving a length shorter than the real one.
-  The same leaf is 200.7 ± 7.9 µm thick, with **two** palisade layers (55.7 µm) and a spongy layer of 128.7 µm: the two
-  layers and the model's palisade-to-spongy proportion match that leaf, though the thickness used is that of Rangpur lime. The cell
-  in focus is ~11 × 35 µm and has dozens of chloroplasts; the number comes from the geometry (how many fit along the
-  wall). The vacuole is ~70–80% of the volume in leaves of barley and spinach. Adding up the cells of the tissue block
-  (palisade in two layers, with ~50–60 chloroplasts per cell, and spongy with ~26), the model has ~1.5 to 2 million
-  chloroplasts per mm² of leaf; over a blade of ~2,500 mm² that is a few billion. It is a count of the model, not a count
-  in Rangpur lime. **Looked for in round 28 and not found:** no count of chloroplasts per cell in a *Citrus* leaf in
-  a peer-reviewed paper. The ~50–60 per palisade cell that the model's geometry gives land on the figure usually
-  quoted as typical for palisade cells in general, but that is a comfortable coincidence, not a source.
+- **Cells and organelles.** For the leaf cells of *C. × limonia* only mean areas in section were found (palisade 263
+  µm², spongy 518 µm²). Shape and arrangement follow published micrographs of 'Valencia' sweet orange (narrow,
+  tightly packed palisade cells, smooth rounded cells in chains in the spongy layer, crystal idioblasts under the
+  epidermis, oil cavity with several layers of epithelium, thin curved chloroplasts held against the wall) and of
+  other plants. Sizes read from the figures are estimates: chloroplast ~5 × 3.5 × 1.5 µm, mitochondria ~0.7–1 µm.
+  The mesophyll wall is 0.5 µm, a measured value. In mandarin (*C. reticulata*, one of the parents of Rangpur lime)
+  electron microscopy measured a wall of 0.51 ± 0.07 µm, cytoplasm of 0.173 ± 0.002 µm and chloroplasts 3.86 ± 0.17
+  µm long by 1.41 ± 0.10 µm thick (Tomás et al. 2013). The thickness of the chloroplast matches the model, and the
+  wall is one of the thickest of the fifteen species measured; the measured length is shorter than the 5 µm of the
+  drawing, but it was measured in section, and a random section crosses the plate off its middle, giving a length
+  shorter than the real one. The same leaf is 200.7 ± 7.9 µm thick, with **two** palisade layers (55.7 µm) and a
+  spongy layer of 128.7 µm: the two layers and the model's palisade-to-spongy proportion match that leaf, though the
+  thickness used is that of Rangpur lime. The cell in focus is ~11 × 35 µm and has dozens of chloroplasts; the
+  number comes from the geometry (how many fit along the wall). The vacuole is ~70–80% of the volume in leaves of
+  barley and spinach. Adding up the cells of the tissue block (palisade in two layers, with ~50–60 chloroplasts per
+  cell, and spongy with ~83), the model has ~1.5 to 2 million chloroplasts per mm² of leaf; over a blade of ~2,500
+  mm² that is a few billion. It is a count of the model, not a count in Rangpur lime. No count of chloroplasts per
+  cell in a *Citrus* leaf was found in a peer-reviewed paper. The ~50–60 per palisade cell that the model's geometry
+  gives land on the figure usually quoted as typical for palisade cells in general, but that is a comfortable
+  coincidence, not a source. In the drawing the chloroplasts cover ~60% of the wall in the palisade and about half
+  of it in the spongy cells. In mandarin the chloroplasts cover 0.32 of the surface facing the air (Tomás et al.
+  2013): the two measures are not the same, but the drawing may have too many chloroplasts, and the panel says so.
 - **Path of CO₂ in the mesophyll.** *Citrus* leaves are thick, hypostomatous and compact, and the mesophyll conductance to
   CO₂ (from the air space to the chloroplast) is low: in sour orange (*C. aurantium*) low enough to limit photosynthesis at
   the CO₂ of the air (Loreto et al. 1992). Even in these leaves, the larger resistance is in the wet wall and the
@@ -547,20 +386,24 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
   microanalysis). In the 3D block the crystals sit in rounded, colourless idioblasts just beneath
   the epidermis, at the top of the first palisade layer (~19 to 38 µm deep), and are seen through the epidermis on the
   first step; in the transverse section the idioblast shows in the same place, with a shorter palisade column below it.
-  The smaller idioblasts beneath the abaxial epidermis and the potassium-rich neighbouring cells are not drawn.
+  The smaller ones sit against the abaxial epidermis, on the last step and in the section; they are ~11 µm wide, an
+  estimate, because the source only says they are smaller. The potassium-rich neighbouring cells are not drawn.
 - **Photosynthesis and drought in Rangpur lime.** In well-watered Rangpur lime seedlings ~8.3 µmol CO₂ m⁻² s⁻¹ and a
   stomatal conductance of ~0.17 mol m⁻² s⁻¹ were measured (Santana-Vieira et al. 2016, table 1; the table header gives
   another unit for the conductance, the caption gives this one). In drought, Rangpur lime avoids dehydration and keeps
   growing, but reaches the wilting point sooner than Sunki Maravilha mandarin, which tolerates dehydration. The morning
   panel uses the photosynthesis value; the curves of the day remain qualitative.
 - **Rootstock, tristeza and sudden death.** Tristeza reached Brazil in the late 1930s and killed millions of orange
-  trees grafted on sour orange; replacing sour orange with the tolerant Rangpur lime solved the problem, and in 2005 over
-  85% of the country's ~200 million trees stood on it. Citrus sudden death, seen in 1999 in Minas Gerais, had killed ~1
-  million orange trees by 2003. It strikes scions on Rangpur lime and Volkamer lemon; Cleopatra and Sunki mandarins and
-  trifoliate orange appear tolerant. The rootstock shows a strong yellow stain in the phloem, and the phloem degenerates
-  at the graft union. The CSDaV virus was found in 350 of 351 diseased trees and in none of 161 from disease-free areas
-  (Maccheroni et al. 2005); it is the likely agent, without full proof. The 85% share is from 2005;
-  after sudden death Swingle citrumelo gained ground, and by 2022 it was the main rootstock in São Paulo (Abrafrutas 2022).
+  trees grafted on sour orange; replacing sour orange with the tolerant Rangpur lime solved the problem, and in 2005
+  over 85% of the country's ~200 million trees stood on it. Citrus sudden death, seen in 1999 in Minas Gerais, had
+  killed ~1 million orange trees by 2003. It strikes scions on Rangpur lime and Volkamer lemon; Cleopatra and Sunki
+  mandarins and trifoliate orange appear tolerant. The rootstock shows a strong yellow stain in the phloem, and the
+  phloem degenerates at the graft union. The CSDaV virus was found in 350 of 351 diseased trees and in none of 161
+  from disease-free areas (Maccheroni et al. 2005); it is the likely agent, without full proof. The 85% share is
+  from 2005; after sudden death Swingle citrumelo gained ground. In **new nursery plants** in São Paulo it has been
+  the main rootstock since 2015, and in 2024 it made up 57.2% of them, against 18.7% for Rangpur lime (Rossi et al.
+  2026); in 2023 the figures were 56.9% and 17.9% (Devite et al. 2025). In producing orchards Rangpur lime is
+  probably still the most common (Rossi et al. 2026).
 - **The stepped cut** is a teaching device: in a real section each depth is a separate slice. The colours are also
   illustrative (the nucleus, for example, is transparent without a stain), and the movement of the organelles and the CO₂
   and O₂ markers are not to scale.
@@ -608,7 +451,7 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
 - **Section of the midrib.** Xylem and phloem lie in layers around a pith, inside an incomplete ring of fibres (Deng et al.
   2019, several *Citrus*); the bundle is also concentric in mandarin and pummelo (Tutushkina et al. 2025). **On a lemon leaf** (*C. limon*),
   the midrib and the petiole carry a collateral bundle **ring-shaped in cross-section** (Cheryatova and Makhova 2021,
-  abstract): that is the shape the model draws, now with a source in the species itself and not only in relatives. In hybrids of *Poncirus* and *Citrus* the ring is more marked beneath and has wide gaps on both
+  abstract): that is the shape the model draws. It was not seen in Rangpur lime. In hybrids of *Poncirus* and *Citrus* the ring is more marked beneath and has wide gaps on both
   sides; the lower phloem is ~52–75 µm thick in a bundle of ~370–400 µm (Ammar et al. 2014). The drawing follows these
   proportions; that of Rangpur lime was not seen. The position of the narrow gaps is illustrative.
 - **Greening in lemon trees and in Rangpur lime.** Greening affects orange trees, lemon trees and other *Citrus*. The 2026 survey by
@@ -650,7 +493,7 @@ What follows data published for *Citrus × limonia* or for the genus, and what i
   Part of the proton motive force is electric (a difference of charge across the membrane). The c₁₄ ring of ATP synthase
   was seen in spinach chloroplasts (Seelert et al. 2000): 14 H⁺ for every 3 ATP. Linear flow moves 12 H⁺ into the lumen
   per O₂ released (4 from water and 8 from the Q cycle, with 2 H⁺ per electron at cytochrome b₆f), which gives ~2.6 ATP
-  for 2 NADPH. The Calvin cycle asks for 3 to 2, and cyclic flow around PSI covers the difference (Yamori, Makino and
+  for 2 NADPH. The animation follows this count: four photons at each photosystem, 12 H⁺ in and 12 out. The Calvin cycle asks for 3 to 2, and cyclic flow around PSI covers the difference (Yamori, Makino and
   Shikanai 2016). This count is made from the stoichiometry, and was not measured in *Citrus*.
 - **Calvin cycle.** The count of carbons, ATP and NADPH is the textbook one, without photorespiration, which has its own
   diagram. The circle is a diagram: in the stroma the enzymes are scattered. The steps of regeneration (several enzymes)
@@ -671,7 +514,8 @@ src/main.js        single view, zoom, flights, panels, search, view link, test s
 src/leafmodel.js   shape of the leaf, veins, glands (geometry in mm, also used in the section)
 src/leaf.js        leaf scene: blade, winged petiole, twig, vein and epidermis shader
 src/section.js     face of the panel sections: layers and cells of a fresh section, in a shader
-src/tissue.js      3D tissue block (µm), cut in steps, and the palisade cell in focus
+src/tissue.js      3D tissue block (µm), cut in steps
+src/focus.js       the cell the zoom enters (palisade, spongy or guard cells), with its organelles
 src/vein.js        opened secondary vein: xylem, phloem and what runs in them
 src/cytosol.js     what surrounds the chloroplast: cytoplasm, mitochondria and neighbouring chloroplasts
 src/gland.js       opened oil gland: epithelium, sheath and oil
@@ -693,33 +537,33 @@ src/rng.js         pseudorandom numbers with fixed seeds (the same leaf every ti
 tools/build-sources.ps1   generates the "Data and sources" window from the two READMEs
 tools/og-card.html link preview card (photographed in a headless browser)
 tests/             browser tests (Playwright)
+HISTORY.en.md      how each value came to be what it is, with the errors found on the way (HISTORICO.md, in Portuguese)
 ```
 
 ## Data sources
 
 | Data | Origin | Where it is used |
 |---|---|---|
-| Species, hybrid origin (*C. reticulata* × *C. medica*), common names and use as a rootstock | Pages listed in the Bibliography (Wikipedia, Citrus ID) | Opening panel |
+| Species, hybrid origin (*C. reticulata* × *C. medica*), common names and use as a rootstock | Hybrid origin: Curk et al. 2016; names and use: Citrus ID and Wikipedia | Opening panel |
 | Size and proportion of the blade | A ruler on two leaves of a Rangpur lime identified by its fruit (95 × 45 and 82 × 40 mm); checked against a photograph by counting pixels | `src/leafmodel.js`, `src/leaf.js` |
 | Shape of the blade and winged petiole | Botanical descriptions of *Citrus* (Citrus ID); the drawing is a **procedural model** | `src/leafmodel.js`, `src/leaf.js` |
 | Brochidodromous venation and entire to slightly crenulate margin | Anatomy described for *Citrus* and Rutaceae; **procedural model** with fixed seeds | `src/leafmodel.js` |
 | Spongy cells: ~35 × 19 µm (518 µm² of cross-section area; 9 layers) | Area measured on diploid Rangpur lime, 518 ± 32 µm² against 263 ± 10 µm² in the palisade (Allario et al. 2011); the layer count, 8–10, in *Citrus × limon* (Coutinho et al. 2026) | `src/tissue.js` |
-| Cells of the lower epidermis: a 16.5 µm grid (stomatal index 11.6 %) | Stomatal index of 11.2–23.7 % and cells of 13.8–44.9 × 6.9–13.8 µm, on a fresh *C. limon* leaf (Ogundare and Saheed 2012) | `src/tissue.js` |
-| Speed limit on the wheel: 2.4 decades/s | Measured: ordinary wheel 0.788 (peak 1.435), wheel spun hard 3.54 (peak 8.05 to 2.40) decades/s | `src/main.js` |
-| Zoom goal kept apart from what is allowed (`Lwant` / derived) | The request is no longer clipped against a floor that moves while the scene streams in | `src/main.js` |
-| Ceiling on zoom speed in flights: 0.42 decades/s | Measured on the guided tour itself: 14 legs, from 0.074 to 0.808 decades/s before the change | `src/main.js` |
-| Contact occlusion on the wall, per vertex (attribute `aA`) | Baked in object space: 5.3 ms at build time, no new draw call | `src/cellgeo.js`, `src/tissue.js`, `src/cellshaders.js` |
+| Cells of the lower epidermis: 271 µm² each, a hexagonal grid of 17.7 µm (stomatal index 11.6 %) | Stomatal index of 11.2–23.7 % and cells of 13.8–44.9 × 6.9–13.8 µm, on a fresh *C. limon* leaf (Ogundare and Saheed 2012) | `src/tissue.js` |
+| Speed limits of the zoom: 2.4 decades/s on the wheel and 0.42 in the flights | Measurements made in this project (HISTORY.en.md) | `src/main.js` |
+| Contact shadow on the wall of the opened cell (attribute `aA`) | Worked out per vertex when the cell is built | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
+| Guard cells: 12 chloroplasts per cell, small and with fewer grana | Usually 10 to 15 per guard cell, against 30 to 70 in the palisade (review by Santelia and Lawson 2016); no count in *Citrus*. Shape, wall and place of the organelles: general knowledge | `src/focus.js`, `src/main.js` |
 | Blade opaque in natural light (no translucency drawn) | Transmittance of only 2% in the green (550 nm) on a mature orange leaf (Gausman et al. 1972) | `src/leaf.js` |
-| Colour of the two faces of the blade (checked, not tuned) | RHS codes from two lemon cultivar descriptions: PP31769 (137A / 146C) and PP36742 (N137B / 143C) | `src/leaf.js` |
+| Colour of the two faces of the blade (compared, not tuned) | RHS codes from two lemon cultivar descriptions: PP31769 (137A / 146C) and PP36742 (N137B / 143C) | `src/leaf.js` |
 | Oil glands: 2 per mm² and 114–165 µm | Counted and measured on cleared leaves of 'Glueck' lemon (patent PP31769, text read) | `src/leafmodel.js`, `src/leaf.js`, `src/info.js` |
-| Hexagonal grid: stomata at 50.9 µm (401/mm²) and abaxial epidermis at 17.7 µm (271 µm²/cell) | Converted with `0.866 × sp²`; read as a square grid before, it drew 462/mm² | `src/tissue.js` |
+| Hexagonal grid of the stomata: 50.9 µm (401/mm²) | Measured value converted with `0.866 × sp²` | `src/tissue.js` |
 | Density and size of the stomata, width of the midrib and petiole, thickness of the blade | Measured in diploid Rangpur lime (Allario et al. 2011) | `src/under.js`, `src/leaf.js`, `src/leafmodel.js`, `src/section.js`, `src/tissue.js` |
 | Hypostomatous leaf and epidermal cells | Studies of *Citrus* species (Sofiyanti et al. 2022) and measurements in *C. limon* (Ogundare and Saheed 2012) | `src/under.js` |
 | Oil cavity: layers of epithelium and sheath | Description of *Citrus* (Turner and Lange 2015); look of the cells, micrographs of *Metrodorea nigra* (Machado et al. 2017) | `src/gland.js` |
 | Optimum temperature of photosynthesis and CO₂ compensation point | Measured in three *Citrus* (Machado et al. 2005) | `src/day.js`, `README.en.md` |
 | Carbons of photorespiration | Textbook values | `src/photoresp.js` |
 | Layers of the section and thicknesses | Typical values of *Citrus* leaf anatomy, written from general knowledge; not measurements of this species. Cuticle: Jetter and Riederer 2016; Bernardi et al. 2026 | `src/section.js`, `src/tissue.js` |
-| Shape and arrangement of cells and organelles | Micrographs of 'Valencia' sweet orange (Bernardi et al.), 3D reconstructions of rice (Oi et al.) and paradermal sections of grapevine (UC Davis); sizes estimated from the figures; **procedural model** | `src/tissue.js`, `src/cellgeo.js`, `src/cellshaders.js`, `src/plastid.js` |
+| Shape and arrangement of cells and organelles | Micrographs of 'Valencia' sweet orange (Bernardi et al.), 3D reconstructions of rice (Oi et al.) and paradermal sections by microtomography (Borsuk et al. 2022; in grapevine, Théroux-Rancourt et al. 2023, abstract); sizes estimated from the figures; **procedural model** | `src/tissue.js`, `src/focus.js`, `src/cellgeo.js`, `src/cellshaders.js`, `src/plastid.js` |
 | Thylakoids: thicknesses, size of the grana, helices, density and place of the complexes | Cryo-electron tomography of spinach (Wietrzynski et al. 2025) | `src/chloro.js` |
 | Steps, stoichiometry and shape of the photosynthetic complexes | Textbook values; simplified shapes, not atomic structures | `src/chloro.js` |
 | Lumen pH, c₁₄ ring, ATP per O₂ and cyclic flow | Kramer et al. 1999, Seelert et al. 2000 and Yamori et al. 2016 (summaries); ATP per O₂ calculated from the stoichiometry | `src/chloro.js`, `src/main.js` |
@@ -727,17 +571,17 @@ tests/             browser tests (Playwright)
 | Low mesophyll conductance in *Citrus*; wall, cytoplasm and chloroplast measured in mandarin | Tomás et al. 2013 (read in part, with the supplementary tables); Loreto et al. 1992 and Jifon and Syvertsen 2003 (summaries) | `src/main.js`, `src/tissue.js` |
 | Crystal idioblasts and distribution of calcium in the leaf | Storey and Leigh 2004 (rough lemon) | `src/tissue.js`, `src/info.js` |
 | Photosynthesis and drought strategy of Rangpur lime | Santana-Vieira et al. 2016 | `src/day.js`, `src/info.js` |
-| Tristeza, citrus sudden death and Rangpur lime's dominance as a rootstock | Maccheroni et al. 2005 (read in part); Abrafrutas 2022 | `src/info.js` |
+| Tristeza, citrus sudden death and Rangpur lime's dominance as a rootstock | Maccheroni et al. 2005 (read in part); new nursery plants in São Paulo: Devite et al. 2025 and Rossi et al. 2026 (read in part) | `src/info.js` |
 | Number of chloroplasts in the leaf | Count of the model itself (cells of the block × area of the blade) | `src/main.js`, `src/tissue.js` |
 | Cycle of the day: stomata, midday depression, starch | Ribeiro and Machado 2007; Ribeiro et al. 2012 (abstract); search summaries on gas exchange in *Citrus* and starch in *Arabidopsis*; qualitative curves | `src/day.js` |
 | Stomatal closing at midday: hydraulics, not ABA; sensitivity to dry air | Romero-Trigueros et al. 2021 (grapefruit and mandarin); Hernandez-Santana et al. 2023 (lemon among five tree crops) | `src/day.js` |
 | Areole size (0.25 mm = 16 per mm²) | Vein-islet number counted on a *Citrus limon* leaf (Gupta and Singh 2019); checked against orange and grapefruit (Sohi and Shri 2018) | `src/leafmodel.js`, `src/info.js`, `src/main.js` |
-| Vein density and distance to the nearest vein | **Measured on the model itself**, and following from the areole size; the > 80% from minor veins is from Sack and Scoffoni 2013; no published value for *Citrus* was found | `src/leafmodel.js`, `src/info.js` |
+| Vein density and distance to the nearest vein | **Measured on the model itself**, and following from the areole size and the number of free endings (Gupta and Singh 2019); the > 80% from minor veins is from Sack and Scoffoni 2013; no published value for *Citrus* was found | `src/leafmodel.js`, `src/info.js` |
 | Opened vein: arrangement of tissues, widths, speeds | General knowledge of plant anatomy; vessels interpolated from the petiole of Rangpur lime (Allario et al. 2011); sieve tubes estimated; phloem speed in orange: Etxeberria et al. 2016; xylem speed from search summaries | `src/vein.js` |
 | Greening (HLB): callose on sieve plates, starch, phloem death and regeneration | Achor et al. 2020; Ma et al. 2022; Deng et al. 2019 (read in part) | `src/main.js`, `src/vein.js` |
 | Bundles cut lengthwise: perforations, length of vessels and fibres | Hassanpoor Tichi et al. 2020 (orange wood) and Liesche et al. 2017 (read in part); the rest, estimated | `src/section.js` |
 | Section of the midrib: layers, ring of fibres, phloem; starch in the section of the diseased leaf | Deng et al. 2019; Ammar et al. 2014 (read in part) | `src/section.js`, `src/info.js` |
-| Ring-shaped midrib bundle; anomocytic stomata; oil cavities in the palisade and the spongy mesophyll | Anatomical description of a fresh *Citrus limon* leaf (Cheryatova and Makhova 2021, abstract) | `src/section.js`, `src/gland.js`, `src/info.js` |
+| Ring-shaped midrib bundle; type of stoma (open: this source says anomocytic, two say paracytic); oil cavities in the palisade and the spongy mesophyll | Anatomical description of a fresh *Citrus limon* leaf (Cheryatova and Makhova 2021, abstract) | `src/section.js`, `src/gland.js`, `src/info.js` |
 | Greening: how common it is, lemon trees and Rangpur lime | Fundecitrus 2026, Cifuentes-Arenas et al. 2022 and Darolt et al. 2026 (read in part); Kapourchali et al. 2026 and Folimonova et al. 2009 (abstracts) | `src/main.js` |
 | Leaf with greening: starch (3.1×) and patches on the blade | Fan et al. 2010 (abstract); Jackson, fact sheet 230 (read in full) | `src/day.js`, `src/leaf.js` |
 | Chloroplast movement with light | Wada 2016; Kong et al. 2013 (read in part) | `src/tissue.js` |
@@ -756,13 +600,10 @@ the leaf", under "Precision"). Let it stand as a warning about using a search su
 now comes from a ruler, not from here.
 
 - Kumari, S. et al. Morphological studies of acid lime (*Citrus aurantifolia* Swingle) genotypes of North Western
-  regions of India. *Biological Forum — An International Journal*, 13(4), 2021 (read in part: it is the real origin of
-  the values 89.60 and 53.26 mm, which this project used to credit to Rangpur lime).
+  regions of India. *Biological Forum — An International Journal*, 13(4), 2021 (read in part).
   <https://www.researchtrend.net/bfij/pdf/169%20Morphological%20Studies%20of%20Acid%20Lime%20_Citrus%20aurantifolia%20Swingle_%20Genotypes%20of%20North%20Western%20Regions%20of%20India%20Shilpy%20Kumari.pdf>
 - Rangpur lime. *Wikipedia*. <https://en.wikipedia.org/wiki/Rangpur_lime>
 - Limes (Common). *Citrus ID*, USDA APHIS / ITP. <https://idtools.org/citrus_id/index.cfm?packageID=1179&entityID=8645>
-- Qualitative tree and leaf characters of Rangpur lime strains (table). ResearchGate.
-  <https://www.researchgate.net/figure/Qualitative-tree-and-leaf-characters-of-Rangpur-lime-strains_tbl1_320676089>
 - Traband, R. C. et al. Exploring the phylogenetic relationship among *Citrus* through leaf shape traits: a
   morphological study on *Citrus* leaves. *Horticulturae*, 9(7), 793, 2023.
   <https://doi.org/10.3390/horticulturae9070793>
@@ -773,9 +614,6 @@ Read in full:
 
 - Sofiyanti, N.; Wahyuni, P. I.; Iriani, D. Stomatal characteristics of 5 *Citrus* L. species (Rutaceae) from
   Pekanbaru, Riau Province. *Jurnal Biologi Tropis*, 22(1), 173–178, 2022. <https://doi.org/10.29303/jbt.v22i1.3100>
-- Ogundare, C. S.; Saheed, S. A. Foliar epidermal characters and petiole anatomy of four species of *Citrus* L.
-  (Rutaceae) in South-western Nigeria. *Bangladesh Journal of Plant Taxonomy*, 19(1), 25–31, 2012.
-  <https://doi.org/10.3329/bjpt.v19i1.10938>
 - Machado, E. C. et al. Respostas da fotossíntese de três espécies de citros a fatores ambientais. *Pesquisa
   Agropecuária Brasileira*, 40(12), 1161–1170, 2005. <https://doi.org/10.1590/S0100-204X2005001200002>
 - Machado, S. R.; Canaveze, Y.; Rodrigues, T. M. Structure and functioning of oil cavities in the shoot apex of
@@ -790,7 +628,7 @@ Read in part:
 - Allario, T. et al. Large changes in anatomy and physiology between diploid Rangpur lime (*Citrus limonia*) and its
   autotetraploid are not associated with large changes in leaf gene expression. *Journal of Experimental Botany*,
   62(8), 2507–2519, 2011 (abstract, methods, results and tables). In the tables, the headings of the 2x and 4x columns
-  are swapped with respect to the article's own text; the text is followed here. **Checked again in round 31:** the swap
+  are swapped with respect to the article's own text; the text is followed here. The swap
   explains, in one stroke, five independent reversals (blade thickness, stomata size and density, central vein diameter
   and SPAD greenness), agrees with the legend of Figure 1 ("Mature leaves of 4x ... are greener than 2x") and with the
   abstract, and follows the known pattern of polyploidy: tetraploids have larger cells and stomata and fewer stomata per
@@ -850,6 +688,8 @@ Read in part:
   of 47.6–285.7 µm², a **stomatal index of 11.2 % to 23.7 %**, stomata "largely paracytic", no trichomes, prismatic
   crystals on both faces, and secretory cavities visible on the upper face and absent on the lower one.
   <https://www.banglajol.info/index.php/BJPT/article/view/10938>
+- Approximate RGB values of the RHS chips, in two tables that are not from the RHS: <https://azaleas.org/rhs-fan-3/> and
+  <https://mikawanoyasou.org/yougo/rhscolor.htm>
 - US plant patent PP36742, lemon tree: leaf colour in RHS codes, "Upper surface (adaxial): RHS N 137B (Green Group).
   Lower surface (abaxial): RHS 143C (Green Group)"; winged petiole RHS 137B, spine RHS N199A. Text read on Google
   Patents (US PP36742 P3); the USPTO PDF is a scan with no text layer.
@@ -884,9 +724,12 @@ Read in part:
 - Maccheroni, W. et al. Identification and genomic characterization of a new virus (Tymoviridae family) associated
   with citrus sudden death disease. *Journal of Virology*, 79(5), 3028–3037, 2005 (abstract, introduction, methods and early results).
   <https://doi.org/10.1128/JVI.79.5.3028-3037.2005>
-- Novas variedades de citros ganham espaço nos pomares paulistas. Abrafrutas, Feb. 2022 ('Swingle' citrumelo as the
-  main rootstock in São Paulo).
-  <https://abrafrutas.org/2022/02/novas-variedades-de-citros-ganham-espaco-nos-pomares-paulistas/>
+- Rossi, M. F. de M. et al. Production systems for 'Ponkan' mandarin nursery plants grafted onto different rootstocks.
+  *Bragantia*, 85, e20250106, 2026 (the passage on the rootstocks of new nursery plants in São Paulo was read).
+  <https://doi.org/10.1590/1678-4499.20250106>
+- Devite, F. T. et al. Performance of Valencia sweet orange grafted onto dwarfing citrandarins. *Frontiers in Plant
+  Science*, 16, 1530396, 2025 (the passage on the rootstocks of the nursery plants sold in São Paulo in 2023, with data
+  from the state's agricultural defence agency, was read). <https://doi.org/10.3389/fpls.2025.1530396>
 - Hernandez-Santana, V. et al. Role of hydraulic traits in stomatal regulation of transpiration under different
   vapour pressure deficits across five Mediterranean tree crops. *Journal of Experimental Botany*, 74(15),
   4597–4612, 2023 (methods, results and captions; the per-species vein density values are only in a boxplot and could
@@ -897,6 +740,9 @@ Read in part:
 - Sack, L.; Scoffoni, C. Leaf venation: structure, function, development, evolution, ecology and applications in the
   past, present and future (Tansley review). *New Phytologist*, 198(4), 983–1000, 2013 (the passages on vein density
   and areoles were read). <https://doi.org/10.1111/nph.12253>
+- Sack, L. et al. Leaf vein length per unit area is not intrinsically dependent on image magnification: avoiding
+  measurement artifacts for accuracy and precision. *Plant Physiology*, 166(2), 829–838, 2014 (the passages on density
+  read; the 7–10 mm/mm² of the angiosperms are quoted there from earlier work). <https://doi.org/10.1104/pp.114.237503>
 - Gupta, V.; Singh, V. Pharmacognostic studies of the leaves of *Citrus limon* Linn. *Journal of Pharmacognosy and
   Phytochemistry*, 8(4), 1758–1763, 2019 (PDF read: leaf microscopy and the table of leaf constants). The lemon
   vein-islet number came from it. **The stomata table in the same paper does not hold up** (more stomata on the upper
@@ -920,11 +766,11 @@ project:
 - Lehmeier, C. et al. Cell density and airspace patterning in the leaf can be manipulated to increase leaf
   photosynthetic capacity. *The Plant Journal*, 92(6), 981–994, 2017 (*Arabidopsis*; figure 2 only).
   <https://doi.org/10.1111/tpj.13727>
-- Paradermal sections of grapevine leaf. UC Davis. **Dead link:** as of December 2026 the host
-  `labs.plb.ucdavis.edu` no longer exists (DNS failure, not a page that is down), and no archived copy of this
-  URL was found in the Internet Archive. It is kept on record because it was consulted for the drawing of the
-  paradermal section, but today it cannot be checked.
-  <https://labs.plb.ucdavis.edu/rost/virtual%20grape%20dreamweaver/Leaves%20Tissues-More%20Pictures.htm>
+- Théroux-Rancourt, G. et al. Analyzing anatomy over three dimensions unpacks the differences in mesophyll diffusive area
+  between sun and shade *Vitis vinifera* leaves. *AoB PLANTS*, 15(2), plad001, 2023 (abstract only).
+  <https://doi.org/10.1093/aobpla/plad001>
+- Santelia, D.; Lawson, T. Rethinking guard cell metabolism. *Plant Physiology*, 172(3), 1371–1392, 2016 (only the passage
+  on the chloroplasts of the guard cells). <https://doi.org/10.1104/pp.16.00767>
 - Wada, M. Chloroplast and nuclear photorelocation movements. *Proceedings of the Japan Academy, Series B*, 92(9),
   387–411, 2016 (first half). <https://doi.org/10.2183/pjab.92.387>
 - Kong, S.-G. et al. Rapid severing and motility of chloroplast-actin filaments are required for the chloroplast avoidance
@@ -933,15 +779,15 @@ project:
 
 Seen only in search summaries, without reading the full text:
 
+- van Wijk, J. J.; Nuij, W. A. A. Smooth and efficient zooming and panning. *IEEE Symposium on Information
+  Visualization 2003*, 15–23, 2003 (not read, and nothing from it was used: the zoom speed comes from a measurement in this
+  project). <https://doi.org/10.1109/INFVIS.2003.1249004>
 - Turner, G. W.; Berry, A. M.; Gifford, E. M. Schizogenous secretory cavities of *Citrus limon* (L.) Burm. f.
   and a reevaluation of the lysigenous gland concept. *International Journal of Plant Sciences*, 159(1), 75–88,
-  1998. **Nothing beyond the title and the bibliographic record could be read.** The text is paywalled (the
-  University of Chicago Press refuses automated access) and **not even the abstract is available**: Scilit
-  records "No abstract available" and the Semantic Scholar API returns the record with no abstract. The citation
-  was checked independently against Crossref and Semantic Scholar. It is listed because it is the source **on the
-  species itself** for the schizogenous versus lysigenous dispute over the oil cavities, and because its title
-  already states the authors' conclusion — but **the project uses nothing from its content**, and the gland panel
-  was not changed because of it. <https://doi.org/10.1086/297523>
+  1998. The text is paywalled; the abstract was seen in a search in December 2026. According to it, the lysigenous look of
+  the cavities in lemon is an artefact: the epithelial cells swell destructively in the common fixatives, which gives the false
+  impression of autolysis, and with osmium vapour fixation they swell less and keep their organelles. It is the source
+  **on lemon** for the schizogenous versus lysigenous dispute, and it supports what the gland panel says. <https://doi.org/10.1086/297523>
 
 - US plant patent PP31769, 'Glueck' lemon (*Citrus limon*): leaf oil glands at 1–2 per mm² and 139.40 ± 25.72 µm in
   diameter, measured on cleared and stained leaves (diaphanization, cresyl violet); they are larger in the notches of
