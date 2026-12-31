@@ -188,7 +188,7 @@ its side. Any script error or error message in the console fails the test. The t
 application's simulation mode (`?debug&sim=tour`, `?debug&sim=level&to=6`, `?debug&sim=zoom`): the real logic of each
 frame runs at 60 steps per second without drawing.
 
-GitHub Actions runs the tests on every push (`.github/workflows/testes.yml`) and checks that the "Data and sources"
+GitHub Actions runs the tests on every push, in three parts at the same time (`.github/workflows/testes.yml`), and checks that the "Data and sources"
 window is up to date with the two READMEs. Locally, Node.js 20+ is all it takes (the test server, `tests/servidor.mjs`, runs on Node):
 
 ```
@@ -200,6 +200,7 @@ npx playwright test
 
 To use another engine, install it (`npx playwright install firefox webkit`) and set the `NAVEGADOR` variable to `firefox`
 or `webkit` (Safari's engine). The three engines were tested on Windows; a real Safari or phone has not been tested yet.
+Run one engine at a time: with the computer overloaded, Firefox and WebKit have crashed when opening the cell.
 
 The "Data and sources" window is generated from the "Data sources" and "Bibliography" sections of this README (and of
 the Portuguese one) by `powershell -ExecutionPolicy Bypass -File tools/build-sources.ps1`.
@@ -370,7 +371,13 @@ with the corrections made, is in [HISTORY.en.md](HISTORY.en.md).
   gives land on the figure usually quoted as typical for palisade cells in general, but that is a comfortable
   coincidence, not a source. In the drawing the chloroplasts cover ~60% of the wall in the palisade and about half
   of it in the spongy cells. In mandarin the chloroplasts cover 0.32 of the surface facing the air (Tomás et al.
-  2013): the two measures are not the same, but the drawing may have too many chloroplasts, and the panel says so.
+  2013): the two measures are not the same, but the drawing may have too many chloroplasts, and the panel says so. With
+  that coverage the same drawing would have ~30 per palisade cell and ~53 per spongy cell.
+- **Chloroplasts of the guard cells.** The drawing uses 6 per cell, an estimate. A review gives 10 to 15 (Santelia and
+  Lawson 2016), but the number changes with the species and with ploidy: in diploid watermelon there are 5 to 7 (Jaskani et
+  al. 2005). In *Citrus limon* only one count was found: ~3.6 per stoma in the diploid plant and ~9.8 in the tetraploid,
+  read off the graph (Bhuvaneswari et al. 2020). It is uncertain: the same graph gives ~22 stomata per mm², against the 400
+  measured in Rangpur lime, and 14 to 18 chloroplasts per stoma can be counted in the photograph of the tetraploid.
 - **Path of CO₂ in the mesophyll.** *Citrus* leaves are thick, hypostomatous and compact, and the mesophyll conductance to
   CO₂ (from the air space to the chloroplast) is low: in sour orange (*C. aurantium*) low enough to limit photosynthesis at
   the CO₂ of the air (Loreto et al. 1992). Even in these leaves, the larger resistance is in the wet wall and the
@@ -439,9 +446,10 @@ with the corrections made, is in [HISTORY.en.md](HISTORY.en.md).
   phloem at 3.9 ± 2.7 µm/s (~1.4 cm per hour), counting the time it took to enter it, far below the general value
   (Etxeberria et al. 2016).
 - **Greening (HLB).** The bacterium *Candidatus* Liberibacter asiaticus lives in the sieve tubes. In orange and
-  grapefruit flush, callose narrows the pores of the sieve plates: in orange the mean opening drops from ~265 nm (healthy)
-  to ~130 nm (infected, no symptoms) and ~105 nm (with symptoms); the round forms of the bacterium, up to ~1 µm, cannot pass
-  (Achor et al. 2020). In young 'Valencia' orange leaves, callose appears only in the phloem and rises together with
+  grapefruit flush, callose narrows the pores of the sieve plates: in orange the mean opening drops from
+  265 ± 19 nm (healthy) to 130 ± 10 nm (infected, no symptoms) and 105 ± 9 nm (with symptoms), with no difference between
+  these two, according to the authors; in grapefruit, from 275 ± 30 to 174 ± 20 nm. The round forms of the bacterium, up to
+  ~1 µm, cannot pass even through open pores, but they can change into the elongated form, which does (Achor et al. 2020). In young 'Valencia' orange leaves, callose appears only in the phloem and rises together with
   starch; companion cells die before the sieve elements (Ma et al. 2022). In field leaves, replacement phloem takes up
   ~66% of the phloem width in 'Bearss' lemon and ~15% in 'Valencia', and the lemon stores little starch (Deng et al.
   2019). In the stem of diseased orange trees, the more callose deposits, the slower the phloem moves (Welker et al. 2022,
@@ -552,7 +560,7 @@ HISTORY.en.md      how each value came to be what it is, with the errors found o
 | Cells of the lower epidermis: 271 µm² each, a hexagonal grid of 17.7 µm (stomatal index 11.6 %) | Stomatal index of 11.2–23.7 % and cells of 13.8–44.9 × 6.9–13.8 µm, on a fresh *C. limon* leaf (Ogundare and Saheed 2012) | `src/tissue.js` |
 | Speed limits of the zoom: 2.4 decades/s on the wheel and 0.42 in the flights | Measurements made in this project (HISTORY.en.md) | `src/main.js` |
 | Contact shadow on the wall of the opened cell (attribute `aA`) | Worked out per vertex when the cell is built | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
-| Guard cells: 12 chloroplasts per cell, small and with fewer grana | Usually 10 to 15 per guard cell, against 30 to 70 in the palisade (review by Santelia and Lawson 2016); no count in *Citrus*. Shape, wall and place of the organelles: general knowledge | `src/focus.js`, `src/main.js` |
+| Guard cells: 6 chloroplasts per cell, small and with fewer grana | An estimate, between the review by Santelia and Lawson 2016 (10 to 15) and the only count found in lemon (Bhuvaneswari et al. 2020: ~3.6 per stoma, uncertain). Shape, wall and place of the organelles: general knowledge | `src/focus.js`, `src/main.js` |
 | Blade opaque in natural light (no translucency drawn) | Transmittance of only 2% in the green (550 nm) on a mature orange leaf (Gausman et al. 1972) | `src/leaf.js` |
 | Colour of the two faces of the blade (compared, not tuned) | RHS codes from two lemon cultivar descriptions: PP31769 (137A / 146C) and PP36742 (N137B / 143C) | `src/leaf.js` |
 | Oil glands: 2 per mm² and 114–165 µm | Counted and measured on cleared leaves of 'Glueck' lemon (patent PP31769, text read) | `src/leafmodel.js`, `src/leaf.js`, `src/info.js` |
@@ -704,7 +712,8 @@ Read in part:
   plants relatively resistant or susceptible to adults of the Asian citrus psyllid *Diaphorina citri* (Hemiptera:
   Liviidae). *PLoS ONE*, 9(10), e110919, 2014 (abstract, part of the results and legends). <https://doi.org/10.1371/journal.pone.0110919>
 - Achor, D. et al. Dynamics of *Candidatus* Liberibacter asiaticus movement and sieve-pore plugging in citrus sink cells.
-  *Plant Physiology*, 182(2), 882–891, 2020 (abstract, introduction and results). <https://doi.org/10.1104/pp.19.01391>
+  *Plant Physiology*, 182(2), 882–891, 2020 (abstract, introduction and results; the pore openings were checked in
+  the PDF). <https://doi.org/10.1104/pp.19.01391>
 - Ma, W. et al. Citrus Huanglongbing is a pathogen-triggered immune disease that can be mitigated with antioxidants and
   gibberellin. *Nature Communications*, 13, 529, 2022 (abstract and results). <https://doi.org/10.1038/s41467-022-28189-9>
 - Fan, J. et al. Changes in carbohydrate metabolism in *Citrus sinensis* infected with '*Candidatus* Liberibacter
@@ -771,6 +780,13 @@ project:
   <https://doi.org/10.1093/aobpla/plad001>
 - Santelia, D.; Lawson, T. Rethinking guard cell metabolism. *Plant Physiology*, 172(3), 1371–1392, 2016 (only the passage
   on the chloroplasts of the guard cells). <https://doi.org/10.1104/pp.16.00767>
+- Bhuvaneswari, G.; Thirugnanasampandan, R.; Gogulramnath, M. Effect of colchicine induced tetraploidy on morphology,
+  cytology, essential oil composition, gene expression and antioxidant activity of *Citrus limon* (L.) Osbeck. *Physiology
+  and Molecular Biology of Plants*, 26(2), 271–279, 2020 (only the passages on the stomata and figure 3).
+  <https://doi.org/10.1007/s12298-019-00718-9>
+- Jaskani, M. J.; Kwon, S. W.; Kim, D. H. Flow cytometry of DNA contents of colchicine treated watermelon as a ploidy
+  screening method at M1 stage. *Pakistan Journal of Botany*, 37(3), 685–696, 2005 (only the passages on the chloroplasts
+  of the guard cells). <http://www.pakbs.org/pjbot/PDFs/37(3)/PJB37(3)685.pdf>
 - Wada, M. Chloroplast and nuclear photorelocation movements. *Proceedings of the Japan Academy, Series B*, 92(9),
   387–411, 2016 (first half). <https://doi.org/10.2183/pjab.92.387>
 - Kong, S.-G. et al. Rapid severing and motility of chloroplast-actin filaments are required for the chloroplast avoidance
@@ -858,7 +874,7 @@ the tissue, cell and photosynthesis models can be checked:
 
 ## Licence
 
-Developed by Daniel Hardt Lima • Co-author: Claude Opus 5.5  
+Developed by Daniel Hardt Lima • Co-author: Claude Opus 5.6  
 <https://github.com/userhardt>
 
 The original code and texts of this project are under the **MIT licence** (`LICENSE.txt`). Three.js is in

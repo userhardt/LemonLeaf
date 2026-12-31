@@ -490,7 +490,9 @@ function netRound({ v1 }, inner, rng) {
 // The two guard cells of a stoma, cut at half height. Their shape is the one of guardPair() (cellgeo.js) and moves with the
 // aperture of the pore, so what is inside is built again when the pore moves. The lid is the closed pair, cut away from the
 // top as the view comes in.
-const GUARD_CHL = 12;                                // per guard cell: 10-15 is usual (Santelia & Lawson 2016), not counted in Citrus
+// Per guard cell, an estimate: a review gives 10-15 (Santelia & Lawson 2016), but diploid watermelon has 5-7 (Jaskani et al. 2005)
+// and the one count in lemon is lower still, ~3.6 per stoma, and doubtful (Bhuvaneswari et al. 2020; README).
+const GUARD_CHL = 6;
 function* openGuards(T, F, cell, rng) {
   const s = cell.s, cr = cos(cell.rot), sr = sin(cell.rot), yc = s.y + 0.3, seeds = cell.seeds, zone = 3;
   F.hide.push(...cell.ranges);

@@ -34,16 +34,16 @@ export const EN = {
     'Pore (ostiole)',
   'Estômato em foco':
     'Stoma in focus',
-  'Menor que o do mesofilo e com menos grana. Em geral são 10 a 15 por célula-guarda. Fazem um pouco de fotossíntese e guardam amido; quanto isso ajuda a abrir o poro ainda se discute.':
-    'Smaller than those of the mesophyll and with fewer grana. There are usually 10 to 15 per guard cell. They do a little photosynthesis and store starch; how much this helps to open the pore is still debated.',
+  'Menor que o do mesofilo e com menos grana. O desenho põe 6 em cada célula-guarda, uma estimativa. Fazem um pouco de fotossíntese e guardam amido; quanto isso ajuda a abrir o poro ainda se discute.':
+    'Smaller than those of the mesophyll and with fewer grana. The drawing puts 6 in each guard cell, an estimate. They do a little photosynthesis and store starch; how much this helps to open the pore is still debated.',
   'Células-guarda, abertas':
     'Guard cells, opened',
   'Par de células de ~20 µm · ~{0} cloroplastos em cada uma · cortadas a meia altura':
     'Pair of cells of ~20 µm · ~{0} chloroplasts in each · cut at half height',
   'O corte passou pelo meio das duas células, e você olha para dentro delas; entre elas está o <b>poro</b>. Ao ganhar água, cada célula se alonga e se curva, porque as fibras de celulose, dispostas em volta dela, não a deixam engordar: o poro se abre. No desenho a parede é mais grossa do lado do poro, como é comum nos estômatos em forma de rim.':
     'The cut went through the middle of the two cells, and you are looking down into them; between them is the <b>pore</b>. When it gains water each cell grows longer and bends, because the cellulose fibres that run around it do not let it grow wider: the pore opens. In the drawing the wall is thicker on the side of the pore, as is common in kidney-shaped stomata.',
-  'Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo: em geral 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico. Não foi achada contagem em <i>Citrus</i>.':
-    'The chloroplasts here are few, small and with fewer grana than those of the mesophyll: usually 10 to 15 per guard cell, against 30 to 70 in a palisade cell. No count was found for <i>Citrus</i>.',
+  'Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo. Uma revisão fala em 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico; em limoeiro, a única contagem achada deu bem menos, uns 4 por estômato, mas é incerta. O desenho usa 6 por célula, uma estimativa.':
+    'The chloroplasts here are few, small and with fewer grana than those of the mesophyll. A review gives 10 to 15 per guard cell, against 30 to 70 in a palisade cell; in lemon, the only count found gave far fewer, about 4 per stoma, but it is uncertain. The drawing uses 6 per cell, an estimate.',
   'Passe as horas no controle do dia para ver o poro abrir e fechar. O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.':
     'Move the hour in the day control to see the pore open and close. The zoom ends here: the chloroplast model is that of a mesophyll cell. To reach it, enter a palisade or a spongy cell.',
   'Célula do lacunoso, aberta':
@@ -944,8 +944,8 @@ export const EN = {
     'Developed by',
   'Daniel Hardt Lima':
     'Daniel Hardt Lima',
-  '• Coautoria: Claude Opus 5.5':
-    '• Co-author: Claude Opus 5.5',
+  '• Coautoria: Claude Opus 5.6':
+    '• Co-author: Claude Opus 5.6',
   'Montando a folha…':
     'Building the leaf…',
   'Manchas amarelas irregulares, que atravessam as nervuras e não se repetem dos dois lados da nervura central: é o mosqueado do greening. A falta de zinco também amarela a folha, mas por igual nos dois lados.':

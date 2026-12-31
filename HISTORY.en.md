@@ -19,6 +19,8 @@ stages of the project's review, in order. A number that appears here may have ch
   that went offline, replaced by two microtomography papers.
 - **The colour of the leaf was measured again**, with the RGB values kept in the README. The earlier comparison did not keep
   its numbers.
+- **Chloroplasts of the guard cells: from 12 to 6 per cell.** The 12 came from a general review, and the project said there was
+  no count in *Citrus*. There is one, in lemon, uncertain, but it points to fewer.
 
 ## Review rounds
 

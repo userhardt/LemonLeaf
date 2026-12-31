@@ -462,7 +462,7 @@ function guardPanel() {
   showPanel(tr`<h2>Células-guarda, abertas</h2>
     <p class="sub">Par de células de ~20 µm · ~${tissue.info?.perCell} cloroplastos em cada uma · cortadas a meia altura</p>
     <p>O corte passou pelo meio das duas células, e você olha para dentro delas; entre elas está o <b>poro</b>. Ao ganhar água, cada célula se alonga e se curva, porque as fibras de celulose, dispostas em volta dela, não a deixam engordar: o poro se abre. No desenho a parede é mais grossa do lado do poro, como é comum nos estômatos em forma de rim.</p>
-    <p>Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo: em geral 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico. Não foi achada contagem em <i>Citrus</i>.</p>
+    <p>Os cloroplastos daqui são poucos, pequenos e com menos grana do que os do mesofilo. Uma revisão fala em 10 a 15 por célula-guarda, contra 30 a 70 numa célula do paliçádico; em limoeiro, a única contagem achada deu bem menos, uns 4 por estômato, mas é incerta. O desenho usa 6 por célula, uma estimativa.</p>
     ${t}${dayCard()}
     <h3>O que há dentro</h3><ul class="layers parts">${GUARD_PARTS.slice().sort((a, b) => (b === sel) - (a === sel)).map(part).join('')}</ul>
     <p class="muted">Passe as horas no controle do dia para ver o poro abrir e fechar. O zoom termina aqui: o modelo do cloroplasto é o de uma célula do mesofilo. Para chegar a ele, entre numa célula do paliçádico ou do lacunoso.</p>

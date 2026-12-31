@@ -19,6 +19,8 @@ revisão do projeto, em ordem. Um número que apareça aqui pode já ter mudado:
   artigos que dizem isso das mudas novas, e não dos pomares; uma tabela no ResearchGate que nunca foi aberta; e uma página da
   UC Davis que saiu do ar, trocada por dois artigos de microtomografia.
 - **A cor da folha foi medida de novo**, com os valores RGB gravados no README. A comparação anterior não guardou os números.
+- **Cloroplastos das células-guarda: de 12 para 6 por célula.** O 12 vinha de uma revisão geral, e o projeto dizia não haver
+  contagem em *Citrus*. Há uma, em limoeiro, incerta, mas que aponta para menos.
 
 ## Rodadas de revisão
 

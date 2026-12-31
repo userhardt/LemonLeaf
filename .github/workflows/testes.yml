@@ -15,6 +15,11 @@ jobs:
   navegador:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # três partes ao mesmo tempo: num computador só, os testes já levavam 50 minutos
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3]
     defaults:
       run:
         working-directory: tests
@@ -37,13 +42,13 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Rodar os testes
-        run: npx playwright test
+        run: npx playwright test --fully-parallel --shard=${{ matrix.parte }}/3
 
       - name: Guardar o relatório (só se falhar)
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: relatorio-playwright
+          name: relatorio-playwright-${{ matrix.parte }}
           path: |
             tests/playwright-report/
             tests/test-results/

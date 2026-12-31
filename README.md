@@ -190,7 +190,7 @@ nervura aberta, a folha com greening (também no corte), o zoom até as células
 usam o modo de simulação do aplicativo (`?debug&sim=tour`, `?debug&sim=level&to=6`,
 `?debug&sim=zoom`): a lógica real de cada quadro roda a 60 passos por segundo sem desenhar.
 
-O GitHub Actions roda os testes a cada envio (`.github/workflows/testes.yml`) e confere se a janela
+O GitHub Actions roda os testes a cada envio, em três partes ao mesmo tempo (`.github/workflows/testes.yml`), e confere se a janela
 "Dados e fontes" do `index.html` está em dia com este README. Localmente, basta o Node.js 20+ (o servidor dos testes, `tests/servidor.mjs`, é em Node):
 
 ```
@@ -202,7 +202,8 @@ npx playwright test
 
 Para rodar em outro motor, instale-o (`npx playwright install firefox webkit`) e defina a variável `NAVEGADOR` como
 `firefox` ou `webkit` (o motor do Safari). Os três motores foram testados no Windows; num Safari ou celular de
-verdade, ainda não.
+verdade, ainda não. Rode um motor de cada vez: com o computador sobrecarregado, o Firefox e o WebKit já caíram ao abrir a
+célula.
 
 A janela "Dados e fontes" é gerada a partir das seções "Origem dos dados" e "Bibliografia" deste
 README por `powershell -ExecutionPolicy Bypass -File tools/build-sources.ps1`, que também gera a versão em inglês
@@ -371,7 +372,13 @@ as correções feitas, está em [HISTORICO.md](HISTORICO.md).
   se cita como típico de paliçádico em geral, mas isso é coincidência confortável, não fonte. No desenho os
   cloroplastos cobrem ~60 % da parede no paliçádico e cerca de metade no lacunoso. Em tangerina os cloroplastos
   cobrem 0,32 da superfície voltada para o ar (Tomás et al. 2013): as duas medidas não são a mesma, mas o desenho
-  pode ter cloroplastos demais, e o painel diz isso.
+  pode ter cloroplastos demais, e o painel diz isso. Com essa cobertura, o mesmo desenho teria ~30 por célula do
+  paliçádico e ~53 por célula do lacunoso.
+- **Cloroplastos das células-guarda.** O desenho usa 6 por célula, uma estimativa. Uma revisão fala em 10 a 15 (Santelia
+  e Lawson 2016), mas o número muda com a espécie e com a ploidia: em melancia diploide são 5 a 7 (Jaskani et al. 2005).
+  Em *Citrus limon* só foi achada uma contagem: ~3,6 por estômato na planta diploide e ~9,8 na tetraploide, lidos no
+  gráfico (Bhuvaneswari et al. 2020). Ela é incerta: o mesmo gráfico traz ~22 estômatos por mm², contra os 400 medidos em
+  limão-cravo, e na foto da tetraploide contam-se 14 a 18 cloroplastos por estômato.
 - **Caminho do CO₂ no mesofilo.** Folhas de *Citrus* são grossas, hipoestomáticas e compactas, e a condutância do
   mesofilo ao CO₂ (da câmara de ar até o cloroplasto) é baixa: em laranja-azeda (*C. aurantium*) baixa a ponto de limitar a
   fotossíntese no CO₂ do ar (Loreto et al. 1992). Mesmo nessas folhas, a resistência maior está na parede molhada e no
@@ -438,9 +445,10 @@ as correções feitas, está em [HISTORICO.md](HISTORICO.md).
   do floema, cerca de um). Em folha de laranjeira, um corante foi da lâmina ao pecíolo pelo floema a 3,9 ± 2,7 µm/s
   (~1,4 cm por hora), contando o tempo de entrar nele, bem menos que o valor geral (Etxeberria et al. 2016).
 - **Greening (HLB).** A bactéria *Candidatus* Liberibacter asiaticus vive nos tubos crivados. Em brotos de laranjeira
-  e toranjeira, a calose estreita os poros das placas crivadas: a abertura média cai de ~265 nm (planta sadia) para
-  ~130 nm (infectada sem sintomas) e ~105 nm (com sintomas) na laranjeira; as formas redondas da bactéria, de até ~1 µm,
-  não passam (Achor et al. 2020). Em folhas novas de laranjeira 'Valência', a calose aparece só no floema e cresce junto
+  e toranjeira, a calose estreita os poros das placas crivadas: a abertura média na laranjeira cai de
+  265 ± 19 nm (planta sadia) para 130 ± 10 nm (infectada sem sintomas) e 105 ± 9 nm (com sintomas), sem diferença entre
+  estas duas, segundo os autores; na toranjeira, de 275 ± 30 para 174 ± 20 nm. As formas redondas da bactéria, de até
+  ~1 µm, não passam nem pelos poros abertos, mas podem mudar para a forma alongada, que passa (Achor et al. 2020). Em folhas novas de laranjeira 'Valência', a calose aparece só no floema e cresce junto
   com o amido; as células companheiras morrem antes dos tubos crivados (Ma et al. 2022). Em folhas de campo, o floema de
   substituição ocupa ~66% da largura do floema no limoeiro 'Bearss' e ~15% na 'Valência', e o limoeiro acumula pouco
   amido (Deng et al. 2019). No caule de laranjeiras doentes, quanto mais depósitos de calose, mais devagar anda o floema
@@ -551,7 +559,7 @@ HISTORICO.md       como cada valor chegou ao que é, com os erros achados no cam
 | Células da epiderme de baixo: 271 µm² cada uma, grade hexagonal de 17,7 µm (índice estomático de 11,6 %) | Índice estomático de 11,2–23,7 % e células de 13,8–44,9 × 6,9–13,8 µm, em folha fresca de *C. limon* (Ogundare e Saheed 2012) | `src/tissue.js` |
 | Limites de velocidade do zoom: 2,4 décadas/s na roda e 0,42 nos voos | Medidas do próprio projeto (HISTORICO.md) | `src/main.js` |
 | Sombra de contato na parede da célula aberta (atributo `aA`) | Calculada por vértice na montagem da célula | `src/cellgeo.js`, `src/focus.js`, `src/cellshaders.js` |
-| Células-guarda: 12 cloroplastos por célula, pequenos e com menos grana | Em geral 10 a 15 por célula-guarda, contra 30 a 70 no paliçádico (revisão de Santelia e Lawson 2016); sem contagem em *Citrus*. Forma, parede e lugar das organelas: conhecimento geral | `src/focus.js`, `src/main.js` |
+| Células-guarda: 6 cloroplastos por célula, pequenos e com menos grana | Estimativa, entre a revisão de Santelia e Lawson 2016 (10 a 15) e a única contagem achada em limoeiro (Bhuvaneswari et al. 2020: ~3,6 por estômato, incerta). Forma, parede e lugar das organelas: conhecimento geral | `src/focus.js`, `src/main.js` |
 | Lâmina opaca em luz natural (translucidez não desenhada) | Transmitância de apenas 2 % no verde (550 nm) em folha madura de laranjeira (Gausman et al. 1972) | `src/leaf.js` |
 | Cor das duas faces da lâmina (comparada, não ajustada) | Códigos RHS de duas descrições de cultivar de limoeiro: PP31769 (137A / 146C) e PP36742 (N137B / 143C) | `src/leaf.js` |
 | Glândulas de óleo: 2 por mm² e 114–165 µm | Contagem e medida em folhas clarificadas de limoeiro 'Glueck' (patente PP31769, texto lido) | `src/leafmodel.js`, `src/leaf.js`, `src/info.js` |
@@ -702,7 +710,8 @@ Lidos em parte:
   plants relatively resistant or susceptible to adults of the Asian citrus psyllid *Diaphorina citri* (Hemiptera:
   Liviidae). *PLoS ONE*, 9(10), e110919, 2014 (resumo, parte dos resultados e legendas). <https://doi.org/10.1371/journal.pone.0110919>
 - Achor, D. et al. Dynamics of *Candidatus* Liberibacter asiaticus movement and sieve-pore plugging in citrus sink cells.
-  *Plant Physiology*, 182(2), 882–891, 2020 (resumo, introdução e resultados). <https://doi.org/10.1104/pp.19.01391>
+  *Plant Physiology*, 182(2), 882–891, 2020 (resumo, introdução e resultados; as aberturas dos poros foram
+  conferidas no PDF). <https://doi.org/10.1104/pp.19.01391>
 - Ma, W. et al. Citrus Huanglongbing is a pathogen-triggered immune disease that can be mitigated with antioxidants and
   gibberellin. *Nature Communications*, 13, 529, 2022 (resumo e resultados). <https://doi.org/10.1038/s41467-022-28189-9>
 - Fan, J. et al. Changes in carbohydrate metabolism in *Citrus sinensis* infected with '*Candidatus* Liberibacter
@@ -770,6 +779,13 @@ copiada para o projeto:
   <https://doi.org/10.1093/aobpla/plad001>
 - Santelia, D.; Lawson, T. Rethinking guard cell metabolism. *Plant Physiology*, 172(3), 1371–1392, 2016 (só o trecho sobre
   os cloroplastos das células-guarda). <https://doi.org/10.1104/pp.16.00767>
+- Bhuvaneswari, G.; Thirugnanasampandan, R.; Gogulramnath, M. Effect of colchicine induced tetraploidy on morphology,
+  cytology, essential oil composition, gene expression and antioxidant activity of *Citrus limon* (L.) Osbeck. *Physiology
+  and Molecular Biology of Plants*, 26(2), 271–279, 2020 (só os trechos sobre os estômatos e a figura 3).
+  <https://doi.org/10.1007/s12298-019-00718-9>
+- Jaskani, M. J.; Kwon, S. W.; Kim, D. H. Flow cytometry of DNA contents of colchicine treated watermelon as a ploidy
+  screening method at M1 stage. *Pakistan Journal of Botany*, 37(3), 685–696, 2005 (só os trechos sobre os cloroplastos
+  das células-guarda). <http://www.pakbs.org/pjbot/PDFs/37(3)/PJB37(3)685.pdf>
 - Wada, M. Chloroplast and nuclear photorelocation movements. *Proceedings of the Japan Academy, Series B*, 92(9),
   387–411, 2016 (primeira metade). <https://doi.org/10.2183/pjab.92.387>
 - Kong, S.-G. et al. Rapid severing and motility of chloroplast-actin filaments are required for the chloroplast avoidance
@@ -859,7 +875,7 @@ valores dos modelos de tecido, célula e fotossíntese podem ser conferidos:
 
 ## Licença
 
-Desenvolvido por Daniel Hardt Lima • Coautoria: Claude Opus 5.5  
+Desenvolvido por Daniel Hardt Lima • Coautoria: Claude Opus 5.6  
 <https://github.com/userhardt>
 
 O código e os textos originais deste projeto estão sob a **licença MIT** (`LICENSE.txt`). O
