@@ -1988,13 +1988,21 @@ async function simulate(q) {
   ].map(([pt, go]) => { const label = tr(pt); return { label, go, key: fold(label) + (label === pt ? '' : ' | ' + fold(pt)) }; });   // found in both languages
   const dl = $('structList');
   for (const e of SEARCH) { const o = document.createElement('option'); o.value = e.label; dl.appendChild(o); }
-  $('search').addEventListener('change', (e) => {
-    const q = fold(e.target.value);
-    if (!q) return;
+  let searching = false, changed = false;
+  const search = (el) => {
+    const q = fold(el.value);
+    if (!q || searching) return;
+    searching = true;                  // leaving the field, below, may fire "change" again
     const words = q.split(' ');
     const hit = SEARCH.find(x => x.key.split(' | ').includes(q)) || SEARCH.find(x => x.key.includes(q)) || SEARCH.find(x => words.every(w => x.key.includes(w)));
-    if (hit) { cancelAuto(); tourToken++; hit.go(); }
-    e.target.blur();
+    try { if (hit) { cancelAuto(); tourToken++; hit.go(); } el.blur(); } finally { searching = false; }
+  };
+  $('search').addEventListener('change', (e) => { changed = true; search(e.target); });
+  // Safari's engine does not fire "change" on Enter, and no browser does when the text is the same as before
+  $('search').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    changed = false;
+    setTimeout(() => { if (!changed) search(e.target); }, 0);
   });
   syncControls();
   $('loading').classList.add('done');

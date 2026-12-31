@@ -21,6 +21,7 @@ stages of the project's review, in order. A number that appears here may have ch
   its numbers.
 - **Chloroplasts of the guard cells: from 12 to 6 per cell.** The 12 came from a general review, and the project said there was
   no count in *Citrus*. There is one, in lemon, uncertain, but it points to fewer.
+- **The search answers to Enter in Safari's engine too**, and repeats a term already searched for.
 
 ## Review rounds
 

@@ -840,6 +840,11 @@ test('a busca leva à parte e a explica; em inglês, aceita os nomes nos dois id
     await page.locator('#search').press('Enter');
     await expect(page.locator('#panel h2')).toHaveText(title, { timeout: 60_000 });
   }
+  // o mesmo termo outra vez, depois de sair dali: o texto não mudou, e o Enter tem de buscar assim mesmo
+  await page.locator('#homeBtn').click();
+  await page.waitForFunction(() => window.__lemonLeaf.view.L > -1, null, { timeout: 60_000 });
+  await page.locator('#search').press('Enter');
+  await page.waitForFunction(() => window.__lemonLeaf.view.L < -1.5, null, { timeout: 60_000 });
 });
 
 test('corte da folha com greening: o cartão aparece, e o contorno da nervura central é redondo', async ({ page }) => {
